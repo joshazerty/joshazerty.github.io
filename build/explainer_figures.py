@@ -14,6 +14,7 @@ assets/css/site.css, so the drawings follow light and dark mode.
 
 import math
 import pathlib
+import random
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -1861,6 +1862,186 @@ def _(F):
     F.text(16, 30, "A RACE AGAINST WATER", "fhead", "start")
 
 
+# ---- Programmed switching gives uniform multiblocks ------------------------
+
+MB = "programmed-switching-uniform-polymers"
+
+
+def _mb_chains(seed=15, n=120, mu=20, k=6):
+    """Simulated chains of n units with blocks of mean length mu: six from a
+    catalyst that switches by itself (each block the sum of two geometric
+    waits, the best a two-state catalyst can do) and six from a timer
+    (Poisson blocks, every chain starting on A). Seed 15 gives spreads close
+    to the expected ones, 0.14 and 0.05."""
+    r = random.Random(seed)
+
+    def geo(m):
+        return int(math.log(1 - r.random()) / math.log(1 - 1 / m)) + 1
+
+    def pois(m):
+        L, kk, p = math.exp(-m), 0, 1.0
+        while True:
+            p *= r.random()
+            if p < L:
+                return kk
+            kk += 1
+
+    def build(first, draw):
+        out, tot, s = [], 0, first
+        while tot < n:
+            L = min(draw(), n - tot)
+            out.append((s, L))
+            tot += L
+            s = not s
+        return out
+
+    static = [build(r.random() < 0.5, lambda: geo(mu / 2) + geo(mu / 2)) for _ in range(k)]
+    timed = [build(True, lambda: max(1, pois(mu))) for _ in range(k)]
+    return static, timed
+
+
+def _mb_chain(F, x, y, chain, W=196, H=13):
+    n = sum(L for _, L in chain)
+    u = W / n
+    pos = 0
+    for isA, L in chain:
+        F.add(f'<rect x="{f2(x+pos*u)}" y="{f2(y)}" width="{f2(L*u+0.4)}" height="{H}" class="{"fmA" if isA else "fmB"}"/>')
+        pos += L
+    F.add(f'<rect x="{f2(x)}" y="{f2(y)}" width="{W}" height="{H}" rx="2" class="fmrim"/>')
+    fa = sum(L for a, L in chain if a) / n
+    return fa
+
+
+def _mb_panel(F, px, chains, title, foot, timer):
+    panel(F, px, 16, 296, 268, title)
+    x0, W = px + 22, 196
+    if timer:
+        # the clock: a square wave, A then B, one dwell per block
+        yl, yh = 80, 60
+        d = W / 6
+        pts = []
+        for k in range(6):
+            yy = yh if k % 2 == 0 else yl
+            pts += [(x0 + k * d, yy), (x0 + (k + 1) * d, yy)]
+        F.add(f'<path d="M{" L".join(f"{f2(a)} {f2(b)}" for a, b in pts)}" class="fclock"/>')
+        for k in range(6):
+            F.text(x0 + (k + 0.5) * d, (yh + 14) if k % 2 == 0 else (yl - 6), "A" if k % 2 == 0 else "B", "fm")
+        F.text(x0 + W + 10, 74, "timer", "ftk", "start")
+        for k in range(1, 6):
+            F.add(f'<line x1="{f2(x0+k*d)}" y1="86" x2="{f2(x0+k*d)}" y2="236" class="fguide"/>')
+    else:
+        F.lines(x0 + W / 2, 60, ["no clock: each catalyst flips", "whenever it happens to"], "fm2", lh=15)
+    F.text(x0 + W + 30, 96, "% A", "fm")
+    fas = []
+    for i, c in enumerate(chains):
+        y = 106 + i * 22
+        fa = _mb_chain(F, x0, y, c, W)
+        fas.append(fa)
+        F.text(x0 + W + 30, y + 11, f"{round(fa*100)}", "fvalue")
+    lo, hi = round(min(fas) * 100), round(max(fas) * 100)
+    F.text(px + 148, 252, foot, "ftk" if timer else "ftw")
+    F.text(px + 148, 270, f"A ranges from {lo}% to {hi}%", "fm2")
+    return lo, hi
+
+
+def _mb_key(F, x, y, note=True):
+    F.add(f'<rect x="{x}" y="{y-9}" width="16" height="10" class="fmA"/>')
+    F.text(x + 22, y, "unit A", "fm", "start")
+    F.add(f'<rect x="{x+86}" y="{y-9}" width="16" height="10" class="fmB"/>')
+    F.text(x + 108, y, "unit B", "fm", "start")
+    if note:
+        F.text(x + 172, y, "SIX SIMULATED CHAINS EACH", "fm", "start")
+
+
+@fig(MB, 1)
+def _(F):
+    static, timed = _mb_chains()
+    a = _mb_panel(F, 16, static, "SWITCHES BY ITSELF", "chains come out different", False)
+    b = _mb_panel(F, 328, timed, "SWITCHED ON A TIMER", "chains come out alike", True)
+    F.label = ("Six simulated polymer chains from each method, drawn as bars striped in two colours for the two "
+               f"building blocks. A catalyst that switches by itself gives blocks of random length, and the share "
+               f"of A ranges from {a[0]}% to {a[1]}% between chains. Switched on a timer, the stripes line up with the "
+               f"clock and the share of A only ranges from {b[0]}% to {b[1]}%.")
+    _mb_key(F, 154, 304)
+
+
+# predicted composition spread for the proposed iron experiment (copolymer
+# only): standard deviation 0.163 for the static twin, 0.088 for the program
+
+def _mb_gauss(x0, x1, y0, hmax, sd, ref_sd, n=160):
+    pts = []
+    for i in range(n + 1):
+        t = i / n
+        v = math.exp(-0.5 * ((t - 0.5) / sd) ** 2) * (ref_sd / sd)
+        pts.append((x0 + t * (x1 - x0), y0 - v * hmax))
+    return pts
+
+
+def _mb_dist(F, x0, x1, y0, y1, labels):
+    F.defs.append(f'<linearGradient id="{F.p}-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ga0"/><stop offset="1" class="ga1"/></linearGradient>')
+    hmax = (y0 - y1) - 18
+    wide = _mb_gauss(x0, x1, y0, hmax, 0.163, 0.088 * 1.0)
+    narrow = _mb_gauss(x0, x1, y0, hmax, 0.088, 0.088)
+    pw = "M" + " L".join(f"{f2(a)} {f2(b)}" for a, b in wide)
+    pn = "M" + " L".join(f"{f2(a)} {f2(b)}" for a, b in narrow)
+    F.add(f'<path d="{pn} L{x1} {y0} L{x0} {y0}Z" fill="url(#{F.p}-area)"/>')
+    F.add(f'<path d="{pw}" class="fcurve-alt"/>')
+    F.add(f'<path d="{pn}" class="fcurve"/>')
+    F.add(f'<line x1="{x0}" y1="{y0}" x2="{x1+8}" y2="{y0}" class="faxis"/>')
+    F.arrow(x1, y0, x1 + 14, y0, "fax", 8)
+    for v in (0, 25, 50, 75, 100):
+        x = x0 + v / 100 * (x1 - x0)
+        F.add(f'<line x1="{f2(x)}" y1="{y0}" x2="{f2(x)}" y2="{y0+5}" class="ftick"/>')
+        F.text(x, y0 + 18, f"{v}%", "fm")
+    labels(F, x0, x1, y0, hmax)
+
+
+@fig(MB, 2)
+def _(F):
+    F.label = ("Two bell-shaped curves showing how the share of lactide varies from chain to chain in a predicted "
+               "experiment with an iron catalyst. The curve for switching on a timer is about half as wide as the "
+               "curve for the best catalyst of the same kind that switches by itself and makes the same blocks.")
+    x0, x1, y0, y1 = 70, 600, 252, 34
+
+    def lab(F, x0, x1, y0, hmax):
+        cx = (x0 + x1) / 2
+        F.text(cx, y0 - hmax - 8, "on a timer", "ftk")
+        xs = x0 + 0.745 * (x1 - x0)
+        F.add(f'<line x1="{f2(xs)}" y1="{f2(y0-0.19*hmax)}" x2="{f2(xs+22)}" y2="{f2(y0-0.33*hmax)}" class="fguide"/>')
+        F.lines(xs + 26, y0 - 0.43 * hmax, ["best catalyst that", "switches by itself,", "same blocks"], "ft", "start", 16)
+        F.add(f'<line x1="{f2(cx-0.088*(x1-x0))}" y1="{f2(y0-0.607*hmax)}" x2="{f2(cx+0.088*(x1-x0))}" y2="{f2(y0-0.607*hmax)}" class="fbrace2"/>')
+        F.text(cx + 0.088 * (x1 - x0) + 8, y0 - 0.607 * hmax + 4, "about half as wide", "ftk", "start")
+
+    _mb_dist(F, x0, x1, y0, y1, lab)
+    F.text((x0 + x1) / 2, y0 + 40, "share of lactide in a chain →", "fm")
+    F.add(f'<text transform="translate({x0-24} {(y0+y1)/2+10}) rotate(-90)" class="fm">how many chains →</text>')
+    F.text(x1 + 14, 22, "PREDICTED, IRON CATALYST, SIMPLIFIED", "fm", "end")
+
+
+@mob(MB, 1)
+def _(F):
+    return [crop(16, 16, 296, 268), crop(328, 16, 296, 268),
+            draw(20, lambda F: _mb_key(F, 110, 14, False))]
+
+
+@mcustom(MB, 2, 300)
+def _(F):
+    x0, x1, y0, y1 = 40, 330, 232, 60
+
+    def lab(F, x0, x1, y0, hmax):
+        cx = (x0 + x1) / 2
+        F.text(cx, y0 - hmax - 8, "on a timer", "ftk")
+        F.add(f'<line x1="{f2(cx-0.088*(x1-x0))}" y1="{f2(y0-0.607*hmax)}" x2="{f2(cx+0.088*(x1-x0))}" y2="{f2(y0-0.607*hmax)}" class="fbrace2"/>')
+        F.lines(cx + 0.088 * (x1 - x0) + 6, y0 - 0.607 * hmax - 4, ["about half", "as wide"], "ftk", "start", 15)
+
+    _mb_dist(F, x0, x1, y0, y1, lab)
+    F.add(f'<line x1="40" y1="22" x2="62" y2="22" class="fcurve-alt"/>')
+    F.text(68, 26, "best self-switching catalyst, same blocks", "fm2", "start")
+    F.text((x0 + x1) / 2, y0 + 38, "share of lactide in a chain →", "fm")
+    F.text(M / 2, y0 + 58, "PREDICTED, IRON CATALYST, SIMPLIFIED", "fm")
+
+
+
 # --------------------------------------------------------------------------
 # Writing the figures into the pages
 # --------------------------------------------------------------------------
@@ -1884,6 +2065,8 @@ SIZES = {
     ("missing-oxygen-atoms-reshape-clusters", 2): (640, 320),
     ("perrhenate-acid-deoxydehydration", 1): (640, 296),
     ("perrhenate-acid-deoxydehydration", 2): (640, 316),
+    ("programmed-switching-uniform-polymers", 1): (640, 314),
+    ("programmed-switching-uniform-polymers", 2): (640, 310),
     ("quinoxaline-drug-scaffolds", 1): (640, 306),
     ("quinoxaline-drug-scaffolds", 2): (640, 306),
     ("spin-aware-reaction-discovery", 1): (640, 306),
