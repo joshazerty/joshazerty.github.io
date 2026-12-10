@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why do calculations of metal catalysts disagree? Mostly the method itself | Joshua M. Sims</title>
+<meta name="description" content="Different computer methods give different answers for metal catalysts, and a popular fix is to start them from a better electron cloud. I tested that fix: for catalytic reactions it barely helps, because most of the error lives in the method rather than the cloud.">
+<link rel="canonical" href="https://joshazerty.github.io/explained/functional-or-density-error.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Joshua M. Sims">
+<meta property="og:title" content="Why do calculations of metal catalysts disagree? Mostly the method itself | Joshua M. Sims">
+<meta property="og:description" content="Different computer methods give different answers for metal catalysts, and a popular fix is to start them from a better electron cloud. I tested that fix: for catalytic reactions it barely helps, because most of the error lives in the method rather than the cloud.">
+<meta property="og:url" content="https://joshazerty.github.io/explained/functional-or-density-error.html">
+<meta property="og:image" content="https://joshazerty.github.io/assets/img/joshua-sims.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why do calculations of metal catalysts disagree? Mostly the method itself | Joshua M. Sims">
+<meta name="twitter:description" content="Different computer methods give different answers for metal catalysts, and a popular fix is to start them from a better electron cloud. I tested that fix: for catalytic reactions it barely helps, because most of the error lives in the method rather than the cloud.">
+<meta name="twitter:image" content="https://joshazerty.github.io/assets/img/joshua-sims.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","url":"https://joshazerty.github.io/explained/functional-or-density-error.html","name":"Why do calculations of metal catalysts disagree? Mostly the method itself | Joshua M. Sims","description":"Different computer methods give different answers for metal catalysts, and a popular fix is to start them from a better electron cloud. I tested that fix: for catalytic reactions it barely helps, because most of the error lives in the method rather than the cloud.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://joshazerty.github.io/#website"},"about":{"@type":"Person","@id":"https://joshazerty.github.io/#person","name":"Joshua M. Sims"}}
+</script>
+
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=1796601600">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="kul-band">
+  <div class="wrap kul-band__inner">
+    <span class="kul-band__item">KU Leuven</span>
+    <a class="kul-band__item" href="https://chem.kuleuven.be/en/">Department of Chemistry</a>
+    <a class="kul-band__item" href="https://jeremyharveygroup.wordpress.com/">Theoretical and Computational Chemistry</a>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="nav__brand" href="../index.html">Joshua M. Sims</a>
+    <nav aria-label="Primary">
+      <ul class="nav__list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../software.html">Software</a></li>
+        <li><a href="../teaching.html">Teaching</a></li>
+        <li><a href="../cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap fade-up">
+      <p class="ex-kicker"><a href="../explained.html">In plain language</a> &middot; Catalysis &middot; Computational chemistry</p>
+      <h1>Why do calculations of metal catalysts disagree? Mostly the method itself</h1>
+      <p class="ex-lede">Different computer methods give different answers for metal catalysts, and a popular fix is to start them from a better electron cloud. I tested that fix: for catalytic reactions it barely helps, because most of the error lives in the method rather than the cloud.</p>
+    </div>
+  </section>
+
+  <section class="section section--flush" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="about">
+        <div class="prose ex-prose">
+          <p class="ex-note">This is a preprint: it has been posted for comment but has not yet been peer-reviewed. It has been submitted to Chemical Science.</p>
+          <h2>The background</h2>
+<p>To work out how a metal catalyst does its job, chemists compute the energy of every step of the reaction on a computer. Most of these calculations use density functional theory, or DFT. It needs two approximations: a recipe, called the functional, that turns the electrons’ arrangement into an energy, and the electron cloud itself (the density), which is found by solving the same approximate recipe.</p>
+<p>The trouble is that different functionals give different answers, most of all when a metal atom changes its spin state, the way its unpaired electrons line up. For one iron reaction, ten common functionals put the same energy anywhere from 9 to 25 kcal/mol (a standard unit for chemical energies), while the accurate reference says 30.</p>
+<p>A popular idea, density-corrected DFT, says part of that error comes from the approximate cloud. Keep the recipe, feed it a better cloud, and the answer should improve. Nobody had tested whether this holds across a whole catalytic cycle, with accurate coupled-cluster calculations as the judge.</p>
+<figure class="ex-fig">
+<svg class="fig-d" viewBox="0 0 640 240" role="img" aria-label="One horizontal bar standing for the whole error of a standard calculation. At least 82.5 percent of it is the error of the functional, which stays however good the density is. At most 17.5 percent is the error of the density, the only part a better density can fix."><rect x="16" y="16" width="608" height="208" rx="12" class="fpanel"/><text x="32" y="40" class="fhead ts">ERROR OF A STANDARD CALCULATION = 100 %</text><rect x="40" y="92" width="462" height="34" class="fmB"/><rect x="502" y="92" width="98" height="34" class="fmA"/><rect x="40" y="92" width="560" height="34" rx="2" class="fmrim"/><text x="271" y="113.5" class="fonslab">at least 82.5 %</text><text x="551" y="113.5" class="fonslab">17.5 %</text><text x="271" y="80" class="ftw">comes from the functional</text><text x="600" y="80" class="ftk te">from the density</text><path d="M40 134v6H499v-6" class="fbrace2"/><path d="M505 134v6H600v-6" class="fbrace2"/><text x="271" y="166" class="ft">stays, whichever density you use</text><text x="600" y="166" class="ft te">the most a better</text><text x="600" y="182" class="ft te">density can fix</text><text x="320" y="206" class="fm2">Proportions are the limit found in the tests, measured against coupled-cluster energies</text></svg>
+<svg class="fig-m" viewBox="0 0 360 250" role="img" aria-label="One horizontal bar standing for the whole error of a standard calculation. At least 82.5 percent of it is the error of the functional, which stays however good the density is. At most 17.5 percent is the error of the density, the only part a better density can fix."><rect x="6" y="8" width="348" height="234" rx="12" class="fpanel"/><text x="22" y="32" class="fhead ts">ERROR OF A STANDARD CALCULATION = 100 %</text><rect x="20" y="84" width="264" height="34" class="fmB"/><rect x="284" y="84" width="56" height="34" class="fmA"/><rect x="20" y="84" width="320" height="34" rx="2" class="fmrim"/><text x="152" y="105.5" class="fonslab">at least 82.5 %</text><text x="312" y="105.5" class="fonslab">17.5 %</text><text x="152" y="72" class="ftw">from the functional</text><text x="340" y="72" class="ftk te">density</text><path d="M20 126v6H281v-6" class="fbrace2"/><path d="M287 126v6H340v-6" class="fbrace2"/><text x="146" y="158" class="ft">stays, whichever</text><text x="146" y="174" class="ft">density you use</text><text x="340" y="158" class="ft te">most a better</text><text x="340" y="174" class="ft te">density can fix</text><text x="180" y="204" class="fm2">Proportions are the limit found in the tests,</text><text x="180" y="218" class="fm2">against coupled-cluster energies</text></svg>
+<figcaption><span class="ex-fig__n">Fig. 1</span>A better electron cloud can only fix the slice of the error that comes from the cloud. In the catalytic tests, at least 82.5&nbsp;% of the error came from the functional. (Schematic: the proportions are the limit found in the tests.)</figcaption>
+</figure>
+          <h2>What we found</h2>
+<p>I ran ten functionals on three test beds: 17 spin-state energies measured in experiments, a complete cobalt(II) hydroformylation cycle (a way of turning alkenes into aldehydes), and a two-spin-state iron reaction. Each functional was run twice, on its own cloud and on a cloud from a different method, and the cobalt and iron results were compared with coupled-cluster energies.</p>
+<p>For the catalysis, the cloud hardly mattered. Moving to a hybrid cloud changed the cobalt reaction energies by a median of 0.3 kcal/mol, left the same step controlling the speed of the cycle, and at least 82.5&nbsp;% of the error against coupled cluster stayed. The ten functionals disagreed with each other about as much as before.</p>
+<p>Spin states are different. A cloud with 40&nbsp;% exact exchange does help: on the seven complexes whose reference calculations pass my checks, it lowers the average error from 8.4 to 5.8 kcal/mol. The help goes mainly to the simpler (semilocal) functionals, 5.7 kcal/mol, and hardly at all to hybrids, 0.5.</p>
+<p>Two checks make this comparison fair. The baseline must be the lowest energy a method can reach, because a calculation can get stuck on a higher-energy solution and make a better cloud look more useful than it is. And the reference cloud must be free of spin contamination, a numerical flaw in which a state is mixed with others. A Hartree–Fock cloud, a common choice, also tilts results towards high spin, so it cannot be assumed harmless for metal complexes.</p>
+<p>The method has a limit. For a bond-breaking step in an iron peroxide, two of the three reference clouds were badly contaminated, so I did not interpret those numbers.</p>
+<figure class="ex-fig">
+<svg class="fig-d" viewBox="0 0 640 300" role="img" aria-label="Two bar charts for spin-state energies of seven transition-metal complexes. Left: the average error of ten methods is 8.4 kilocalories per mole as usually calculated, 7.8 with a hybrid density and 5.8 with a density holding 40 percent exact exchange. Right: that 40 percent density lowers the error by 5.7 for semilocal functionals but only 0.5 for hybrid functionals."><rect x="16" y="16" width="296" height="270" rx="12" class="fpanel"/><text x="32" y="40" class="fhead ts">AVERAGE ERROR, SPIN STATES</text><line x1="41" y1="222" x2="287" y2="222" class="faxis"/><rect x="51" y="94.3" width="58" height="127.7" class="fbar"/><text x="80" y="87.3" class="ftb">8.4</text><text x="80" y="239" class="ft">usual</text><text x="80" y="254" class="ft">calculation</text><rect x="135" y="103.4" width="58" height="118.6" class="fbar2"/><text x="164" y="96.4" class="ftb">7.8</text><text x="164" y="239" class="ft">hybrid</text><text x="164" y="254" class="ft">density</text><rect x="219" y="133.8" width="58" height="88.2" class="fbark"/><text x="248" y="126.8" class="ftb">5.8</text><text x="248" y="239" class="ft">40 %</text><text x="248" y="254" class="ft">density</text><rect x="328" y="16" width="296" height="270" rx="12" class="fpanel"/><text x="344" y="40" class="fhead ts">ERROR REMOVED BY THE 40 % DENSITY</text><line x1="386" y1="222" x2="566" y2="222" class="faxis"/><rect x="396" y="135.4" width="60" height="86.6" class="fbark"/><text x="426" y="128.4" class="ftb">5.7</text><text x="426" y="239" class="ft">semilocal</text><text x="426" y="254" class="ft">functionals</text><rect x="496" y="214.4" width="60" height="7.6" class="fbark"/><text x="526" y="207.4" class="ftb">0.5</text><text x="526" y="239" class="ft">hybrid</text><text x="526" y="254" class="ft">functionals</text><text x="164" y="276" class="fm2">kcal/mol, seven complexes</text><text x="476" y="276" class="fm2">kcal/mol, same complexes</text></svg>
+<svg class="fig-m" viewBox="0 0 360 653" role="img" aria-label="Two bar charts for spin-state energies of seven transition-metal complexes. Left: the average error of ten methods is 8.4 kilocalories per mole as usually calculated, 7.8 with a hybrid density and 5.8 with a density holding 40 percent exact exchange. Right: that 40 percent density lowers the error by 5.7 for semilocal functionals but only 0.5 for hybrid functionals."><defs><clipPath id="x10m-c0"><rect x="16" y="16" width="296" height="270"/></clipPath><clipPath id="x10m-c1"><rect x="328" y="16" width="296" height="270"/></clipPath></defs><g transform="translate(9.8 10) scale(1.1500) translate(-16 -16)"><g clip-path="url(#x10m-c0)"><rect x="16" y="16" width="296" height="270" rx="12" class="fpanel"/><text x="32" y="40" class="fhead ts">AVERAGE ERROR, SPIN STATES</text><line x1="41" y1="222" x2="287" y2="222" class="faxis"/><rect x="51" y="94.3" width="58" height="127.7" class="fbar"/><text x="80" y="87.3" class="ftb">8.4</text><text x="80" y="239" class="ft">usual</text><text x="80" y="254" class="ft">calculation</text><rect x="135" y="103.4" width="58" height="118.6" class="fbar2"/><text x="164" y="96.4" class="ftb">7.8</text><text x="164" y="239" class="ft">hybrid</text><text x="164" y="254" class="ft">density</text><rect x="219" y="133.8" width="58" height="88.2" class="fbark"/><text x="248" y="126.8" class="ftb">5.8</text><text x="248" y="239" class="ft">40 %</text><text x="248" y="254" class="ft">density</text><rect x="328" y="16" width="296" height="270" rx="12" class="fpanel"/><text x="344" y="40" class="fhead ts">ERROR REMOVED BY THE 40 % DENSITY</text><line x1="386" y1="222" x2="566" y2="222" class="faxis"/><rect x="396" y="135.4" width="60" height="86.6" class="fbark"/><text x="426" y="128.4" class="ftb">5.7</text><text x="426" y="239" class="ft">semilocal</text><text x="426" y="254" class="ft">functionals</text><rect x="496" y="214.4" width="60" height="7.6" class="fbark"/><text x="526" y="207.4" class="ftb">0.5</text><text x="526" y="239" class="ft">hybrid</text><text x="526" y="254" class="ft">functionals</text><text x="164" y="276" class="fm2">kcal/mol, seven complexes</text><text x="476" y="276" class="fm2">kcal/mol, same complexes</text></g></g><g transform="translate(9.8 328.5) scale(1.1500) translate(-328 -16)"><g clip-path="url(#x10m-c1)"><rect x="16" y="16" width="296" height="270" rx="12" class="fpanel"/><text x="32" y="40" class="fhead ts">AVERAGE ERROR, SPIN STATES</text><line x1="41" y1="222" x2="287" y2="222" class="faxis"/><rect x="51" y="94.3" width="58" height="127.7" class="fbar"/><text x="80" y="87.3" class="ftb">8.4</text><text x="80" y="239" class="ft">usual</text><text x="80" y="254" class="ft">calculation</text><rect x="135" y="103.4" width="58" height="118.6" class="fbar2"/><text x="164" y="96.4" class="ftb">7.8</text><text x="164" y="239" class="ft">hybrid</text><text x="164" y="254" class="ft">density</text><rect x="219" y="133.8" width="58" height="88.2" class="fbark"/><text x="248" y="126.8" class="ftb">5.8</text><text x="248" y="239" class="ft">40 %</text><text x="248" y="254" class="ft">density</text><rect x="328" y="16" width="296" height="270" rx="12" class="fpanel"/><text x="344" y="40" class="fhead ts">ERROR REMOVED BY THE 40 % DENSITY</text><line x1="386" y1="222" x2="566" y2="222" class="faxis"/><rect x="396" y="135.4" width="60" height="86.6" class="fbark"/><text x="426" y="128.4" class="ftb">5.7</text><text x="426" y="239" class="ft">semilocal</text><text x="426" y="254" class="ft">functionals</text><rect x="496" y="214.4" width="60" height="7.6" class="fbark"/><text x="526" y="207.4" class="ftb">0.5</text><text x="526" y="239" class="ft">hybrid</text><text x="526" y="254" class="ft">functionals</text><text x="164" y="276" class="fm2">kcal/mol, seven complexes</text><text x="476" y="276" class="fm2">kcal/mol, same complexes</text></g></g></svg>
+<figcaption><span class="ex-fig__n">Fig. 2</span>For spin-state energies a better cloud does help, but mostly for the simpler functionals. Averages over ten functionals and seven complexes whose reference calculations passed the spin-contamination check.</figcaption>
+</figure>
+          <h2>Why it matters</h2>
+<p>Chemists often reach for a better cloud when functionals disagree. For catalytic mechanisms this study says the effort is mostly wasted: the choice of functional matters more, and the safest check is to compare several functionals against an accurate reference. A cheap hybrid cloud is a reasonable thing to try for spin states, but a cloud from a simple functional is not a safe default for hybrids.</p>
+          <div class="ex-links"><a class="btn btn--primary" href="https://doi.org/10.26434/chemrxiv.15013716/v1">Read the paper</a><a class="btn btn--ghost" href="../assets/files/papers/Sims2026_ChemRxiv_density_preprint.pdf">Pre-print PDF</a></div>
+        </div>
+
+        <aside class="ex-aside" aria-label="About the paper">
+          <dl class="facts">
+            <dt>PAPER</dt>
+            <dd>Functional disagreement in first-row transition-metal catalysis is mostly functional-driven, not density-driven</dd>
+            <dt>AUTHORS</dt>
+            <dd><b>Sims, J. M.</b></dd>
+            <dt>PUBLISHED IN</dt>
+            <dd>ChemRxiv (preprint), submitted to Chemical Science</dd>
+            <dt>DOI</dt>
+            <dd><a href="https://doi.org/10.26434/chemrxiv.15013716/v1">10.26434/chemrxiv.15013716/v1</a></dd>
+            <dt>ALL PAPERS</dt>
+            <dd><a href="../explained.html">Papers in plain language</a><br><a href="../publications.html">Full publication list</a></dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <h2>Get in touch</h2>
+        <p>Write to me about collaboration, whether that is an experimental result in
+          need of a mechanism, a system that resists the usual methods, a project
+          for a student, or simply a question.</p>
+        <p style="margin-top:1rem">
+          <a class="link" href="mailto:joshua.sims@kuleuven.be">joshua.sims@kuleuven.be</a>
+        </p>
+      </div>
+      <div>
+        <p class="footer__label">Site</p>
+        <ul class="footer__list">
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../publications.html">Publications</a></li>
+          <li><a href="../explained.html">Plain language</a></li>
+          <li><a href="../software.html">Software</a></li>
+          <li><a href="../teaching.html">Teaching</a></li>
+          <li><a href="../cv.html">CV</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__label">Elsewhere</p>
+        <ul class="footer__list">
+          <li><a href="https://scholar.google.com/citations?user=gj6e7KIAAAAJ">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0002-8279-3010">ORCID</a></li>
+          <li><a href="https://github.com/joshazerty">GitHub</a></li>
+          <li><a href="https://jeremyharveygroup.wordpress.com/">Harvey group</a></li>
+          <li><a href="https://www.kuleuven.be/wieiswie/en/person/00183421">KU Leuven profile</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>Joshua M. Sims, Department of Chemistry, KU Leuven</span>
+      <span>Built as a static site, no tracking</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

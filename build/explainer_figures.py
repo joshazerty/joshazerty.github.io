@@ -2042,11 +2042,96 @@ def _(F):
 
 
 
+# ---- Functional disagreement is mostly the functional, not the density -----
+
+DF = "functional-or-density-error"
+
+
+def _df_bar(F, x0, W, y, h=34):
+    """One bar for the whole error: the part a better density cannot touch
+    (at least 82.5 %) and the part it might (at most 17.5 %)."""
+    wf = W * 0.825
+    F.add(f'<rect x="{f2(x0)}" y="{y}" width="{f2(wf)}" height="{h}" class="fmB"/>')
+    F.add(f'<rect x="{f2(x0+wf)}" y="{y}" width="{f2(W-wf)}" height="{h}" class="fmA"/>')
+    F.add(f'<rect x="{f2(x0)}" y="{y}" width="{f2(W)}" height="{h}" rx="2" class="fmrim"/>')
+    F.text(x0 + wf / 2, y + h / 2 + 4.5, "at least 82.5 %", "fonslab")
+    F.text(x0 + W - (W - wf) / 2, y + h / 2 + 4.5, "17.5 %", "fonslab")
+    return x0 + wf
+
+
+@fig(DF, 1)
+def _(F):
+    F.label = ("One horizontal bar standing for the whole error of a standard calculation. At least 82.5 percent of it "
+               "is the error of the functional, which stays however good the density is. At most 17.5 percent is "
+               "the error of the density, the only part a better density can fix.")
+    x0, W, y = 40, 560, 92
+    panel(F, 16, 16, 608, 208, "ERROR OF A STANDARD CALCULATION = 100 %")
+    xs = _df_bar(F, x0, W, y)
+    F.text(x0 + (xs - x0) / 2, y - 12, "comes from the functional", "ftw")
+    F.text(x0 + W, y - 12, "from the density", "ftk", "end")
+    for a, b, c in ((x0, xs - 3, "fbrace2"), (xs + 3, x0 + W, "fbrace2")):
+        F.add(f'<path d="M{f2(a)} {y+42}v6H{f2(b)}v-6" class="{c}"/>')
+    F.text(x0 + (xs - x0) / 2, y + 74, "stays, whichever density you use", "ft")
+    F.lines(x0 + W, y + 74, ["the most a better", "density can fix"], "ft", "end", 16)
+    F.text(320, 206, "Proportions are the limit found in the tests, measured against coupled-cluster energies", "fm2")
+
+
+@mcustom(DF, 1, 250)
+def _(F):
+    x0, W, y = 20, 320, 84
+    panel(F, 6, 8, 348, 234, "ERROR OF A STANDARD CALCULATION = 100 %")
+    xs = _df_bar(F, x0, W, y)
+    F.text(x0 + (xs - x0) / 2, y - 12, "from the functional", "ftw")
+    F.text(x0 + W, y - 12, "density", "ftk", "end")
+    F.add(f'<path d="M{x0} {y+42}v6H{f2(xs-3)}v-6" class="fbrace2"/>')
+    F.add(f'<path d="M{f2(xs+3)} {y+42}v6H{x0+W}v-6" class="fbrace2"/>')
+    F.lines(x0 + (xs - x0) / 2 - 6, y + 74, ["stays, whichever", "density you use"], "ft", "middle", 16)
+    F.lines(x0 + W, y + 74, ["most a better", "density can fix"], "ft", "end", 16)
+    F.lines(M / 2, 204, ["Proportions are the limit found in the tests,", "against coupled-cluster energies"], "fm2", "middle", 14)
+
+
+def _df_bars(F, px, title, items, ymax, y0=222, top=70, bw=46, gap=18, unit=True):
+    """items: (value, label lines, cls). A column per item, labels below."""
+    panel(F, px, 16, 296, 270, title)
+    sc = (y0 - top) / ymax
+    n = len(items)
+    x = px + (296 - (n * bw + (n - 1) * gap)) / 2
+    F.add(f'<line x1="{f2(x-10)}" y1="{y0}" x2="{f2(x+n*bw+(n-1)*gap+10)}" y2="{y0}" class="faxis"/>')
+    for v, lab, cls in items:
+        hh = v * sc
+        F.add(f'<rect x="{f2(x)}" y="{f2(y0-hh)}" width="{bw}" height="{f2(hh)}" class="{cls}"/>')
+        F.text(x + bw / 2, y0 - hh - 7, f"{v}", "ftb")
+        F.lines(x + bw / 2, y0 + 17, lab, "ft", "middle", 15)
+        x += bw + gap
+
+
+@fig(DF, 2)
+def _(F):
+    F.label = ("Two bar charts for spin-state energies of seven transition-metal complexes. Left: the average error of "
+               "ten methods is 8.4 kilocalories per mole as usually calculated, 7.8 with a hybrid density and 5.8 with a "
+               "density holding 40 percent exact exchange. Right: that 40 percent density lowers the error by 5.7 for "
+               "semilocal functionals but only 0.5 for hybrid functionals.")
+    _df_bars(F, 16, "AVERAGE ERROR, SPIN STATES", [
+        (8.4, ["usual", "calculation"], "fbar"),
+        (7.8, ["hybrid", "density"], "fbar2"),
+        (5.8, ["40 %", "density"], "fbark")], 10, bw=58, gap=26)
+    _df_bars(F, 328, "ERROR REMOVED BY THE 40 % DENSITY", [
+        (5.7, ["semilocal", "functionals"], "fbark"),
+        (0.5, ["hybrid", "functionals"], "fbark")], 10, bw=60, gap=40)
+    F.text(164, 276, "kcal/mol, seven complexes", "fm2")
+    F.text(476, 276, "kcal/mol, same complexes", "fm2")
+
+
+MOBILE[(DF, 2)] = lambda F: [crop(16, 16, 296, 270), crop(328, 16, 296, 270)]
+
+
 # --------------------------------------------------------------------------
 # Writing the figures into the pages
 # --------------------------------------------------------------------------
 
 SIZES = {
+    ("functional-or-density-error", 1): (640, 240),
+    ("functional-or-density-error", 2): (640, 300),
     ("can-parking-spots-help-catalysts", 1): (640, 300),
     ("can-parking-spots-help-catalysts", 2): (640, 320),
     ("carbodicarbene-coatings-on-gold", 1): (640, 318),
