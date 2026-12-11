@@ -2125,6 +2125,130 @@ def _(F):
 MOBILE[(DF, 2)] = lambda F: [crop(16, 16, 296, 270), crop(328, 16, 296, 270)]
 
 
+# ---- Lightwave-driven STM: where does the voltage drop? --------------------
+
+LW = "lightwave-stm-adsorbate"
+
+
+def lw_case(F, x0, y0, kind):
+    """One junction: tip, molecule, gold surface, and a small plot of how far
+    the oscillating voltage has dropped at each height. Box is ~166 x 192."""
+    ytip, ysurf, ymol = 44, 160, 151
+    ystep = {"above": 100, "through": ymol}.get(kind)
+    # gap band for the spread-out drop
+    if kind == "ramp":
+        F.add(f'<rect x="{x0}" y="{y0+ytip}" width="98" height="{ysurf-ytip}" class="fgapband"/>')
+    # tip
+    F.add(f'<path d="M{x0+14} {y0} H{x0+84} L{x0+55} {y0+ytip-4} Q{x0+49} {y0+ytip+2} {x0+43} {y0+ytip-4}Z" class="ftipb"/>')
+    # gold surface
+    F.add(f'<rect x="{x0}" y="{y0+ysurf+6}" width="98" height="20" rx="3" class="fslabm"/>')
+    for k in range(6):
+        F.ball(x0 + 9 + k * 16, y0 + ysurf + 6, 8, "au")
+    # molecule: a two-atom dimer standing on the surface
+    F.stick(x0 + 41, y0 + ymol, x0 + 57, y0 + ymol, w=3)
+    F.ball(x0 + 41, y0 + ymol, 8, "c", "hl")
+    F.ball(x0 + 57, y0 + ymol, 8, "c", "hl")
+    if ystep is not None:
+        F.add(f'<line x1="{x0-6}" y1="{y0+ystep}" x2="{x0+98+8}" y2="{y0+ystep}" class="fstep"/>')
+    # voltage plot
+    px, pw = x0 + 118, 46
+    F.add(f'<line x1="{px}" y1="{y0+ysurf+6}" x2="{px+pw+6}" y2="{y0+ysurf+6}" class="faxis"/>')
+    F.add(f'<line x1="{px}" y1="{y0+ysurf+6}" x2="{px}" y2="{y0+ytip-8}" class="faxis"/>')
+    if kind == "ramp":
+        d = f"M{px} {y0+ysurf} L{px+pw} {y0+ytip}"
+    else:
+        d = f"M{px} {y0+ysurf} V{y0+ystep} H{px+pw} V{y0+ytip}"
+    F.add(f'<path d="{d}" class="fcurve" stroke-linejoin="round"/>')
+    F.text(px, y0 + ysurf + 22, "0", "fm2")
+    F.text(px + pw, y0 + ysurf + 22, "1", "fm2")
+    F.text(px + pw / 2 + 2, y0 + ysurf + 38, "voltage", "fm2")
+
+
+LW_CASES = [
+    ("above", "ABOVE THE MOLECULE", ["the voltage drops between", "the molecule and the tip"], "formula holds", "ftk"),
+    ("ramp", "SPREAD OVER THE GAP", ["the voltage falls steadily", "from surface to tip"], "formula far too high", "ftw"),
+    ("through", "AT THE MOLECULE", ["the voltage drops right", "where the molecule sits"], "formula far too high", "ftw"),
+]
+
+
+@fig(LW, 1)
+def _(F):
+    F.label = ("Three sketches of a tip, a molecule and a gold surface, each with a small plot of where the oscillating "
+               "voltage drops. When the drop is above the molecule, between it and the tip, the textbook formula works. "
+               "When the drop is spread across the whole gap, or falls right at the molecule, the formula is far too high.")
+    for k, (kind, title, desc, verdict, vcls) in enumerate(LW_CASES):
+        px = 16 + k * 206
+        panel(F, px, 16, 196, 308, title)
+        lw_case(F, px + 14, 56, kind)
+        F.lines(px + 98, 282, desc, "ft", "middle", 15)
+        F.text(px + 98, 314, verdict, vcls)
+
+
+@mcustom(LW, 1, 776)
+def _(F):
+    # three rows: junction on the left, words on the right
+    y = 8
+    for kind, title, desc, verdict, vcls in LW_CASES:
+        F.add(f'<rect x="6" y="{y}" width="348" height="246" rx="12" class="fpanel"/>')
+        F.text(22, y + 26, title, "fhead", "start")
+        lw_case(F, 20, y + 44, kind)
+        F.lines(208, y + 96, desc, "ft", "start", 15)
+        w = verdict.split(" ")
+        F.text(208, y + 150, " ".join(w[:2]), vcls, "start")
+        if len(w) > 2:
+            F.text(208, y + 168, " ".join(w[2:]), vcls, "start")
+        y += 254
+
+
+LW_BARS = [
+    ("drop above the molecule", "agrees", 1.0, "fmA"),
+    ("drop at its top edge", "1.5×", 1.5, "fmB"),
+    ("drop below the molecule", "2.3×", 2.3, "fmB"),
+    ("drop through the molecule", "10×", 10, "fmB"),
+    ("drop spread over the gap", "17×", 17, "fmB"),
+]
+
+
+@fig(LW, 2)
+def _(F):
+    F.label = ("Bar chart of how many times too large the formula's light-phase-dependent charge is, for five voltage "
+               "profiles. A drop above the molecule agrees with the exact result. A drop at the top edge of the "
+               "molecule gives 1.5 times, below it 2.3 times, through it 10 times, and spread over the gap 17 times.")
+    panel(F, 16, 16, 608, 270, "FORMULA ÷ EXACT RESULT")
+    F.text(244, 40, "for the charge that depends on the light’s phase", "fm2", "start")
+    y0, sc, bw = 214, 8.6, 66
+    for v in (5, 10, 15):
+        F.add(f'<line x1="70" y1="{f2(y0-v*sc)}" x2="604" y2="{f2(y0-v*sc)}" class="fgrid"/>')
+        F.text(62, y0 - v * sc + 4, f"{v}×", "fm2", "end")
+    F.add(f'<line x1="70" y1="{y0}" x2="604" y2="{y0}" class="faxis"/>')
+    F.add(f'<line x1="70" y1="{f2(y0-sc)}" x2="604" y2="{f2(y0-sc)}" class="fref"/>')
+    F.text(62, y0 - sc + 4, "exact", "fm2", "end")
+    for k, (lab, val, v, cls) in enumerate(LW_BARS):
+        cx = 128 + k * 106
+        h = v * sc
+        F.add(f'<rect x="{cx-bw/2}" y="{f2(y0-h)}" width="{bw}" height="{f2(h)}" rx="2" class="{cls}"/>')
+        F.text(cx, y0 - h - 8, val, "ftb")
+        words = lab.split(" ")
+        mid = (len(words) + 1) // 2
+        F.lines(cx, y0 + 20, [" ".join(words[:mid]) if len(words) < 4 else " ".join(words[:2]),
+                              " ".join(words[mid:]) if len(words) < 4 else " ".join(words[2:])], "ft", "middle", 15)
+    F.text(320, 274, "Tip over the lobe of the molecule, 1.55 eV photons, 1.09 V peak voltage", "fm2")
+
+
+@mcustom(LW, 2, 300)
+def _(F):
+    panel(F, 6, 8, 348, 284, "FORMULA ÷ EXACT RESULT")
+    F.text(22, 44, "charge that depends on the light’s phase", "fm2", "start")
+    x0, sc = 150, 7.2
+    for k, (lab, val, v, cls) in enumerate(LW_BARS):
+        y = 64 + k * 40
+        F.text(20, y + 22, lab, "ft", "start")
+        w = v * sc
+        F.add(f'<rect x="{x0+40}" y="{y}" width="{f2(w)}" height="26" rx="2" class="{cls}"/>')
+        F.text(x0 + 40 + w + 6, y + 18, val, "ftb", "start")
+    F.lines(M / 2, 268, ["Tip over the lobe of the molecule,", "1.55 eV photons, 1.09 V peak voltage"], "fm2", "middle", 14)
+
+
 # --------------------------------------------------------------------------
 # Writing the figures into the pages
 # --------------------------------------------------------------------------
@@ -2132,6 +2256,8 @@ MOBILE[(DF, 2)] = lambda F: [crop(16, 16, 296, 270), crop(328, 16, 296, 270)]
 SIZES = {
     ("functional-or-density-error", 1): (640, 240),
     ("functional-or-density-error", 2): (640, 300),
+    ("lightwave-stm-adsorbate", 1): (640, 340),
+    ("lightwave-stm-adsorbate", 2): (640, 296),
     ("can-parking-spots-help-catalysts", 1): (640, 300),
     ("can-parking-spots-help-catalysts", 2): (640, 320),
     ("carbodicarbene-coatings-on-gold", 1): (640, 318),

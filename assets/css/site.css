@@ -1575,3 +1575,9 @@ a.repo__name:hover { color: var(--ink); }
   .ex-fig .fig-d { display: none; }
   .ex-fig .fig-m { display: block; }
 }
+
+/* lightwave STM junction figure */
+.ftipb { fill: color-mix(in srgb, var(--ink-2) 78%, var(--surface)); }
+.fslabm { fill: color-mix(in srgb, var(--el-au) 50%, var(--surface)); }
+.fstep { stroke: var(--warm); stroke-width: 2; stroke-dasharray: 5 3; fill: none; }
+.fgapband { fill: var(--accent-soft); opacity: 0.75; }

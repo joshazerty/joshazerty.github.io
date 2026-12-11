@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why a textbook formula for lightwave microscopy fails at a molecule | Joshua M. Sims</title>
+<meta name="description" content="Lightwave microscopes read single molecules with the electric field of a light pulse, and a standard formula is used to interpret the signal. I tested the formula against exact quantum dynamics: it works when the voltage drops above the molecule and fails when it drops across it.">
+<link rel="canonical" href="https://joshazerty.github.io/explained/lightwave-stm-adsorbate.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Joshua M. Sims">
+<meta property="og:title" content="Why a textbook formula for lightwave microscopy fails at a molecule | Joshua M. Sims">
+<meta property="og:description" content="Lightwave microscopes read single molecules with the electric field of a light pulse, and a standard formula is used to interpret the signal. I tested the formula against exact quantum dynamics: it works when the voltage drops above the molecule and fails when it drops across it.">
+<meta property="og:url" content="https://joshazerty.github.io/explained/lightwave-stm-adsorbate.html">
+<meta property="og:image" content="https://joshazerty.github.io/assets/img/joshua-sims.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why a textbook formula for lightwave microscopy fails at a molecule | Joshua M. Sims">
+<meta name="twitter:description" content="Lightwave microscopes read single molecules with the electric field of a light pulse, and a standard formula is used to interpret the signal. I tested the formula against exact quantum dynamics: it works when the voltage drops above the molecule and fails when it drops across it.">
+<meta name="twitter:image" content="https://joshazerty.github.io/assets/img/joshua-sims.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","url":"https://joshazerty.github.io/explained/lightwave-stm-adsorbate.html","name":"Why a textbook formula for lightwave microscopy fails at a molecule | Joshua M. Sims","description":"Lightwave microscopes read single molecules with the electric field of a light pulse, and a standard formula is used to interpret the signal. I tested the formula against exact quantum dynamics: it works when the voltage drops above the molecule and fails when it drops across it.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://joshazerty.github.io/#website"},"about":{"@type":"Person","@id":"https://joshazerty.github.io/#person","name":"Joshua M. Sims"}}
+</script>
+
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=1796947200">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="kul-band">
+  <div class="wrap kul-band__inner">
+    <span class="kul-band__item">KU Leuven</span>
+    <a class="kul-band__item" href="https://chem.kuleuven.be/en/">Department of Chemistry</a>
+    <a class="kul-band__item" href="https://jeremyharveygroup.wordpress.com/">Theoretical and Computational Chemistry</a>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="nav__brand" href="../index.html">Joshua M. Sims</a>
+    <nav aria-label="Primary">
+      <ul class="nav__list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../software.html">Software</a></li>
+        <li><a href="../teaching.html">Teaching</a></li>
+        <li><a href="../cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap fade-up">
+      <p class="ex-kicker"><a href="../explained.html">In plain language</a> &middot; Surface science &middot; Ultrafast microscopy</p>
+      <h1>Why a textbook formula for lightwave microscopy fails at a molecule</h1>
+      <p class="ex-lede">Lightwave microscopes read single molecules with the electric field of a light pulse, and a standard formula is used to interpret the signal. I tested the formula against exact quantum dynamics: it works when the voltage drops above the molecule and fails when it drops across it.</p>
+    </div>
+  </section>
+
+  <section class="section section--flush" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="about">
+        <div class="prose ex-prose">
+          <p class="ex-note">This is a preprint: it has been posted for comment but has not yet been peer-reviewed. It has been submitted to Physical Review Letters.</p>
+          <h2>The background</h2>
+<p>A scanning tunnelling microscope brings a sharp metal tip a fraction of a nanometre from a surface. A small current of electrons jumps the gap, and how much jumps tells you what sits underneath, down to a single molecule. Usually the voltage across the gap is steady.</p>
+<p>In the lightwave version, the voltage is the electric field of a light pulse lasting a few femtoseconds, a few millionths of a billionth of a second. That is fast enough to follow electrons as they move. The pulse swings positive and negative and averages to nothing, but the junction does not respond evenly to the two directions, so a little net charge crosses the gap. That charge is the signal.</p>
+<p>To read it, people use a formula from the 1960s, the photon-assisted tunnelling model. It treats the oscillating voltage as sliding the electrons of one electrode up and down. If that is true, the ordinary current–voltage curve of the junction, measured with a steady voltage, is enough to predict the lightwave signal, including how it changes between tip positions.</p>
+<p>The formula assumes that the whole voltage drop happens in the empty gap, so the molecule simply moves with one electrode. A molecule sitting in the gap may feel part of the drop itself. As far as I could find, nobody had compared the formula with exact dynamics for that case.</p>
+<figure class="ex-fig">
+<svg class="fig-d" viewBox="0 0 640 340" role="img" aria-label="Three sketches of a tip, a molecule and a gold surface, each with a small plot of where the oscillating voltage drops. When the drop is above the molecule, between it and the tip, the textbook formula works. When the drop is spread across the whole gap, or falls right at the molecule, the formula is far too high."><defs><radialGradient id="x17-au" cx=".36" cy=".3" r=".72"><stop offset="0" class="g0-au"/><stop offset=".5" class="g1-au"/><stop offset="1" class="g2-au"/></radialGradient><radialGradient id="x17-c" cx=".36" cy=".3" r=".72"><stop offset="0" class="g0-c"/><stop offset=".5" class="g1-c"/><stop offset="1" class="g2-c"/></radialGradient></defs><rect x="16" y="16" width="196" height="308" rx="12" class="fpanel"/><text x="32" y="40" class="fhead ts">ABOVE THE MOLECULE</text><path d="M44 56 H114 L85 96 Q79 102 73 96Z" class="ftipb"/><rect x="30" y="222" width="98" height="20" rx="3" class="fslabm"/><circle cx="39" cy="222" r="8" fill="url(#x17-au)" class="b b-au"/><circle cx="55" cy="222" r="8" fill="url(#x17-au)" class="b b-au"/><circle cx="71" cy="222" r="8" fill="url(#x17-au)" class="b b-au"/><circle cx="87" cy="222" r="8" fill="url(#x17-au)" class="b b-au"/><circle cx="103" cy="222" r="8" fill="url(#x17-au)" class="b b-au"/><circle cx="119" cy="222" r="8" fill="url(#x17-au)" class="b b-au"/><line x1="71" y1="207" x2="87" y2="207" class="stk-o " stroke-width="5"/><line x1="71" y1="207" x2="87" y2="207" class="stk " stroke-width="3"/><circle cx="71" cy="207" r="8" fill="url(#x17-c)" class="b b-c hl"/><circle cx="87" cy="207" r="8" fill="url(#x17-c)" class="b b-c hl"/><line x1="24" y1="156" x2="136" y2="156" class="fstep"/><line x1="148" y1="222" x2="200" y2="222" class="faxis"/><line x1="148" y1="222" x2="148" y2="92" class="faxis"/><path d="M148 216 V156 H194 V100" class="fcurve" stroke-linejoin="round"/><text x="148" y="238" class="fm2">0</text><text x="194" y="238" class="fm2">1</text><text x="173" y="254" class="fm2">voltage</text><text x="114" y="282" class="ft">the voltage drops between</text><text x="114" y="297" class="ft">the molecule and the tip</text><text x="114" y="314" class="ftk">formula holds</text><rect x="222" y="16" width="196" height="308" rx="12" class="fpanel"/><text x="238" y="40" class="fhead ts">SPREAD OVER THE GAP</text><rect x="236" y="100" width="98" height="116" class="fgapband"/><path d="M250 56 H320 L291 96 Q285 102 279 96Z" class="ftipb"/><rect x="236" y="222" width="98" height="20" rx="3" class="fslabm"/><circle cx="245" cy="222" r="8" fill="url(#x17-au)" class="b b-au"/><circle cx="261" cy="222" r="8" fill="url(#x17-au)" class="b b-au"/><circle cx="277" cy="222" r="8" fill="url(#x17-au)" class="b b-au"/><circle cx="293" cy="222" r="8" fill="url(#x17-au)" class="b b-au"/><circle cx="309" cy="222" r="8" fill="url(#x17-au)" class="b b-au"/><circle cx="325" cy="222" r="8" fill="url(#x17-au)" class="b b-au"/><line x1="277" y1="207" x2="293" y2="207" class="stk-o " stroke-width="5"/><line x1="277" y1="207" x2="293" y2="207" class="stk " stroke-width="3"/><circle cx="277" cy="207" r="8" fill="url(#x17-c)" class="b b-c hl"/><circle cx="293" cy="207" r="8" fill="url(#x17-c)" class="b b-c hl"/><line x1="354" y1="222" x2="406" y2="222" class="faxis"/><line x1="354" y1="222" x2="354" y2="92" class="faxis"/><path d="M354 216 L400 100" class="fcurve" stroke-linejoin="round"/><text x="354" y="238" class="fm2">0</text><text x="400" y="238" class="fm2">1</text><text x="379" y="254" class="fm2">voltage</text><text x="320" y="282" class="ft">the voltage falls steadily</text><text x="320" y="297" class="ft">from surface to tip</text><text x="320" y="314" class="ftw">formula far too high</text><rect x="428" y="16" width="196" height="308" rx="12" class="fpanel"/><text x="444" y="40" class="fhead ts">AT THE MOLECULE</text><path d="M456 56 H526 L497 96 Q491 102 485 96Z" class="ftipb"/><rect x="442" y="222" width="98" height="20" rx="3" class="fslabm"/><circle cx="451" cy="222" r="8" fill="url(#x17-au)" class="b b-au"/><circle cx="467" cy="222" r="8" fill="url(#x17-au)" class="b b-au"/><circle cx="483" cy="222" r="8" fill="url(#x17-au)" class="b b-au"/><circle cx="499" cy="222" r="8" fill="url(#x17-au)" class="b b-au"/><circle cx="515" cy="222" r="8" fill="url(#x17-au)" class="b b-au"/><circle cx="531" cy="222" r="8" fill="url(#x17-au)" class="b b-au"/><line x1="483" y1="207" x2="499" y2="207" class="stk-o " stroke-width="5"/><line x1="483" y1="207" x2="499" y2="207" class="stk " stroke-width="3"/><circle cx="483" cy="207" r="8" fill="url(#x17-c)" class="b b-c hl"/><circle cx="499" cy="207" r="8" fill="url(#x17-c)" class="b b-c hl"/><line x1="436" y1="207" x2="548" y2="207" class="fstep"/><line x1="560" y1="222" x2="612" y2="222" class="faxis"/><line x1="560" y1="222" x2="560" y2="92" class="faxis"/><path d="M560 216 V207 H606 V100" class="fcurve" stroke-linejoin="round"/><text x="560" y="238" class="fm2">0</text><text x="606" y="238" class="fm2">1</text><text x="585" y="254" class="fm2">voltage</text><text x="526" y="282" class="ft">the voltage drops right</text><text x="526" y="297" class="ft">where the molecule sits</text><text x="526" y="314" class="ftw">formula far too high</text></svg>
+<svg class="fig-m" viewBox="0 0 360 776" role="img" aria-label="Three sketches of a tip, a molecule and a gold surface, each with a small plot of where the oscillating voltage drops. When the drop is above the molecule, between it and the tip, the textbook formula works. When the drop is spread across the whole gap, or falls right at the molecule, the formula is far too high."><defs><radialGradient id="x17m-au" cx=".36" cy=".3" r=".72"><stop offset="0" class="g0-au"/><stop offset=".5" class="g1-au"/><stop offset="1" class="g2-au"/></radialGradient><radialGradient id="x17m-c" cx=".36" cy=".3" r=".72"><stop offset="0" class="g0-c"/><stop offset=".5" class="g1-c"/><stop offset="1" class="g2-c"/></radialGradient></defs><rect x="6" y="8" width="348" height="246" rx="12" class="fpanel"/><text x="22" y="34" class="fhead ts">ABOVE THE MOLECULE</text><path d="M34 52 H104 L75 92 Q69 98 63 92Z" class="ftipb"/><rect x="20" y="218" width="98" height="20" rx="3" class="fslabm"/><circle cx="29" cy="218" r="8" fill="url(#x17m-au)" class="b b-au"/><circle cx="45" cy="218" r="8" fill="url(#x17m-au)" class="b b-au"/><circle cx="61" cy="218" r="8" fill="url(#x17m-au)" class="b b-au"/><circle cx="77" cy="218" r="8" fill="url(#x17m-au)" class="b b-au"/><circle cx="93" cy="218" r="8" fill="url(#x17m-au)" class="b b-au"/><circle cx="109" cy="218" r="8" fill="url(#x17m-au)" class="b b-au"/><line x1="61" y1="203" x2="77" y2="203" class="stk-o " stroke-width="5"/><line x1="61" y1="203" x2="77" y2="203" class="stk " stroke-width="3"/><circle cx="61" cy="203" r="8" fill="url(#x17m-c)" class="b b-c hl"/><circle cx="77" cy="203" r="8" fill="url(#x17m-c)" class="b b-c hl"/><line x1="14" y1="152" x2="126" y2="152" class="fstep"/><line x1="138" y1="218" x2="190" y2="218" class="faxis"/><line x1="138" y1="218" x2="138" y2="88" class="faxis"/><path d="M138 212 V152 H184 V96" class="fcurve" stroke-linejoin="round"/><text x="138" y="234" class="fm2">0</text><text x="184" y="234" class="fm2">1</text><text x="163" y="250" class="fm2">voltage</text><text x="208" y="104" class="ft ts">the voltage drops between</text><text x="208" y="119" class="ft ts">the molecule and the tip</text><text x="208" y="158" class="ftk ts">formula holds</text><rect x="6" y="262" width="348" height="246" rx="12" class="fpanel"/><text x="22" y="288" class="fhead ts">SPREAD OVER THE GAP</text><rect x="20" y="350" width="98" height="116" class="fgapband"/><path d="M34 306 H104 L75 346 Q69 352 63 346Z" class="ftipb"/><rect x="20" y="472" width="98" height="20" rx="3" class="fslabm"/><circle cx="29" cy="472" r="8" fill="url(#x17m-au)" class="b b-au"/><circle cx="45" cy="472" r="8" fill="url(#x17m-au)" class="b b-au"/><circle cx="61" cy="472" r="8" fill="url(#x17m-au)" class="b b-au"/><circle cx="77" cy="472" r="8" fill="url(#x17m-au)" class="b b-au"/><circle cx="93" cy="472" r="8" fill="url(#x17m-au)" class="b b-au"/><circle cx="109" cy="472" r="8" fill="url(#x17m-au)" class="b b-au"/><line x1="61" y1="457" x2="77" y2="457" class="stk-o " stroke-width="5"/><line x1="61" y1="457" x2="77" y2="457" class="stk " stroke-width="3"/><circle cx="61" cy="457" r="8" fill="url(#x17m-c)" class="b b-c hl"/><circle cx="77" cy="457" r="8" fill="url(#x17m-c)" class="b b-c hl"/><line x1="138" y1="472" x2="190" y2="472" class="faxis"/><line x1="138" y1="472" x2="138" y2="342" class="faxis"/><path d="M138 466 L184 350" class="fcurve" stroke-linejoin="round"/><text x="138" y="488" class="fm2">0</text><text x="184" y="488" class="fm2">1</text><text x="163" y="504" class="fm2">voltage</text><text x="208" y="358" class="ft ts">the voltage falls steadily</text><text x="208" y="373" class="ft ts">from surface to tip</text><text x="208" y="412" class="ftw ts">formula far</text><text x="208" y="430" class="ftw ts">too high</text><rect x="6" y="516" width="348" height="246" rx="12" class="fpanel"/><text x="22" y="542" class="fhead ts">AT THE MOLECULE</text><path d="M34 560 H104 L75 600 Q69 606 63 600Z" class="ftipb"/><rect x="20" y="726" width="98" height="20" rx="3" class="fslabm"/><circle cx="29" cy="726" r="8" fill="url(#x17m-au)" class="b b-au"/><circle cx="45" cy="726" r="8" fill="url(#x17m-au)" class="b b-au"/><circle cx="61" cy="726" r="8" fill="url(#x17m-au)" class="b b-au"/><circle cx="77" cy="726" r="8" fill="url(#x17m-au)" class="b b-au"/><circle cx="93" cy="726" r="8" fill="url(#x17m-au)" class="b b-au"/><circle cx="109" cy="726" r="8" fill="url(#x17m-au)" class="b b-au"/><line x1="61" y1="711" x2="77" y2="711" class="stk-o " stroke-width="5"/><line x1="61" y1="711" x2="77" y2="711" class="stk " stroke-width="3"/><circle cx="61" cy="711" r="8" fill="url(#x17m-c)" class="b b-c hl"/><circle cx="77" cy="711" r="8" fill="url(#x17m-c)" class="b b-c hl"/><line x1="14" y1="711" x2="126" y2="711" class="fstep"/><line x1="138" y1="726" x2="190" y2="726" class="faxis"/><line x1="138" y1="726" x2="138" y2="596" class="faxis"/><path d="M138 720 V711 H184 V604" class="fcurve" stroke-linejoin="round"/><text x="138" y="742" class="fm2">0</text><text x="184" y="742" class="fm2">1</text><text x="163" y="758" class="fm2">voltage</text><text x="208" y="612" class="ft ts">the voltage drops right</text><text x="208" y="627" class="ft ts">where the molecule sits</text><text x="208" y="666" class="ftw ts">formula far</text><text x="208" y="684" class="ftw ts">too high</text></svg>
+<figcaption><span class="ex-fig__n">Fig. 1</span>The formula assumes the molecule rides along with one electrode. That is true when the voltage drops above it, and false when any of the drop falls across it. The orange line marks where the voltage changes; the small plot shows how far it has dropped at each height. (Schematic.)</figcaption>
+</figure>
+          <h2>What we found</h2>
+<p>I built a two-dimensional model of the junction: a metal surface, a tip, and a small two-atom molecule with an empty level that a near-infrared photon (1.55 eV) can just reach. Then I solved the time-dependent Schrödinger equation, the exact quantum equation of motion for an electron, while a pulse passed, and counted the charge that crossed. The formula was fed the static current–voltage curve of the very same junction. Because both come from one system, any mismatch is a fault of the formula, not of a parameter.</p>
+<p>When the voltage drops between the molecule and the tip, the formula is good to about 1&nbsp;%, at every photon energy I tried from 0.6 to 2 eV. When part of the drop falls across the molecule, it fails. At 1.55 eV the charge that depends on the phase of the light (where the wave crests sit under the pulse) comes out up to 18 times too large. The average charge is off by a factor of up to 3.6.</p>
+<p>The failure is not only one of size. With a steady field across the gap, which is the realistic case, the formula gets the field dependence wrong and the contrast between two tip positions wrong, and for some fields the sign of the charge as well. One field value where the two agree turned out to be a point where the curves cross, not a range where the formula can be trusted.</p>
+<p>What matters is where the drop is, not how large it is. A uniform field in the gap and a profile with no field in the gap but a step at the molecule gave the same phase-dependent charge to within 0.04 at every photon energy.</p>
+<figure class="ex-fig">
+<svg class="fig-d" viewBox="0 0 640 296" role="img" aria-label="Bar chart of how many times too large the formula's light-phase-dependent charge is, for five voltage profiles. A drop above the molecule agrees with the exact result. A drop at the top edge of the molecule gives 1.5 times, below it 2.3 times, through it 10 times, and spread over the gap 17 times."><rect x="16" y="16" width="608" height="270" rx="12" class="fpanel"/><text x="32" y="40" class="fhead ts">FORMULA ÷ EXACT RESULT</text><text x="244" y="40" class="fm2 ts">for the charge that depends on the light’s phase</text><line x1="70" y1="171" x2="604" y2="171" class="fgrid"/><text x="62" y="175" class="fm2 te">5×</text><line x1="70" y1="128" x2="604" y2="128" class="fgrid"/><text x="62" y="132" class="fm2 te">10×</text><line x1="70" y1="85" x2="604" y2="85" class="fgrid"/><text x="62" y="89" class="fm2 te">15×</text><line x1="70" y1="214" x2="604" y2="214" class="faxis"/><line x1="70" y1="205.4" x2="604" y2="205.4" class="fref"/><text x="62" y="209.4" class="fm2 te">exact</text><rect x="95.0" y="205.4" width="66" height="8.6" rx="2" class="fmA"/><text x="128" y="197.4" class="ftb">agrees</text><text x="128" y="234" class="ft">drop above</text><text x="128" y="249" class="ft">the molecule</text><rect x="201.0" y="201.1" width="66" height="12.9" rx="2" class="fmB"/><text x="234" y="193.1" class="ftb">1.5×</text><text x="234" y="234" class="ft">drop at</text><text x="234" y="249" class="ft">its top edge</text><rect x="307.0" y="194.2" width="66" height="19.8" rx="2" class="fmB"/><text x="340" y="186.2" class="ftb">2.3×</text><text x="340" y="234" class="ft">drop below</text><text x="340" y="249" class="ft">the molecule</text><rect x="413.0" y="128" width="66" height="86" rx="2" class="fmB"/><text x="446" y="120" class="ftb">10×</text><text x="446" y="234" class="ft">drop through</text><text x="446" y="249" class="ft">the molecule</text><rect x="519.0" y="67.8" width="66" height="146.2" rx="2" class="fmB"/><text x="552" y="59.8" class="ftb">17×</text><text x="552" y="234" class="ft">drop spread</text><text x="552" y="249" class="ft">over the gap</text><text x="320" y="274" class="fm2">Tip over the lobe of the molecule, 1.55 eV photons, 1.09 V peak voltage</text></svg>
+<svg class="fig-m" viewBox="0 0 360 300" role="img" aria-label="Bar chart of how many times too large the formula's light-phase-dependent charge is, for five voltage profiles. A drop above the molecule agrees with the exact result. A drop at the top edge of the molecule gives 1.5 times, below it 2.3 times, through it 10 times, and spread over the gap 17 times."><rect x="6" y="8" width="348" height="284" rx="12" class="fpanel"/><text x="22" y="32" class="fhead ts">FORMULA ÷ EXACT RESULT</text><text x="22" y="44" class="fm2 ts">charge that depends on the light’s phase</text><text x="20" y="86" class="ft ts">drop above the molecule</text><rect x="190" y="64" width="7.2" height="26" rx="2" class="fmA"/><text x="203.2" y="82" class="ftb ts">agrees</text><text x="20" y="126" class="ft ts">drop at its top edge</text><rect x="190" y="104" width="10.8" height="26" rx="2" class="fmB"/><text x="206.8" y="122" class="ftb ts">1.5×</text><text x="20" y="166" class="ft ts">drop below the molecule</text><rect x="190" y="144" width="16.6" height="26" rx="2" class="fmB"/><text x="212.6" y="162" class="ftb ts">2.3×</text><text x="20" y="206" class="ft ts">drop through the molecule</text><rect x="190" y="184" width="72" height="26" rx="2" class="fmB"/><text x="268" y="202" class="ftb ts">10×</text><text x="20" y="246" class="ft ts">drop spread over the gap</text><rect x="190" y="224" width="122.4" height="26" rx="2" class="fmB"/><text x="318.4" y="242" class="ftb ts">17×</text><text x="180" y="268" class="fm2">Tip over the lobe of the molecule,</text><text x="180" y="282" class="fm2">1.55 eV photons, 1.09 V peak voltage</text></svg>
+<figcaption><span class="ex-fig__n">Fig. 2</span>How far off the formula is for the charge that depends on the light’s phase, for five voltage profiles. Each bar is the formula’s charge divided by the exact one. For the drop above the molecule the two agree within the accuracy of the calculation.</figcaption>
+</figure>
+<p>There are limits. This is a one-electron model with a frozen potential and no screening, imposed by hand rather than computed, so it shows that the formula can fail, not by how much it fails in a given experiment. Whether the same holds for a three-dimensional junction with a potential from density functional theory is the next thing I am working on.</p>
+          <h2>Why it matters</h2>
+<p>Lightwave microscopes are starting to resolve single molecules in near-infrared light. If their phase-resolved signals are read with this formula, the result can be wrong by a large factor and sometimes in sign, unless the voltage profile across the junction is known. For now that profile is the thing to establish before trusting the interpretation.</p>
+          <div class="ex-links"><a class="btn btn--primary" href="https://doi.org/10.26434/chemrxiv.15013788/v1">Read the paper</a><a class="btn btn--ghost" href="../assets/files/papers/Sims2026_ChemRxiv_LW-STM_preprint.pdf">Pre-print PDF</a></div>
+        </div>
+
+        <aside class="ex-aside" aria-label="About the paper">
+          <dl class="facts">
+            <dt>PAPER</dt>
+            <dd>Test of the photon-assisted tunneling model for lightwave-driven scanning tunneling microscopy of an adsorbate</dd>
+            <dt>AUTHORS</dt>
+            <dd><b>Sims, J. M.</b></dd>
+            <dt>PUBLISHED IN</dt>
+            <dd>ChemRxiv (preprint), submitted to Physical Review Letters</dd>
+            <dt>DOI</dt>
+            <dd><a href="https://doi.org/10.26434/chemrxiv.15013788/v1">10.26434/chemrxiv.15013788/v1</a></dd>
+            <dt>ALL PAPERS</dt>
+            <dd><a href="../explained.html">Papers in plain language</a><br><a href="../publications.html">Full publication list</a></dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <h2>Get in touch</h2>
+        <p>Write to me about collaboration, whether that is an experimental result in
+          need of a mechanism, a system that resists the usual methods, a project
+          for a student, or simply a question.</p>
+        <p style="margin-top:1rem">
+          <a class="link" href="mailto:joshua.sims@kuleuven.be">joshua.sims@kuleuven.be</a>
+        </p>
+      </div>
+      <div>
+        <p class="footer__label">Site</p>
+        <ul class="footer__list">
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../publications.html">Publications</a></li>
+          <li><a href="../explained.html">Plain language</a></li>
+          <li><a href="../software.html">Software</a></li>
+          <li><a href="../teaching.html">Teaching</a></li>
+          <li><a href="../cv.html">CV</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__label">Elsewhere</p>
+        <ul class="footer__list">
+          <li><a href="https://scholar.google.com/citations?user=gj6e7KIAAAAJ">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0002-8279-3010">ORCID</a></li>
+          <li><a href="https://github.com/joshazerty">GitHub</a></li>
+          <li><a href="https://jeremyharveygroup.wordpress.com/">Harvey group</a></li>
+          <li><a href="https://www.kuleuven.be/wieiswie/en/person/00183421">KU Leuven profile</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>Joshua M. Sims, Department of Chemistry, KU Leuven</span>
+      <span>Built as a static site, no tracking</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
