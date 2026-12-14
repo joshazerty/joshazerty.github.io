@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We let an AI agent run a twelve-day catalysis study | Joshua M. Sims</title>
+<meta name="description" content="We gave an AI agent a chemistry problem, the experimental paper behind it and a set of tools, then mostly stayed out of its way. In twelve days it ran over a thousand calculations, explained how the catalyst dies, and got partway to explaining how it works.">
+<link rel="canonical" href="https://joshazerty.github.io/explained/ai-agent-runs-a-catalysis-study.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Joshua M. Sims">
+<meta property="og:title" content="We let an AI agent run a twelve-day catalysis study | Joshua M. Sims">
+<meta property="og:description" content="We gave an AI agent a chemistry problem, the experimental paper behind it and a set of tools, then mostly stayed out of its way. In twelve days it ran over a thousand calculations, explained how the catalyst dies, and got partway to explaining how it works.">
+<meta property="og:url" content="https://joshazerty.github.io/explained/ai-agent-runs-a-catalysis-study.html">
+<meta property="og:image" content="https://joshazerty.github.io/assets/img/joshua-sims.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="We let an AI agent run a twelve-day catalysis study | Joshua M. Sims">
+<meta name="twitter:description" content="We gave an AI agent a chemistry problem, the experimental paper behind it and a set of tools, then mostly stayed out of its way. In twelve days it ran over a thousand calculations, explained how the catalyst dies, and got partway to explaining how it works.">
+<meta name="twitter:image" content="https://joshazerty.github.io/assets/img/joshua-sims.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","url":"https://joshazerty.github.io/explained/ai-agent-runs-a-catalysis-study.html","name":"We let an AI agent run a twelve-day catalysis study | Joshua M. Sims","description":"We gave an AI agent a chemistry problem, the experimental paper behind it and a set of tools, then mostly stayed out of its way. In twelve days it ran over a thousand calculations, explained how the catalyst dies, and got partway to explaining how it works.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://joshazerty.github.io/#website"},"about":{"@type":"Person","@id":"https://joshazerty.github.io/#person","name":"Joshua M. Sims"}}
+</script>
+
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=1796601600">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="kul-band">
+  <div class="wrap kul-band__inner">
+    <span class="kul-band__item">KU Leuven</span>
+    <a class="kul-band__item" href="https://chem.kuleuven.be/en/">Department of Chemistry</a>
+    <a class="kul-band__item" href="https://jeremyharveygroup.wordpress.com/">Theoretical and Computational Chemistry</a>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="nav__brand" href="../index.html">Joshua M. Sims</a>
+    <nav aria-label="Primary">
+      <ul class="nav__list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../software.html">Software</a></li>
+        <li><a href="../teaching.html">Teaching</a></li>
+        <li><a href="../cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap fade-up">
+      <p class="ex-kicker"><a href="../explained.html">In plain language</a> &middot; Catalysis &middot; Computational chemistry &middot; AI agents</p>
+      <h1>We let an AI agent run a twelve-day catalysis study</h1>
+      <p class="ex-lede">We gave an AI agent a chemistry problem, the experimental paper behind it and a set of tools, then mostly stayed out of its way. In twelve days it ran over a thousand calculations, explained how the catalyst dies, and got partway to explaining how it works.</p>
+    </div>
+  </section>
+
+  <section class="section section--flush" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="about">
+        <div class="prose ex-prose">
+          <p class="ex-note">This is a preprint: it has been posted for comment but has not yet been peer-reviewed. It has been submitted to Faraday Discussions.</p>
+          <h2>The background</h2>
+<p>To find out how a catalyst works, a computational chemist proposes the steps of the reaction, computes the energy of every molecule and every barrier along the way, and checks whether the result predicts what experimenters measure. A study like this takes months and hundreds of small decisions: which method to trust, which structures to try, when a calculation has really finished, when to give up on an idea.</p>
+<p>AI agents are language models that plan a task and carry it out by running software themselves. We wanted to know whether one could take on a whole mechanistic study, with experimental data as the judge.</p>
+<p>The test was a ruthenium catalyst that joins an acid to an alkyne to make an ester, a reaction used on the way to vitamin A. Experimenters had followed it by NMR while it ran and measured two things: how fast product forms, and how fast the catalyst dies. The two follow different rules. The dying depends on the square root of the amount of catalyst, which is unusual, and nobody had explained it.</p>
+          <h2>How the agent worked</h2>
+<p>The agent was Claude, made by Anthropic. It had seven command-line tools I wrote, each of which checks its own output. One, for example, accepts a transition state only if it leads back down to the right starting point and product. The agent got the experimental paper and its supporting information, then planned the study and handed pieces of it to five helper agents of its own: one to test the deactivation idea, one to benchmark methods, one for the final energies, and so on. Jobs went to five computing clusters.</p>
+<p>Every calculation and every decision went into a log. Each entry carries a fingerprint of the one before it, so nothing can be changed afterwards without it showing.</p>
+<figure class="ex-fig">
+<svg class="fig-d" viewBox="0 0 640 404" role="img" aria-label="Bar chart of the twelve-day run. Grey-blue bars show the calculations the agent launched each day: 356 on day 1, 109 on day 2, 352 on day 3, 85 on day 4, 135 on day 5, none on day 6, 72 on day 7 and 10 on day 8. Above the bars, six small markers show every input from the two of us: starting the study and approving its plan on day 1, accepting its method choices on day 2, approving a tool fix on day 6, and on day 7 suggesting one extra check and reporting that a computer was back online. In total, 1,119 calculations and 162,500 processor-hours."><rect x="16" y="16" width="608" height="372" rx="12" class="fpanel"/><text x="32" y="40" class="fhead ts">TWELVE DAYS, ONE RUN</text><text x="60" y="62" class="fm ts">OUR INPUT</text><line x1="66" y1="84" x2="606" y2="84" class="fgrid"/><circle cx="79.5" cy="84" r="9" class="fmsg"/><text x="79.5" y="88" class="fel-lbl">1</text><circle cx="99.8" cy="84" r="9" class="fmsg"/><text x="99.8" y="88" class="fel-lbl">P</text><circle cx="120" cy="84" r="9" class="fmsg"/><text x="120" y="88" class="fel-lbl">2</text><circle cx="318" cy="84" r="9" class="fmsg"/><text x="318" y="88" class="fel-lbl">3</text><circle cx="338.2" cy="84" r="9" class="fmsg"/><text x="338.2" y="88" class="fel-lbl">4</text><circle cx="358.5" cy="84" r="9" class="fmsg"/><text x="358.5" y="88" class="fel-lbl">5</text><text x="60" y="116" class="fm ts">CALCULATIONS THE AGENT LAUNCHED</text><line x1="66" y1="240.7" x2="606" y2="240.7" class="fgrid"/><text x="60" y="244.7" class="fm2 te">100</text><line x1="66" y1="201.3" x2="606" y2="201.3" class="fgrid"/><text x="60" y="205.3" class="fm2 te">200</text><line x1="66" y1="162" x2="606" y2="162" class="fgrid"/><text x="60" y="166" class="fm2 te">300</text><rect x="74.5" y="140" width="28" height="140" rx="2" class="fbark"/><text x="88.5" y="134" class="fm2">356</text><text x="88.5" y="297" class="fm2">1</text><rect x="119.5" y="237.1" width="28" height="42.9" rx="2" class="fbark"/><text x="133.5" y="231.1" class="fm2">109</text><text x="133.5" y="297" class="fm2">2</text><rect x="164.5" y="141.6" width="28" height="138.4" rx="2" class="fbark"/><text x="178.5" y="135.6" class="fm2">352</text><text x="178.5" y="297" class="fm2">3</text><rect x="209.5" y="246.6" width="28" height="33.4" rx="2" class="fbark"/><text x="223.5" y="240.6" class="fm2">85</text><text x="223.5" y="297" class="fm2">4</text><rect x="254.5" y="226.9" width="28" height="53.1" rx="2" class="fbark"/><text x="268.5" y="220.9" class="fm2">135</text><text x="268.5" y="297" class="fm2">5</text><text x="313.5" y="297" class="fm2">6</text><rect x="344.5" y="251.7" width="28" height="28.3" rx="2" class="fbark"/><text x="358.5" y="245.7" class="fm2">72</text><text x="358.5" y="297" class="fm2">7</text><rect x="389.5" y="276.1" width="28" height="3.9" rx="2" class="fbark"/><text x="403.5" y="270.1" class="fm2">10</text><text x="403.5" y="297" class="fm2">8</text><text x="448.5" y="297" class="fm2">9</text><text x="493.5" y="297" class="fm2">10</text><text x="538.5" y="297" class="fm2">11</text><text x="583.5" y="297" class="fm2">12</text><line x1="66" y1="280" x2="606" y2="280" class="faxis"/><text x="336" y="313" class="fm2">day</text><text x="602" y="178" class="ftb te">1,119 calculations</text><text x="602" y="197" class="ft te">162,500 processor-hours</text><text x="602" y="216" class="ftw te">6 inputs from us</text><circle cx="48" cy="342" r="8" class="fmsg"/><text x="48" y="346" class="fel-lbl">1</text><text x="62" y="346" class="ft ts">start the study</text><circle cx="244" cy="342" r="8" class="fmsg"/><text x="244" y="346" class="fel-lbl">P</text><text x="258" y="346" class="ft ts">approve its plan</text><circle cx="440" cy="342" r="8" class="fmsg"/><text x="440" y="346" class="fel-lbl">2</text><text x="454" y="346" class="ft ts">accept its method choices</text><circle cx="48" cy="366" r="8" class="fmsg"/><text x="48" y="370" class="fel-lbl">3</text><text x="62" y="370" class="ft ts">approve a tool fix</text><circle cx="244" cy="366" r="8" class="fmsg"/><text x="244" y="370" class="fel-lbl">4</text><text x="258" y="370" class="ft ts">suggest one extra check</text><circle cx="440" cy="366" r="8" class="fmsg"/><text x="440" y="370" class="fel-lbl">5</text><text x="454" y="370" class="ft ts">a computer is back online</text></svg>
+<svg class="fig-m" viewBox="0 0 360 624" role="img" aria-label="Bar chart of the twelve-day run. Grey-blue bars show the calculations the agent launched each day: 356 on day 1, 109 on day 2, 352 on day 3, 85 on day 4, 135 on day 5, none on day 6, 72 on day 7 and 10 on day 8. Above the bars, six small markers show every input from the two of us: starting the study and approving its plan on day 1, accepting its method choices on day 2, approving a tool fix on day 6, and on day 7 suggesting one extra check and reporting that a computer was back online. In total, 1,119 calculations and 162,500 processor-hours."><rect x="6" y="8" width="348" height="608" rx="12" class="fpanel"/><text x="22" y="32" class="fhead ts">TWELVE DAYS, ONE RUN</text><text x="70" y="56" class="fm ts">CALCULATIONS LAUNCHED</text><text x="318" y="56" class="fm">US</text><line x1="70" y1="66" x2="70" y2="378" class="faxis"/><text x="60" y="83" class="fm2 te">day 1</text><rect x="70" y="71" width="176" height="16" rx="2" class="fbark"/><text x="251" y="83" class="fm2 ts">356</text><text x="60" y="109" class="fm2 te">day 2</text><rect x="70" y="97" width="53.9" height="16" rx="2" class="fbark"/><text x="128.9" y="109" class="fm2 ts">109</text><text x="60" y="135" class="fm2 te">day 3</text><rect x="70" y="123" width="174" height="16" rx="2" class="fbark"/><text x="249" y="135" class="fm2 ts">352</text><text x="60" y="161" class="fm2 te">day 4</text><rect x="70" y="149" width="42" height="16" rx="2" class="fbark"/><text x="117" y="161" class="fm2 ts">85</text><text x="60" y="187" class="fm2 te">day 5</text><rect x="70" y="175" width="66.7" height="16" rx="2" class="fbark"/><text x="141.7" y="187" class="fm2 ts">135</text><text x="60" y="213" class="fm2 te">day 6</text><text x="60" y="239" class="fm2 te">day 7</text><rect x="70" y="227" width="35.6" height="16" rx="2" class="fbark"/><text x="110.6" y="239" class="fm2 ts">72</text><text x="60" y="265" class="fm2 te">day 8</text><rect x="70" y="253" width="4.9" height="16" rx="2" class="fbark"/><text x="79.9" y="265" class="fm2 ts">10</text><text x="60" y="291" class="fm2 te">day 9</text><text x="60" y="317" class="fm2 te">day 10</text><text x="60" y="343" class="fm2 te">day 11</text><text x="60" y="369" class="fm2 te">day 12</text><circle cx="308" cy="79" r="8" class="fmsg"/><text x="308" y="83" class="fel-lbl">1</text><circle cx="328" cy="79" r="8" class="fmsg"/><text x="328" y="83" class="fel-lbl">P</text><circle cx="318" cy="105" r="8" class="fmsg"/><text x="318" y="109" class="fel-lbl">2</text><circle cx="318" cy="209" r="8" class="fmsg"/><text x="318" y="213" class="fel-lbl">3</text><circle cx="308" cy="235" r="8" class="fmsg"/><text x="308" y="239" class="fel-lbl">4</text><circle cx="328" cy="235" r="8" class="fmsg"/><text x="328" y="239" class="fel-lbl">5</text><text x="22" y="412" class="ftb ts">1,119 calculations</text><text x="22" y="431" class="ft ts">162,500 processor-hours</text><text x="22" y="450" class="ftw ts">6 inputs from us</text><circle cx="30" cy="480" r="8" class="fmsg"/><text x="30" y="484" class="fel-lbl">1</text><text x="46" y="484" class="ft ts">start the study</text><circle cx="30" cy="502" r="8" class="fmsg"/><text x="30" y="506" class="fel-lbl">P</text><text x="46" y="506" class="ft ts">approve its plan</text><circle cx="30" cy="524" r="8" class="fmsg"/><text x="30" y="528" class="fel-lbl">2</text><text x="46" y="528" class="ft ts">accept its method choices</text><circle cx="30" cy="546" r="8" class="fmsg"/><text x="30" y="550" class="fel-lbl">3</text><text x="46" y="550" class="ft ts">approve a tool fix</text><circle cx="30" cy="568" r="8" class="fmsg"/><text x="30" y="572" class="fel-lbl">4</text><text x="46" y="572" class="ft ts">suggest one extra check</text><circle cx="30" cy="590" r="8" class="fmsg"/><text x="30" y="594" class="fel-lbl">5</text><text x="46" y="594" class="ft ts">a computer is back online</text></svg>
+<figcaption><span class="ex-fig__n">Fig. 1</span>The whole run, day by day. Bars: calculations the agent launched. Orange markers: everything we contributed, which was five short messages and one plan approval. The log stopped recording new calculations after day 8, so the daily counts are a minimum.</figcaption>
+</figure>
+<p>Jeremy and I wrote to it five times and approved its plan once. Four of those inputs started or approved work, and one told it a cluster was back online. Only one changed what it did: we suggested a more exact coupled-cluster check on the step that was causing trouble. We never gave it a structure, an energy or a mechanism.</p>
+<p>It also made its own decisions about method. Before spending computer time, it ran quick kinetic simulations of 14 candidate ways the catalyst could die, and found that only schemes where the catalyst first sheds a fragment give the square-root rule. It then tested twelve methods against accurate reference energies, picked one, and wrote down that any conclusion resting on 1 or 2 kcal/mol would need checking with a more exact method.</p>
+          <h2>What it found</h2>
+<p>For the dying catalyst, it found a pathway that fits the measurements. The catalyst lets go of one of its carboxylate groups and becomes a positively charged ion. If acid is bound to that ion, nothing happens; if the alkyne gets there first, the ion is rearranged into a form that cannot return to the cycle. With the most accurate energies the agent computed, this scheme reproduces all three measured dependences, on catalyst, alkyne and acid. Some questions remain, which the paper discusses: the agent did not compute the route to the dead products seen in the experiments.</p>
+<p>For the productive cycle it did less well. It built a complete cycle, but its slowest step is far too slow, and it predicts the catalyst should spend its time in the wrong form. The agent traced this to a single quantity: in its model, the ruthenium gets stuck in a ring-shaped complex with the half-made product instead of releasing it. Twelve alternative routes did not get round the problem. So it proposed three experiments that could settle what is going on, including labelling one carbon of the alkyne so that the stuck species, if it exists, would show up in NMR.</p>
+          <h2>The agent also fixed its own tools</h2>
+<p>Things broke along the way, and the agent mostly repaired them itself. Progress lines printed by the quantum chemistry program broke the agent&rsquo;s parser, which then quietly read an old energy file; the agent fixed the parser and added a check. Sixteen results were lost to a full disk while the jobs reported success; it added a size check before copying files back. Of the eight changes to the tools and working rules, three were made during the study and five in a review we asked it to do afterwards.</p>
+          <h2>Why it matters</h2>
+<p>An agent carried a real mechanistic study from planning to proposed experiments, with very little from us, and left a record that anyone can check step by step. It also got the catalytic cycle only partly right. The tools and checks built around the language model mattered as much as the model, and that side of the work has hardly been explored.</p>
+          <div class="ex-links"><a class="btn btn--primary" href="https://doi.org/10.26434/chemrxiv.15013885/v1">Read the paper</a><a class="btn btn--ghost" href="../assets/files/papers/Sims2026_ChemRxiv_Ru-agent_preprint.pdf">Pre-print PDF</a></div>
+        </div>
+
+        <aside class="ex-aside" aria-label="About the paper">
+          <dl class="facts">
+            <dt>PAPER</dt>
+            <dd>An autonomous agent for computational mechanistic studies: deactivation and turnover in Ru(II)&ndash;dppe-catalysed addition of carboxylic acids to terminal alkynes</dd>
+            <dt>AUTHORS</dt>
+            <dd><b>Sims, J. M.</b>; Harvey, J. N.</dd>
+            <dt>PUBLISHED IN</dt>
+            <dd>ChemRxiv (preprint), submitted to Faraday Discussions</dd>
+            <dt>DOI</dt>
+            <dd><a href="https://doi.org/10.26434/chemrxiv.15013885/v1">10.26434/chemrxiv.15013885/v1</a></dd>
+            <dt>ALL PAPERS</dt>
+            <dd><a href="../explained.html">Papers in plain language</a><br><a href="../publications.html">Full publication list</a></dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <h2>Get in touch</h2>
+        <p>Write to me about collaboration, whether that is an experimental result in
+          need of a mechanism, a system that resists the usual methods, a project
+          for a student, or simply a question.</p>
+        <p style="margin-top:1rem">
+          <a class="link" href="mailto:joshua.sims@kuleuven.be">joshua.sims@kuleuven.be</a>
+        </p>
+      </div>
+      <div>
+        <p class="footer__label">Site</p>
+        <ul class="footer__list">
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../publications.html">Publications</a></li>
+          <li><a href="../explained.html">Plain language</a></li>
+          <li><a href="../software.html">Software</a></li>
+          <li><a href="../teaching.html">Teaching</a></li>
+          <li><a href="../cv.html">CV</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__label">Elsewhere</p>
+        <ul class="footer__list">
+          <li><a href="https://scholar.google.com/citations?user=gj6e7KIAAAAJ">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0002-8279-3010">ORCID</a></li>
+          <li><a href="https://github.com/joshazerty">GitHub</a></li>
+          <li><a href="https://jeremyharveygroup.wordpress.com/">Harvey group</a></li>
+          <li><a href="https://www.kuleuven.be/wieiswie/en/person/00183421">KU Leuven profile</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>Joshua M. Sims, Department of Chemistry, KU Leuven</span>
+      <span>Built as a static site, no tracking</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
