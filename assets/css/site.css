@@ -1581,3 +1581,6 @@ a.repo__name:hover { color: var(--ink); }
 .fslabm { fill: color-mix(in srgb, var(--el-au) 50%, var(--surface)); }
 .fstep { stroke: var(--warm); stroke-width: 2; stroke-dasharray: 5 3; fill: none; }
 .fgapband { fill: var(--accent-soft); opacity: 0.75; }
+
+/* AI-agent run figure: our input markers */
+.fmsg { fill: var(--warm); }

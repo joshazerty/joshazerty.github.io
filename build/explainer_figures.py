@@ -2249,11 +2249,104 @@ def _(F):
     F.lines(M / 2, 268, ["Tip over the lobe of the molecule,", "1.55 eV photons, 1.09 V peak voltage"], "fm2", "middle", 14)
 
 
+# ---- An AI agent runs a mechanistic study ----------------------------------
+
+AG = "ai-agent-runs-a-catalysis-study"
+
+# calculations written to the run's log per day (paper, Fig. 2a)
+AG_CALCS = [356, 109, 352, 85, 135, 0, 72, 10, 0, 0, 0, 0]
+# our six inputs: label, where it sits on the day axis (spread a little so
+# the day-1 and day-7 markers do not overlap), short meaning
+AG_MSGS = [
+    ("1", 0.8, "start the study"),
+    ("P", 1.25, "approve its plan"),
+    ("2", 1.7, "accept its method choices"),
+    ("3", 6.1, "approve a tool fix"),
+    ("4", 6.55, "suggest one extra check"),
+    ("5", 7.0, "a computer is back online"),
+]
+
+
+def _ag_msg(F, x, y, lab, r=9):
+    F.add(f'<circle cx="{f2(x)}" cy="{f2(y)}" r="{r}" class="fmsg"/>')
+    F.text(x, y + 4, lab, "fel-lbl")
+
+
+@fig(AG, 1)
+def _(F):
+    F.label = ("Bar chart of the twelve-day run. Grey-blue bars show the calculations the agent launched each day: "
+               "356 on day 1, 109 on day 2, 352 on day 3, 85 on day 4, 135 on day 5, none on day 6, 72 on day 7 "
+               "and 10 on day 8. Above the bars, six small markers show every input from the two of us: starting the "
+               "study and approving its plan on day 1, accepting its method choices on day 2, approving a tool fix on "
+               "day 6, and on day 7 suggesting one extra check and reporting that a computer was back online. "
+               "In total, 1,119 calculations and 162,500 processor-hours.")
+    panel(F, 16, 16, 608, 372, "TWELVE DAYS, ONE RUN")
+    x0, dw, y0, sc = 66, 45, 280, 140 / 356
+    X = lambda d: x0 + (d - 0.5) * dw
+    # our messages lane
+    F.text(x0 - 6, 62, "OUR INPUT", "fm", "start")
+    F.add(f'<line x1="{x0}" y1="84" x2="{x0+12*dw}" y2="84" class="fgrid"/>')
+    for lab, d, _t in AG_MSGS:
+        _ag_msg(F, X(d), 84, lab)
+    # calculations per day
+    F.text(x0 - 6, 116, "CALCULATIONS THE AGENT LAUNCHED", "fm", "start")
+    for v in (100, 200, 300):
+        F.add(f'<line x1="{x0}" y1="{f2(y0-v*sc)}" x2="{x0+12*dw}" y2="{f2(y0-v*sc)}" class="fgrid"/>')
+        F.text(x0 - 6, y0 - v * sc + 4, str(v), "fm2", "end")
+    for d, v in enumerate(AG_CALCS, 1):
+        if v:
+            h = v * sc
+            F.add(f'<rect x="{f2(X(d)-14)}" y="{f2(y0-h)}" width="28" height="{f2(h)}" rx="2" class="fbark"/>')
+            F.text(X(d), y0 - h - 6, str(v), "fm2")
+        F.text(X(d), y0 + 17, str(d), "fm2")
+    F.add(f'<line x1="{x0}" y1="{y0}" x2="{x0+12*dw}" y2="{y0}" class="faxis"/>')
+    F.text(x0 + 6 * dw, y0 + 33, "day", "fm2")
+    # totals, in the empty days
+    F.text(x0 + 12 * dw - 4, 178, "1,119 calculations", "ftb", "end")
+    F.text(x0 + 12 * dw - 4, 197, "162,500 processor-hours", "ft", "end")
+    F.text(x0 + 12 * dw - 4, 216, "6 inputs from us", "ftw", "end")
+    # key to the markers
+    for k, (lab, _d, t) in enumerate(AG_MSGS):
+        cx, cy = 48 + (k % 3) * 196, 342 + (k // 3) * 24
+        _ag_msg(F, cx, cy, lab, 8)
+        F.text(cx + 14, cy + 4, t, "ft", "start")
+
+
+@mcustom(AG, 1, 624)
+def _(F):
+    panel(F, 6, 8, 348, 608, "TWELVE DAYS, ONE RUN")
+    y0, rh, x0, sc = 66, 26, 70, 176 / 356
+    F.text(x0, y0 - 10, "CALCULATIONS LAUNCHED", "fm", "start")
+    F.text(318, y0 - 10, "US", "fm")
+    F.add(f'<line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y0+12*rh}" class="faxis"/>')
+    for d, v in enumerate(AG_CALCS, 1):
+        y = y0 + (d - 1) * rh
+        F.text(x0 - 10, y + 17, f"day {d}", "fm2", "end")
+        if v:
+            w = v * sc
+            F.add(f'<rect x="{x0}" y="{y+5}" width="{f2(w)}" height="16" rx="2" class="fbark"/>')
+            F.text(x0 + w + 5, y + 17, str(v), "fm2", "start")
+    days = [round(d) for _l, d, _t in AG_MSGS]
+    for k, (lab, d, _t) in enumerate(AG_MSGS):
+        same = [j for j, dd in enumerate(days) if dd == days[k]]
+        i = same.index(k)
+        _ag_msg(F, 318 + (i - (len(same) - 1) / 2) * 20, y0 + (days[k] - 1) * rh + 13, lab, 8)
+    yt = y0 + 12 * rh + 34
+    F.text(22, yt, "1,119 calculations", "ftb", "start")
+    F.text(22, yt + 19, "162,500 processor-hours", "ft", "start")
+    F.text(22, yt + 38, "6 inputs from us", "ftw", "start")
+    for k, (lab, _d, t) in enumerate(AG_MSGS):
+        cy = yt + 68 + k * 22
+        _ag_msg(F, 30, cy, lab, 8)
+        F.text(46, cy + 4, t, "ft", "start")
+
+
 # --------------------------------------------------------------------------
 # Writing the figures into the pages
 # --------------------------------------------------------------------------
 
 SIZES = {
+    ("ai-agent-runs-a-catalysis-study", 1): (640, 404),
     ("functional-or-density-error", 1): (640, 240),
     ("functional-or-density-error", 2): (640, 300),
     ("lightwave-stm-adsorbate", 1): (640, 340),
@@ -2310,10 +2403,17 @@ def mobile_svg(key, pid, label):
     return F.svg()
 
 
+# pages with other than two figures
+NFIGS = {AG: 1}
+
+
 def build():
     counter = 0
     for page in sorted({p for p, _ in FIGS}):
         path = EXPLAINED / f"{page}.html"
+        if not path.exists():
+            print(f"skipped {page}.html (page not written yet)")
+            continue
         html = path.read_text()
         n = 0
 
@@ -2329,8 +2429,8 @@ def build():
                     f'<figcaption><span class="ex-fig__n">Fig. {n}</span>{cap}</figcaption>\n</figure>')
 
         new = FIG_RE.sub(repl, html)
-        if n != 2:
-            raise SystemExit(f"{page}: expected 2 figures, found {n}")
+        if n != NFIGS.get(page, 2):
+            raise SystemExit(f"{page}: expected {NFIGS.get(page, 2)} figures, found {n}")
         path.write_text(new)
         print(f"wrote {page}.html")
 
