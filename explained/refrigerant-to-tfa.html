@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much of a car refrigerant turns into TFA? | Joshua M. Sims</title>
+<meta name="description" content="HFC-134a, the refrigerant in most car air conditioners, breaks down in the air and part of it becomes trifluoroacetic acid (TFA), which collects in water and does not go away. Models use a fixed share. I calculated it, and it depends on temperature: about one in ten near the ground, and a third to a half in the cold air 10 km up.">
+<link rel="canonical" href="https://joshazerty.github.io/explained/refrigerant-to-tfa.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Joshua M. Sims">
+<meta property="og:title" content="How much of a car refrigerant turns into TFA? | Joshua M. Sims">
+<meta property="og:description" content="HFC-134a, the refrigerant in most car air conditioners, breaks down in the air and part of it becomes trifluoroacetic acid (TFA), which collects in water and does not go away. Models use a fixed share. I calculated it, and it depends on temperature: about one in ten near the ground, and a third to a half in the cold air 10 km up.">
+<meta property="og:url" content="https://joshazerty.github.io/explained/refrigerant-to-tfa.html">
+<meta property="og:image" content="https://joshazerty.github.io/assets/img/joshua-sims.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How much of a car refrigerant turns into TFA? | Joshua M. Sims">
+<meta name="twitter:description" content="HFC-134a, the refrigerant in most car air conditioners, breaks down in the air and part of it becomes trifluoroacetic acid (TFA), which collects in water and does not go away. Models use a fixed share. I calculated it, and it depends on temperature: about one in ten near the ground, and a third to a half in the cold air 10 km up.">
+<meta name="twitter:image" content="https://joshazerty.github.io/assets/img/joshua-sims.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","url":"https://joshazerty.github.io/explained/refrigerant-to-tfa.html","name":"How much of a car refrigerant turns into TFA? | Joshua M. Sims","description":"HFC-134a, the refrigerant in most car air conditioners, breaks down in the air and part of it becomes trifluoroacetic acid (TFA), which collects in water and does not go away. Models use a fixed share. I calculated it, and it depends on temperature: about one in ten near the ground, and a third to a half in the cold air 10 km up.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://joshazerty.github.io/#website"},"about":{"@type":"Person","@id":"https://joshazerty.github.io/#person","name":"Joshua M. Sims"}}
+</script>
+
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=1796601600">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="kul-band">
+  <div class="wrap kul-band__inner">
+    <span class="kul-band__item">KU Leuven</span>
+    <a class="kul-band__item" href="https://chem.kuleuven.be/en/">Department of Chemistry</a>
+    <a class="kul-band__item" href="https://jeremyharveygroup.wordpress.com/">Theoretical and Computational Chemistry</a>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="nav__brand" href="../index.html">Joshua M. Sims</a>
+    <nav aria-label="Primary">
+      <ul class="nav__list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../software.html">Software</a></li>
+        <li><a href="../teaching.html">Teaching</a></li>
+        <li><a href="../cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap fade-up">
+      <p class="ex-kicker"><a href="../explained.html">In plain language</a> &middot; Atmospheric chemistry &middot; Kinetics</p>
+      <h1>How much of a car refrigerant turns into TFA?</h1>
+      <p class="ex-lede">HFC-134a, the refrigerant in most car air conditioners, breaks down in the air and part of it becomes trifluoroacetic acid (TFA), which collects in water and does not go away. Models use a fixed share. I calculated it, and it depends on temperature: about one in ten near the ground, and a third to a half in the cold air 10 km up.</p>
+    </div>
+  </section>
+
+  <section class="section section--flush" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="about">
+        <div class="prose ex-prose">
+          <p class="ex-note">This is a preprint: it has been posted for comment but has not yet been peer-reviewed. It has been submitted to Physical Chemistry Chemical Physics.</p>
+          <h2>The background</h2>
+<p>TFA is the smallest of the PFAS &ldquo;forever chemicals&rdquo;. It builds up in rain, rivers and groundwater, and nothing in the environment is known to break it down. Part of it comes from the air, where fluorinated refrigerants slowly degrade. HFC-134a is the most abundant of these.</p>
+<p>The breakdown starts when a hydroxyl radical, the main cleaning agent of the atmosphere, pulls a hydrogen atom off HFC-134a. Oxygen adds, and then nitric oxide takes one oxygen atom away. What is left is a radical that is born hot, with spare energy from the reaction that made it. It can go two ways. It can fall apart, which gives no TFA. Or an oxygen molecule can take a hydrogen atom from it, which gives a compound that dissolves in cloud droplets and turns into TFA.</p>
+<p>Atmospheric models use a single number for the share that becomes TFA, usually somewhere between 7 and 20&nbsp;%. That range goes back to a 1996 chamber experiment combined with a global model. A calculation published this year went the other way: it concluded that the reaction with nitric oxide gives no products at all, which does not fit the measurements.</p>
+          <h2>What I did</h2>
+<p>I computed the energy of every step with coupled-cluster theory, the most reliable method that is affordable for molecules of this size, and followed the energy of the radical from the moment it forms until it reacts. Nothing was adjusted to fit experiments. The calculation then had to reproduce three measurements on its own: how much NO<sub>2</sub> comes out, how many radicals cool down before falling apart at room temperature, and how well oxygen competes with falling apart between 20 and 800&nbsp;Torr. It does, the last one to within a factor of 1.5.</p>
+<p>The earlier &ldquo;no products&rdquo; result came from a missing step. The molecule formed with nitric oxide can split straight into the radical and NO<sub>2</sub>, with no barrier, and it does so long before it has time to cool down.</p>
+<figure class="ex-fig">
+<svg class="fig-d" viewBox="0 0 640 420" role="img" aria-label="Two charts. Top: what happens to the radical formed from HFC-134a, per 100 radicals. Near the ground, at 23 degrees and 1 atmosphere, 90 fall apart and 10 react with oxygen and go on to form TFA. Ten kilometres up, at minus 53 degrees and 0.26 atmosphere, 48 fall apart and 52 form TFA. Bottom: the share of HFC-134a that ends up as TFA over the whole troposphere. Models now use 7 to 20 percent. This work gives 12 to 18 percent with measured inputs and 16 to 26 percent when everything is calculated."><rect x="16" y="16" width="608" height="196" rx="12" class="fpanel"/><text x="32" y="40" class="fhead ts">WHAT HAPPENS TO THE RADICAL, PER 100</text><rect x="220" y="47" width="12" height="12" rx="2" class="fbar"/><text x="238" y="57" class="ft ts">falls apart: no TFA</text><rect x="382" y="47" width="12" height="12" rx="2" class="fmB"/><text x="400" y="57" class="ft ts">reacts with O<tspan dy="3.5" font-size="0.74em">2</tspan><tspan dy="-3.5">: becomes TFA</tspan></text><text x="204" y="89" class="ftb te">Near the ground</text><text x="204" y="105" class="fm2 te">23 °C, 1 atm</text><rect x="220" y="76" width="342" height="30" class="fbar"/><rect x="562" y="76" width="38" height="30" class="fmB"/><rect x="220" y="76" width="380" height="30" rx="2" class="fmrim"/><text x="391" y="96" class="ftb">90</text><text x="581" y="96" class="fonslab">10</text><text x="204" y="141" class="ftb te">10 km up</text><text x="204" y="157" class="fm2 te">−53 °C, 0.26 atm</text><rect x="220" y="128" width="182.4" height="30" class="fbar"/><rect x="402.4" y="128" width="197.6" height="30" class="fmB"/><rect x="220" y="128" width="380" height="30" rx="2" class="fmrim"/><text x="311.2" y="148" class="ftb">48</text><text x="501.2" y="148" class="fonslab">52</text><text x="320" y="200" class="fm2">Calculated. With measured inputs instead, the 10 km figure is 36.</text><rect x="16" y="228" width="608" height="176" rx="12" class="fpanel"/><text x="32" y="252" class="fhead ts">TFA FROM HFC-134a, WHOLE TROPOSPHERE</text><line x1="220" y1="262" x2="220" y2="364" class="fgrid"/><text x="220" y="378" class="fm2">0 %</text><line x1="320" y1="262" x2="320" y2="364" class="fgrid"/><text x="320" y="378" class="fm2">10 %</text><line x1="420" y1="262" x2="420" y2="364" class="fgrid"/><text x="420" y="378" class="fm2">20 %</text><line x1="520" y1="262" x2="520" y2="364" class="fgrid"/><text x="520" y="378" class="fm2">30 %</text><text x="204" y="289" class="ft te">Used in models now</text><rect x="290" y="276" width="130" height="18" rx="3" class="fbar"/><text x="426" y="290" class="ftb ts">7–20 %</text><text x="204" y="321" class="ft te">This work, measured inputs</text><rect x="340" y="308" width="60" height="18" rx="3" class="fbark"/><text x="406" y="322" class="ftb ts">12–18 %</text><text x="204" y="353" class="ft te">This work, all calculated</text><rect x="380" y="340" width="100" height="18" rx="3" class="fbar2"/><text x="486" y="354" class="ftb ts">16–26 %</text><text x="320" y="392" class="fm2">Share of HFC-134a broken down that ends up as TFA</text></svg>
+<svg class="fig-m" viewBox="0 0 360 548" role="img" aria-label="Two charts. Top: what happens to the radical formed from HFC-134a, per 100 radicals. Near the ground, at 23 degrees and 1 atmosphere, 90 fall apart and 10 react with oxygen and go on to form TFA. Ten kilometres up, at minus 53 degrees and 0.26 atmosphere, 48 fall apart and 52 form TFA. Bottom: the share of HFC-134a that ends up as TFA over the whole troposphere. Models now use 7 to 20 percent. This work gives 12 to 18 percent with measured inputs and 16 to 26 percent when everything is calculated."><rect x="6" y="8" width="348" height="262" rx="12" class="fpanel"/><text x="22" y="32" class="fhead ts">WHAT HAPPENS TO THE RADICAL, PER 100</text><rect x="22" y="38" width="12" height="12" rx="2" class="fbar"/><text x="40" y="48" class="ft ts">falls apart: no TFA</text><rect x="22" y="58" width="12" height="12" rx="2" class="fmB"/><text x="40" y="68" class="ft ts">reacts with O<tspan dy="3.5" font-size="0.74em">2</tspan><tspan dy="-3.5">: becomes TFA</tspan></text><text x="22" y="100" class="ftb ts">Near the ground</text><text x="338" y="100" class="fm2 te">23 °C, 1 atm</text><rect x="22" y="110" width="284.4" height="30" class="fbar"/><rect x="306.4" y="110" width="31.6" height="30" class="fmB"/><rect x="22" y="110" width="316" height="30" rx="2" class="fmrim"/><text x="164.2" y="130" class="ftb">90</text><text x="322.2" y="130" class="fonslab">10</text><text x="22" y="166" class="ftb ts">10 km up</text><text x="338" y="166" class="fm2 te">−53 °C, 0.26 atm</text><rect x="22" y="176" width="151.7" height="30" class="fbar"/><rect x="173.7" y="176" width="164.3" height="30" class="fmB"/><rect x="22" y="176" width="316" height="30" rx="2" class="fmrim"/><text x="97.8" y="196" class="ftb">48</text><text x="255.8" y="196" class="fonslab">52</text><text x="180" y="238" class="fm2">Calculated. With measured inputs instead,</text><text x="180" y="252" class="fm2">the 10 km figure is 36.</text><rect x="6" y="284" width="348" height="256" rx="12" class="fpanel"/><text x="22" y="308" class="fhead ts">TFA FROM HFC-134a, WHOLE TROPOSPHERE</text><line x1="22" y1="340" x2="22" y2="366" class="fgrid"/><line x1="22" y1="390" x2="22" y2="416" class="fgrid"/><line x1="22" y1="440" x2="22" y2="466" class="fgrid"/><text x="22" y="496" class="fm2">0 %</text><line x1="102" y1="340" x2="102" y2="366" class="fgrid"/><line x1="102" y1="390" x2="102" y2="416" class="fgrid"/><line x1="102" y1="440" x2="102" y2="466" class="fgrid"/><text x="102" y="496" class="fm2">10 %</text><line x1="182" y1="340" x2="182" y2="366" class="fgrid"/><line x1="182" y1="390" x2="182" y2="416" class="fgrid"/><line x1="182" y1="440" x2="182" y2="466" class="fgrid"/><text x="182" y="496" class="fm2">20 %</text><line x1="262" y1="340" x2="262" y2="366" class="fgrid"/><line x1="262" y1="390" x2="262" y2="416" class="fgrid"/><line x1="262" y1="440" x2="262" y2="466" class="fgrid"/><text x="262" y="496" class="fm2">30 %</text><text x="22" y="336" class="ft ts">Used in models now</text><rect x="78" y="344" width="104" height="18" rx="3" class="fbar"/><text x="188" y="358" class="ftb ts">7–20 %</text><text x="22" y="386" class="ft ts">This work, measured inputs</text><rect x="118" y="394" width="48" height="18" rx="3" class="fbark"/><text x="172" y="408" class="ftb ts">12–18 %</text><text x="22" y="436" class="ft ts">This work, all calculated</text><rect x="150" y="444" width="80" height="18" rx="3" class="fbar2"/><text x="236" y="458" class="ftb ts">16–26 %</text><text x="180" y="512" class="fm2">Share of HFC-134a broken down</text><text x="180" y="526" class="fm2">that ends up as TFA</text></svg>
+<figcaption><span class="ex-fig__n">Fig. 1</span>Top: what happens to the radical made from HFC-134a, calculated per 100 radicals, near the ground and 10&nbsp;km up. Bottom: the share of HFC-134a that becomes TFA, averaged over the troposphere, against the range used in atmospheric models today.</figcaption>
+</figure>
+          <h2>What I found</h2>
+<p>Near the ground most radicals fall apart. About 60 in 100 do so at once, because they are born with too much energy, and most of the rest cool down and then fall apart anyway. Only 10 in 100 end up as TFA. In the cold, thin air 10&nbsp;km up the radicals are born with less energy and oxygen wins more often, so about half go on to TFA.</p>
+<p>So there is no single yield. Averaged over the troposphere, and weighted by where HFC-134a is actually destroyed, 12&ndash;18&nbsp;% of it becomes TFA when measured inputs are used where they exist, and 16&ndash;26&nbsp;% when everything is calculated. Below about &minus;3&nbsp;&deg;C the calculation gives more cooled radicals than the experiments do, so the lower range is the safer one in cold air.</p>
+<p>As a check, I applied the same method to HFO-1234yf, the refrigerant that is replacing HFC-134a in cars. It predicts that 93&ndash;100&nbsp;% of it goes the TFA route; the measured value is 91&nbsp;&plusmn;&nbsp;6&nbsp;%.</p>
+          <h2>Why it matters</h2>
+<p>Even the lower range sits in the upper half of what models use now, so the amount of TFA coming from HFC-134a has probably not been overestimated. The paper gives formulas in temperature and pressure that models can use in place of a fixed number. The same approach should work for other fluorinated compounds that break down through hot radicals of this kind, where measurements are scarce.</p>
+          <div class="ex-links"><a class="btn btn--primary" href="https://doi.org/10.26434/chemrxiv.15014219/v1">Read the paper</a><a class="btn btn--ghost" href="../assets/files/papers/Sims2026_ChemRxiv_TFA_preprint.pdf">Pre-print PDF</a></div>
+        </div>
+
+        <aside class="ex-aside" aria-label="About the paper">
+          <dl class="facts">
+            <dt>PAPER</dt>
+            <dd>Fate of chemically activated CF<sub>3</sub>CFHO and the trifluoroacetic acid yield from HFC-134a</dd>
+            <dt>AUTHORS</dt>
+            <dd><b>Sims, J. M.</b></dd>
+            <dt>PUBLISHED IN</dt>
+            <dd>ChemRxiv (preprint), submitted to Physical Chemistry Chemical Physics</dd>
+            <dt>DOI</dt>
+            <dd><a href="https://doi.org/10.26434/chemrxiv.15014219/v1">10.26434/chemrxiv.15014219/v1</a></dd>
+            <dt>ALL PAPERS</dt>
+            <dd><a href="../explained.html">Papers in plain language</a><br><a href="../publications.html">Full publication list</a></dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <h2>Get in touch</h2>
+        <p>Write to me about collaboration, whether that is an experimental result in
+          need of a mechanism, a system that resists the usual methods, a project
+          for a student, or simply a question.</p>
+        <p style="margin-top:1rem">
+          <a class="link" href="mailto:joshua.sims@kuleuven.be">joshua.sims@kuleuven.be</a>
+        </p>
+      </div>
+      <div>
+        <p class="footer__label">Site</p>
+        <ul class="footer__list">
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../publications.html">Publications</a></li>
+          <li><a href="../explained.html">Plain language</a></li>
+          <li><a href="../software.html">Software</a></li>
+          <li><a href="../teaching.html">Teaching</a></li>
+          <li><a href="../cv.html">CV</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__label">Elsewhere</p>
+        <ul class="footer__list">
+          <li><a href="https://scholar.google.com/citations?user=gj6e7KIAAAAJ">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0002-8279-3010">ORCID</a></li>
+          <li><a href="https://github.com/joshazerty">GitHub</a></li>
+          <li><a href="https://jeremyharveygroup.wordpress.com/">Harvey group</a></li>
+          <li><a href="https://www.kuleuven.be/wieiswie/en/person/00183421">KU Leuven profile</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>Joshua M. Sims, Department of Chemistry, KU Leuven</span>
+      <span>Built as a static site, no tracking</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

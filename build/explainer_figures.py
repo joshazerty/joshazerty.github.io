@@ -2341,11 +2341,106 @@ def _(F):
         F.text(46, cy + 4, t, "ft", "start")
 
 
+# ---- How much of HFC-134a becomes TFA? ------------------------------------
+
+TF = "refrigerant-to-tfa"
+
+# per CF3CFHO2 + NO event, computed (paper, Fig. 1 and Section 3.5)
+TF_FATE = [
+    ("Near the ground", "23 °C, 1 atm", 90, 10),
+    ("10 km up", "−53 °C, 0.26 atm", 48, 52),
+]
+# OH-loss-weighted TFA yield from HFC-134a, mol % (paper, Fig. 5d)
+TF_RANGES = [
+    ("Used in models now", 7, 20, "fbar"),
+    ("This work, measured inputs", 12, 18, "fbark"),
+    ("This work, all calculated", 16, 26, "fbar2"),
+]
+
+
+def _tf_key(F, x, y):
+    F.add(f'<rect x="{x}" y="{y-9}" width="12" height="12" rx="2" class="fbar"/>')
+    F.text(x + 18, y + 1, "falls apart: no TFA", "ft", "start")
+    F.add(f'<rect x="{x+162}" y="{y-9}" width="12" height="12" rx="2" class="fmB"/>')
+    F.text(x + 180, y + 1, "reacts with " + sub("O", "2", ": becomes TFA"), "ft", "start")
+
+
+def _tf_fate_bar(F, x0, W, y, a, b, h=30):
+    wa = W * a / 100
+    F.add(f'<rect x="{f2(x0)}" y="{y}" width="{f2(wa)}" height="{h}" class="fbar"/>')
+    F.add(f'<rect x="{f2(x0+wa)}" y="{y}" width="{f2(W-wa)}" height="{h}" class="fmB"/>')
+    F.add(f'<rect x="{f2(x0)}" y="{y}" width="{f2(W)}" height="{h}" rx="2" class="fmrim"/>')
+    F.text(x0 + wa / 2, y + h / 2 + 5, str(a), "ftb")
+    F.text(x0 + wa + (W - wa) / 2, y + h / 2 + 5, str(b), "fonslab")
+
+
+def _tf_ranges(F, x0, W, y, rh, label_x=None, label_above=False):
+    sc = W / 30
+    for v in (0, 10, 20, 30):
+        if label_above:  # keep the lines out of the labels: one stretch per bar
+            for k in range(3):
+                yy = y + k * rh + 4
+                F.add(f'<line x1="{f2(x0+v*sc)}" y1="{yy-4}" x2="{f2(x0+v*sc)}" y2="{yy+22}" class="fgrid"/>')
+        else:
+            F.add(f'<line x1="{f2(x0+v*sc)}" y1="{y-14}" x2="{f2(x0+v*sc)}" y2="{y+3*rh-8}" class="fgrid"/>')
+        F.text(x0 + v * sc, y + 3 * rh + 6, f"{v} %", "fm2")
+    for k, (lab, lo, hi, cls) in enumerate(TF_RANGES):
+        yy = y + k * rh
+        if label_above:
+            F.text(x0, yy - 4, lab, "ft", "start")
+            yy += 4
+        else:
+            F.text(label_x, yy + 13, lab, "ft", "end")
+        F.add(f'<rect x="{f2(x0+lo*sc)}" y="{yy}" width="{f2((hi-lo)*sc)}" height="18" rx="3" class="{cls}"/>')
+        F.text(x0 + hi * sc + 6, yy + 14, f"{lo}–{hi} %", "ftb", "start")
+
+
+@fig(TF, 1)
+def _(F):
+    F.label = ("Two charts. Top: what happens to the radical formed from HFC-134a, per 100 radicals. Near the ground, "
+               "at 23 degrees and 1 atmosphere, 90 fall apart and 10 react with oxygen and go on to form TFA. "
+               "Ten kilometres up, at minus 53 degrees and 0.26 atmosphere, 48 fall apart and 52 form TFA. "
+               "Bottom: the share of HFC-134a that ends up as TFA over the whole troposphere. Models now use "
+               "7 to 20 percent. This work gives 12 to 18 percent with measured inputs and 16 to 26 percent "
+               "when everything is calculated.")
+    panel(F, 16, 16, 608, 196, "WHAT HAPPENS TO THE RADICAL, PER 100")
+    _tf_key(F, 220, 56)
+    x0, W = 220, 380
+    for k, (where, cond, a, b) in enumerate(TF_FATE):
+        y = 76 + k * 52
+        F.text(204, y + 13, where, "ftb", "end")
+        F.text(204, y + 29, cond, "fm2", "end")
+        _tf_fate_bar(F, x0, W, y, a, b)
+    F.text(320, 200, "Calculated. With measured inputs instead, the 10 km figure is 36.", "fm2")
+    panel(F, 16, 228, 608, 176, "TFA FROM HFC-134a, WHOLE TROPOSPHERE")
+    _tf_ranges(F, 220, 300, 276, 32, label_x=204)
+    F.text(320, 392, "Share of HFC-134a broken down that ends up as TFA", "fm2")
+
+
+@mcustom(TF, 1, 548)
+def _(F):
+    panel(F, 6, 8, 348, 262, "WHAT HAPPENS TO THE RADICAL, PER 100")
+    F.add('<rect x="22" y="38" width="12" height="12" rx="2" class="fbar"/>')
+    F.text(40, 48, "falls apart: no TFA", "ft", "start")
+    F.add('<rect x="22" y="58" width="12" height="12" rx="2" class="fmB"/>')
+    F.text(40, 68, "reacts with " + sub("O", "2", ": becomes TFA"), "ft", "start")
+    for k, (where, cond, a, b) in enumerate(TF_FATE):
+        y = 100 + k * 66
+        F.text(22, y, where, "ftb", "start")
+        F.text(338, y, cond, "fm2", "end")
+        _tf_fate_bar(F, 22, 316, y + 10, a, b)
+    F.lines(M / 2, 238, ["Calculated. With measured inputs instead,", "the 10 km figure is 36."], "fm2", "middle", 14)
+    panel(F, 6, 284, 348, 256, "TFA FROM HFC-134a, WHOLE TROPOSPHERE")
+    _tf_ranges(F, 22, 240, 340, 50, label_above=True)
+    F.lines(M / 2, 512, ["Share of HFC-134a broken down", "that ends up as TFA"], "fm2", "middle", 14)
+
+
 # --------------------------------------------------------------------------
 # Writing the figures into the pages
 # --------------------------------------------------------------------------
 
 SIZES = {
+    ("refrigerant-to-tfa", 1): (640, 420),
     ("ai-agent-runs-a-catalysis-study", 1): (640, 404),
     ("functional-or-density-error", 1): (640, 240),
     ("functional-or-density-error", 2): (640, 300),
@@ -2404,7 +2499,7 @@ def mobile_svg(key, pid, label):
 
 
 # pages with other than two figures
-NFIGS = {AG: 1}
+NFIGS = {AG: 1, TF: 1}
 
 
 def build():
