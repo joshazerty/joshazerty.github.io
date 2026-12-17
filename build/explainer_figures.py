@@ -2341,11 +2341,175 @@ def _(F):
         F.text(46, cy + 4, t, "ft", "start")
 
 
+# ---- How much of HFC-134a becomes TFA? ------------------------------------
+
+TF = "refrigerant-to-tfa"
+
+# fate of the radical per 10, rounded from the computed 10/90 (296 K, 1 atm)
+# and 52/48 (220 K, 0.26 atm), paper Fig. 1
+TF_ROWS = [
+    ("Near the ground", "23 °C", 1, "1 in 10 becomes TFA"),
+    ("10 km up", "−53 °C", 5, "about 5 in 10 become TFA"),
+]
+
+
+def tf_mol(F, kind, x, y, s=1.0):
+    """Ball-and-stick pieces of the HFC-134a chain, centred near (x, y).
+    kind: hfc (CF3CH2F), rad (CF3CFHO radical), cf3, hcof, acylf (CF3C(O)F), tfa."""
+    R = {"c": 8 * s, "f": 7 * s, "o": 8.6 * s, "h": 5.2 * s}
+    atoms, bonds = [], []
+
+    def at(el, dx, dy, z=2):
+        atoms.append((el, x + dx * s, y + dy * s, R[el], z))
+        return len(atoms) - 1
+
+    if kind == "cf3":
+        c = at("c", 0, 0)
+        for dx, dy, z in ((-13, -10, 3), (-13, 10, 3), (12, 9, 1), (1, -16, 1)):
+            bonds.append((c, at("f", dx, dy, z)))
+    elif kind == "hcof":
+        c = at("c", 0, 0)
+        bonds.append((c, at("o", 0, -18, 3), 2))
+        bonds.append((c, at("f", 15, 9, 3)))
+        bonds.append((c, at("h", -13, 8, 3)))
+    else:
+        c1 = at("c", -13, 0)
+        c2 = at("c", 13, 0)
+        bonds.append((c1, c2))
+        for dx, dy, z in ((-28, -11, 3), (-28, 11, 3), (-16, -17, 1)):
+            bonds.append((c1, at("f", dx, dy, z)))
+        if kind == "hfc":
+            bonds.append((c2, at("f", 26, -10, 3)))
+            bonds.append((c2, at("h", 23, 12, 3)))
+            bonds.append((c2, at("h", 13, -16, 1)))
+        elif kind == "rad":
+            o = at("o", 27, -11, 3)
+            bonds.append((c2, o))
+            bonds.append((c2, at("f", 25, 13, 3)))
+            bonds.append((c2, at("h", 12, 16, 1)))
+        elif kind == "acylf":
+            bonds.append((c2, at("o", 20, -15, 3), 2))
+            bonds.append((c2, at("f", 27, 9, 3)))
+        elif kind == "tfa":
+            bonds.append((c2, at("o", 20, -15, 3), 2))
+            oh = at("o", 28, 9, 3)
+            bonds.append((c2, oh))
+            bonds.append((oh, at("h", 42, 4, 3)))
+    F.molecule(atoms, bonds, w=3.2 * s)
+    if kind == "rad":  # the unpaired electron
+        F.add(f'<circle cx="{f2(x+38*s)}" cy="{f2(y-20*s)}" r="{f2(2.6*s)}" class="fmB"/>')
+
+
+def _tf_drop(F, x, y, w=96, h=84):
+    F.add(f'<path d="M{f2(x)} {f2(y-h/2-14)}C{f2(x+w*0.18)} {f2(y-h/2+6)} {f2(x+w/2)} {f2(y-4)} {f2(x+w/2)} {f2(y+h*0.16)}'
+          f'A{f2(w/2)} {f2(w/2)} 0 0 1 {f2(x-w/2)} {f2(y+h*0.16)}C{f2(x-w/2)} {f2(y-4)} {f2(x-w*0.18)} {f2(y-h/2+6)} {f2(x)} {f2(y-h/2-14)}Z" class="fsol"/>')
+
+
+def _tf_dots(F, x, y, n_tfa, r=8, dx=21):
+    for k in range(10):
+        cls = "fmB" if k >= 10 - n_tfa else "fbar"
+        F.add(f'<circle cx="{f2(x+k*dx)}" cy="{f2(y)}" r="{r}" class="{cls}"/>')
+
+
+def _tf_legend(F, x, y, step=82):
+    for k, (el, name) in enumerate((("c", "carbon"), ("f", "fluorine"), ("o", "oxygen"), ("h", "hydrogen"))):
+        F.ball(x + k * step, y, 5.5, el)
+        F.text(x + k * step + 10, y + 4, name, "fm", "start")
+
+
+@fig(TF, 1)
+def _(F):
+    F.label = ("Drawing of how HFC-134a turns into TFA. In the air, HFC-134a meets a hydroxyl radical, oxygen and "
+               "nitric oxide, and becomes a hot radical with spare energy. The radical either falls apart into two "
+               "pieces, which gives no TFA, or reacts with oxygen to give a molecule that dissolves in cloud water "
+               "and becomes TFA. Below, rows of ten dots: near the ground, at 23 degrees, 1 radical in 10 becomes "
+               "TFA; 10 km up, at minus 53 degrees, about 5 in 10 do. Over the whole troposphere 12 to 26 percent "
+               "of HFC-134a ends up as TFA; models now use 7 to 20 percent.")
+    panel(F, 16, 16, 608, 290, "FROM REFRIGERANT TO TFA")
+    # HFC-134a
+    tf_mol(F, "hfc", 74, 150)
+    F.text(74, 196, "HFC-134a", "ftb")
+    F.text(74, 212, "car refrigerant", "fm2")
+    F.arrow(122, 150, 184, 150, "far", 9)
+    F.text(153, 138, "OH, O" + sub("", "2") + "", "fm2")
+    F.text(153, 168, "then NO", "fm2")
+    # hot radical
+    F.glow(232, 148, 44, warm=True)
+    tf_mol(F, "rad", 228, 152)
+    F.text(234, 204, "hot radical", "ftw")
+    F.text(234, 220, "spare energy", "fm2")
+    # fork
+    F.arrow(282, 132, 350, 86, "far", 9, ctrl=(306, 92))
+    F.arrow(282, 168, 350, 212, "fark", 9, ctrl=(306, 208))
+    # falls apart
+    tf_mol(F, "cf3", 392, 84)
+    F.text(424, 89, "+", "fplus")
+    tf_mol(F, "hcof", 458, 88)
+    F.text(500, 76, "falls apart", "ftb", "start")
+    F.text(500, 94, "no TFA", "fm2", "start")
+    # with O2
+    F.text(318, 222, "+ O" + sub("", "2"), "ftk", "end")
+    tf_mol(F, "acylf", 398, 214)
+    F.arrow(446, 214, 494, 214, "fark", 9)
+    _tf_drop(F, 546, 214)
+    tf_mol(F, "tfa", 536, 222, 0.82)
+    F.text(546, 294, "TFA, in cloud water", "ftk")
+    _tf_legend(F, 52, 290)
+    # per ten radicals
+    panel(F, 16, 320, 608, 140, "OUT OF 10 HOT RADICALS")
+    for k, (where, temp, n, txt) in enumerate(TF_ROWS):
+        y = 368 + k * 40
+        F.text(150, y + 4, where, "ftb", "end")
+        F.text(150, y + 19, temp, "fm2", "end")
+        _tf_dots(F, 172, y + 4, n)
+        F.text(390, y + 9, txt, "ftw" if n > 1 else "ft", "start")
+    F.text(320, 450, "Over the whole troposphere: 12–26 % of HFC-134a becomes TFA. Models now use 7–20 %.", "fm2")
+
+
+@mcustom(TF, 1, 684)
+def _(F):
+    panel(F, 6, 8, 348, 466, "FROM REFRIGERANT TO TFA")
+    tf_mol(F, "hfc", 110, 80)
+    F.text(170, 76, "HFC-134a", "ftb", "start")
+    F.text(170, 92, "car refrigerant", "fm2", "start")
+    F.arrow(110, 112, 110, 160, "far", 9)
+    F.text(124, 140, "OH, O" + sub("", "2") + ", NO", "fm2", "start")
+    F.glow(110, 190, 42, warm=True)
+    tf_mol(F, "rad", 106, 194)
+    F.text(170, 190, "hot radical", "ftw", "start")
+    F.text(170, 206, "spare energy", "fm2", "start")
+    # fork, left: falls apart; right: with O2
+    F.arrow(96, 230, 76, 278, "far", 9)
+    F.arrow(140, 230, 246, 280, "fark", 9, ctrl=(220, 236))
+    F.text(188, 270, "+ O" + sub("", "2"), "ftk", "end")
+    tf_mol(F, "cf3", 46, 310, 0.9)
+    F.text(72, 315, "+", "fplus")
+    tf_mol(F, "hcof", 100, 314, 0.9)
+    F.text(76, 352, "falls apart", "ftb")
+    F.text(76, 368, "no TFA", "fm2")
+    tf_mol(F, "acylf", 258, 306, 0.9)
+    F.arrow(262, 334, 262, 352, "fark", 7)
+    _tf_drop(F, 262, 392, 80, 64)
+    tf_mol(F, "tfa", 254, 400, 0.7)
+    F.text(262, 460, "TFA, in cloud water", "ftk")
+    for k, (el, name) in enumerate((("c", "carbon"), ("f", "fluorine"), ("o", "oxygen"), ("h", "hydrogen"))):
+        F.ball(30, 396 + k * 18, 5.5, el)
+        F.text(40, 400 + k * 18, name, "fm", "start")
+    panel(F, 6, 486, 348, 190, "OUT OF 10 HOT RADICALS")
+    for k, (where, temp, n, txt) in enumerate(TF_ROWS):
+        y = 538 + k * 52
+        F.text(22, y, where + ", " + temp, "ftb", "start")
+        _tf_dots(F, 32, y + 20, n, 7.5, 19)
+        F.text(232, y + 24, f"{n} TFA" if n == 1 else f"~{n} TFA", "ftw" if n > 1 else "ft", "start")
+    F.lines(M / 2, 642, ["Whole troposphere: 12–26 % becomes TFA.", "Models now use 7–20 %."], "fm2", "middle", 14)
+
+
 # --------------------------------------------------------------------------
 # Writing the figures into the pages
 # --------------------------------------------------------------------------
 
 SIZES = {
+    ("refrigerant-to-tfa", 1): (640, 476),
     ("ai-agent-runs-a-catalysis-study", 1): (640, 404),
     ("functional-or-density-error", 1): (640, 240),
     ("functional-or-density-error", 2): (640, 300),
@@ -2404,7 +2568,7 @@ def mobile_svg(key, pid, label):
 
 
 # pages with other than two figures
-NFIGS = {AG: 1}
+NFIGS = {AG: 1, TF: 1}
 
 
 def build():
