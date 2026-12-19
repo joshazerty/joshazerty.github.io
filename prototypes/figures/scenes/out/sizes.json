@@ -1,0 +1,74 @@
+{
+ "ru10-tio2-T1": {
+  "png_lossless": 1371056,
+  "png": 562589,
+  "webp": 128342,
+  "webp800": 54668
+ },
+ "ru10-tio2-T2": {
+  "png_lossless": 1249501,
+  "png": 548009,
+  "webp": 100776,
+  "webp800": 43440
+ },
+ "ru10-tio2-T3": {
+  "png_lossless": 1393369,
+  "png": 350389,
+  "webp": 166680,
+  "webp800": 97406
+ },
+ "re-graphene-T1": {
+  "png_lossless": 780265,
+  "png": 396201,
+  "webp": 89590,
+  "webp800": 38562
+ },
+ "re-graphene-T2": {
+  "png_lossless": 792551,
+  "png": 377791,
+  "webp": 74190,
+  "webp800": 30536
+ },
+ "re-graphene-T3": {
+  "png_lossless": 1003781,
+  "png": 281075,
+  "webp": 146994,
+  "webp800": 88036
+ },
+ "hfa-ice-T1": {
+  "png_lossless": 981909,
+  "png": 398895,
+  "webp": 134554,
+  "webp800": 58078
+ },
+ "hfa-ice-T2": {
+  "png_lossless": 911425,
+  "png": 395005,
+  "webp": 100130,
+  "webp800": 43184
+ },
+ "hfa-ice-T3": {
+  "png_lossless": 1140221,
+  "png": 311969,
+  "webp": 174716,
+  "webp800": 102986
+ },
+ "stm-au111-T1": {
+  "png_lossless": 1343167,
+  "png": 624737,
+  "webp": 133068,
+  "webp800": 56584
+ },
+ "stm-au111-T2": {
+  "png_lossless": 1151632,
+  "png": 568519,
+  "webp": 108806,
+  "webp800": 46002
+ },
+ "stm-au111-T3": {
+  "png_lossless": 1409904,
+  "png": 398494,
+  "webp": 191958,
+  "webp800": 104356
+ }
+}

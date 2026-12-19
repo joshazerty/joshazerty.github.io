@@ -7,6 +7,7 @@
 <title>C · Studio | Joshua M. Sims</title>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
+picture { display: contents; } picture source { display: none; }
 /* Direction C: Studio.
    A research-institute register: science-first, the rendered molecule leads
    the hero, research as a bento of rendered plates on soft tinted stages.
@@ -196,6 +197,8 @@ footer li a:hover { color: var(--accent); }
   .head { flex-direction: column; align-items: start; }
   .paper { grid-template-columns: 1fr; }
   .menu { display: inline-flex !important; }
+  .stage { aspect-ratio: 1 / 1; }
+  .stage img { inset: 4% 6% 22%; height: 74%; }
 }
 .menu { display: none; height: 40px; padding: 0 1rem; align-items: center; border-radius: 10px; background: var(--stage); font-size: 14.5px; font-weight: 550; }
 </style>
@@ -282,7 +285,7 @@ footer li a:hover { color: var(--accent); }
         <div class="card__body"><h3>Chirality-induced spin selectivity</h3><p>Spin&ndash;orbit coupling through chiral monolayers.</p></div>
       </a>
       <a class="card" href="#">
-        <div class="card__media"><img class="full" src="../assets/renders/scene-hfa-ice.png" alt=""></div>
+        <div class="card__media"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/renders/scene-hfa-ice-dark.webp" type="image/webp"><source media="(prefers-color-scheme: dark)" srcset="../assets/renders/scene-hfa-ice-dark.png"><img class="full" src="../assets/renders/scene-hfa-ice.png" alt=""></picture></div>
         <div class="card__body"><h3>Atmospheric and interstellar chemistry</h3><p>Chemical activation, RRKM, master equations.</p></div>
       </a>
     </div>

@@ -86,8 +86,8 @@ header { position: relative; z-index: 5; }
 /* Full-width specimen */
 .specimen { position: relative; margin-top: clamp(1rem, 3vw, 2rem); border-radius: 22px; overflow: hidden; border: 1px solid var(--rule);
   background: radial-gradient(70% 90% at 50% 100%, #142133, var(--bg-2) 70%); }
-.specimen img { width: 100%; aspect-ratio: 16/7; object-fit: cover; object-position: 50% 55%; }
-.specimen figcaption { position: absolute; left: 1.4rem; bottom: 1.2rem; right: 1.4rem; display: flex; justify-content: space-between; align-items: end; gap: 1rem; font-size: 13.5px; color: var(--muted); }
+.specimen img { width: 100%; aspect-ratio: 2/1; object-fit: cover; object-position: 50% 50%; }
+.specimen figcaption { position: relative; padding: 0 1.4rem 1.2rem; margin-top: -1.5rem; display: flex; justify-content: space-between; align-items: end; gap: 1rem; font-size: 13.5px; color: var(--muted); }
 .specimen figcaption b { display: block; color: var(--ink); font-weight: 600; font-size: 15px; }
 
 section.block { padding-block: clamp(4rem, 8vw, 7rem); position: relative; }
@@ -202,21 +202,21 @@ footer li a:hover { color: var(--accent); }
   <div class="wrap">
     <figure class="specimen rise" style="--i:4">
       <img src="../assets/renders/scene-ru10-tio2.png" alt="A ten-atom ruthenium cluster on anatase titania, with water and hydroxyl groups">
-      <figcaption><span><b>Ru<sub>10</sub> on anatase TiO<sub>2</sub>(101)</b>The cluster at working temperature carries about six water molecules and plenty of OH.</span><a class="more" href="#">Read the paper <span>&rarr;</span></a></figcaption>
+      <figcaption><span><b>Ru<sub>10</sub> on anatase TiO<sub>2</sub>(101)</b>On a realistic ten-atom cluster, water stays as OH and the action is at the cluster&rsquo;s edge.</span><a class="more" href="#">Read the paper <span>&rarr;</span></a></figcaption>
     </figure>
   </div></section>
 
   <section class="block" id="research"><div class="wrap">
     <div class="head"><h2>Research <em class="v">in eight directions</em></h2><a class="more" href="#">All directions <span>&rarr;</span></a></div>
     <div class="dirs">
-      <a class="dir" href="#"><span class="n">i</span><div><h3>Catalysis under operating conditions</h3><p>Ab initio thermodynamics, global optimisation, metadynamics, QM/MM free energies</p></div><div class="vis"><img class="full" src="../assets/renders/scene-re-graphene.png" alt=""></div></a>
+      <a class="dir" href="#"><span class="n">i</span><div><h3>Catalysis under operating conditions</h3><p>Ab initio thermodynamics, global optimisation, metadynamics, QM/MM free energies</p></div><div class="vis"><img class="full" src="../assets/renders/scene-re-graphene-dark.png" alt=""></div></a>
       <a class="dir" href="#"><span class="n">ii</span><div><h3>Homogeneous catalysis, mechanisms and kinetics</h3><p>Catalytic cycles, microkinetics, degree of rate control, energetic span</p></div><div class="vis"><img src="../assets/diagrams/energy-profile.svg" alt=""></div></a>
       <a class="dir" href="#"><span class="n">iii</span><div><h3>Automated reaction mechanism discovery</h3><p>Reaction networks, automated TS search, spin crossings</p></div><div class="vis"><img src="../assets/diagrams/network.svg" alt=""></div></a>
       <a class="dir" href="#"><span class="n">iv</span><div><h3>Agentic AI for computational chemistry</h3><p>Agentic workflows, LLM tool use, automated verification</p></div><div class="vis"><img src="../assets/diagrams/agent-loop.svg" alt=""></div></a>
       <a class="dir" href="#"><span class="n">v</span><div><h3>Surface science</h3><p>STM modelling, self-assembled monolayers, NHC and CDC ligands, ice surfaces</p></div><div class="vis"><img class="full" src="../assets/renders/scene-stm-au111.png" alt=""></div></a>
       <a class="dir" href="#"><span class="n">vi</span><div><h3>Photochemistry and excited states</h3><p>TD-DFT, conical intersections, nonadiabatic dynamics</p></div><div class="vis"><img src="../assets/diagrams/photochem.svg" alt=""></div></a>
       <a class="dir" href="#"><span class="n">vii</span><div><h3>Chirality-induced spin selectivity</h3><p>CISS, spin&ndash;orbit coupling, chiral monolayers</p></div><div class="vis"><img src="../assets/diagrams/ciss.svg" alt=""></div></a>
-      <a class="dir" href="#"><span class="n">viii</span><div><h3>Atmospheric and interstellar chemistry</h3><p>Chemical activation, RRKM and master equations</p></div><div class="vis"><img class="full" src="../assets/renders/scene-hfa-ice.png" alt=""></div></a>
+      <a class="dir" href="#"><span class="n">viii</span><div><h3>Atmospheric and interstellar chemistry</h3><p>Chemical activation, RRKM and master equations</p></div><div class="vis"><img class="full" src="../assets/renders/scene-hfa-ice-dark.png" alt=""></div></a>
     </div>
   </div></section>
 
