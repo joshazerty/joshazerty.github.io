@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research | Joshua M. Sims</title>
-<meta name="description" content="Research directions of Joshua M. Sims: catalysis under operating conditions, automated and agentic reaction mechanism discovery, surface science, photochemistry and excited states, spin and chirality, and testable kinetics.">
+<meta name="description" content="Research directions of Joshua M. Sims: catalysis under operating conditions, automated and agentic reaction mechanism discovery, surface science, photochemistry and excited states, spin and chirality, atmospheric and interstellar chemistry, and testable kinetics.">
 <link rel="canonical" href="https://joshazerty.github.io/research.html">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Joshua M. Sims">
 <meta property="og:title" content="Research | Joshua M. Sims">
-<meta property="og:description" content="Research directions of Joshua M. Sims: catalysis under operating conditions, automated and agentic reaction mechanism discovery, surface science, photochemistry and excited states, spin and chirality, and testable kinetics.">
+<meta property="og:description" content="Research directions of Joshua M. Sims: catalysis under operating conditions, automated and agentic reaction mechanism discovery, surface science, photochemistry and excited states, spin and chirality, atmospheric and interstellar chemistry, and testable kinetics.">
 <meta property="og:url" content="https://joshazerty.github.io/research.html">
 <meta property="og:image" content="https://joshazerty.github.io/assets/img/joshua-sims.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Research | Joshua M. Sims">
-<meta name="twitter:description" content="Research directions of Joshua M. Sims: catalysis under operating conditions, automated and agentic reaction mechanism discovery, surface science, photochemistry and excited states, spin and chirality, and testable kinetics.">
+<meta name="twitter:description" content="Research directions of Joshua M. Sims: catalysis under operating conditions, automated and agentic reaction mechanism discovery, surface science, photochemistry and excited states, spin and chirality, atmospheric and interstellar chemistry, and testable kinetics.">
 <meta name="twitter:image" content="https://joshazerty.github.io/assets/img/joshua-sims.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","url":"https://joshazerty.github.io/research.html","name":"Research | Joshua M. Sims","description":"Research directions of Joshua M. Sims: catalysis under operating conditions, automated and agentic reaction mechanism discovery, surface science, photochemistry and excited states, spin and chirality, and testable kinetics.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://joshazerty.github.io/#website"},"about":{"@type":"Person","@id":"https://joshazerty.github.io/#person","name":"Joshua M. Sims"}}
+{"@context":"https://schema.org","@type":"WebPage","url":"https://joshazerty.github.io/research.html","name":"Research | Joshua M. Sims","description":"Research directions of Joshua M. Sims: catalysis under operating conditions, automated and agentic reaction mechanism discovery, surface science, photochemistry and excited states, spin and chirality, atmospheric and interstellar chemistry, and testable kinetics.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://joshazerty.github.io/#website"},"about":{"@type":"Person","@id":"https://joshazerty.github.io/#person","name":"Joshua M. Sims"}}
 </script>
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -444,29 +444,67 @@
         <article class="direction">
           <figure class="dir-fig">
             <svg viewBox="0 0 520 300" role="img"
-                 aria-label="Two potential energy curves for different spin states crossing at a marked crossing point, illustrating that a single learned surface cannot represent both.">
-              <line x1="60" y1="252" x2="495" y2="252" class="g-axis"/>
-              <line x1="60" y1="252" x2="60" y2="45" class="g-axis"/>
-              <text x="60" y="36" class="g-micro ta-start">energy</text>
-              <text x="278" y="282" class="g-axis-label">reaction coordinate</text>
+                 aria-label="On the left, an energy profile in which a chemically activated radical formed above a dissociation barrier either loses energy through collisions and goes on to trifluoroacetic acid, or crosses the barrier and breaks apart. On the right, a molecule from the gas phase is taken up and hydrated on an ice surface.">
+              <defs>
+                <marker id="atm" viewBox="0 0 10 10" refX="9" refY="5"
+                        markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+                </marker>
+                <marker id="atmk" viewBox="0 0 10 10" refX="9" refY="5"
+                        markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+                </marker>
+              </defs>
 
-              <path d="M75 210 C 175 205, 245 170, 300 140 C 355 110, 420 84, 480 72" class="g-curve"/>
-              <path d="M75 70 C 175 78, 245 112, 300 140 C 355 168, 420 194, 480 207" class="g-curve g-curve--alt"/>
+              <line x1="40" y1="246" x2="268" y2="246" class="g-axis"/>
+              <line x1="40" y1="246" x2="40" y2="42" class="g-axis"/>
+              <text x="40" y="34" class="g-micro ta-start">energy</text>
 
-              <text x="486" y="68" class="g-spin ta-end">low spin</text>
-              <text x="486" y="224" class="g-spin ta-end">high spin</text>
+              <path d="M55 52 C 72 150, 92 222, 122 222 C 152 222, 168 140, 196 140 C 222 140, 234 192, 262 196" class="g-curve"/>
 
-              <line x1="300" y1="134" x2="300" y2="102" class="g-lead"/>
-              <circle cx="300" cy="140" r="6.5" class="g-mecp"/>
-              <text x="300" y="92" class="g-mecp-label">crossing point</text>
+              <line x1="82" y1="104" x2="186" y2="104" class="g-curve--acc"/>
+              <text x="126" y="92" class="g-mecp-label">chemically activated</text>
+
+              <line x1="114" y1="110" x2="114" y2="208" class="d-loop" marker-end="url(#atmk)"/>
+              <text x="108" y="168" class="g-micro ta-end">collisions</text>
+              <text x="122" y="238" class="g-micro">&rarr; TFA</text>
+
+              <path d="M 188 104 Q 244 104 250 176" class="g-edge" fill="none" marker-end="url(#atm)"/>
+              <text x="216" y="86" class="g-micro ta-start">C&ndash;C scission</text>
+
+              <text x="154" y="282" class="g-cap">gas phase</text>
+
+              <circle cx="400" cy="78" r="11" class="g-atom"/>
+              <circle cx="383" cy="70" r="5" class="g-lig"/>
+              <circle cx="417" cy="70" r="5" class="g-lig"/>
+              <line x1="400" y1="96" x2="400" y2="172" class="g-edge" marker-end="url(#atm)"/>
+              <text x="410" y="138" class="g-micro ta-start">uptake, hydration</text>
+
+              <rect x="305" y="206" width="190" height="40" class="g-ice"/>
+              <g class="g-atom-row">
+                <circle cx="320" cy="196" r="8" class="g-atom"/>
+                <circle cx="347" cy="196" r="8" class="g-atom"/>
+                <circle cx="374" cy="196" r="8" class="g-atom"/>
+                <circle cx="401" cy="196" r="8" class="g-atom"/>
+                <circle cx="428" cy="196" r="8" class="g-atom"/>
+                <circle cx="455" cy="196" r="8" class="g-atom"/>
+                <circle cx="482" cy="196" r="8" class="g-atom"/>
+              </g>
+              <text x="400" y="282" class="g-cap">ice surfaces</text>
             </svg>
           </figure>
-          <h2>Machine-learned potentials for transition metals</h2>
+          <h2>Atmospheric and interstellar chemistry</h2>
+          <ul class="dir-pubs">
+            <li><a class="dir-ref" href="https://doi.org/10.26434/chemrxiv.15014219/v1"><b class="me">Sims, J. M.</b> <em>ChemRxiv</em> <b>2026</b>, 10.26434/chemrxiv.15014219/v1 (preprint).</a></li>
+            <li><a class="dir-ref" href="https://doi.org/10.1021/acs.jpcc.5c00560">Utama, J. K.; <b class="me">Sims, J. M.</b>; Michel, C.; Giorgi, J. B. <em>J. Phys. Chem. C</em> <b>2025</b>, <i>129</i>, 5868&ndash;5875.</a></li>
+          </ul>
+
           <ul class="chips">
-            <li class="chip">MACE</li>
-            <li class="chip">UMA</li>
-            <li class="chip">fine-tuning</li>
-            <li class="chip">spin-state benchmarks</li>
+            <li class="chip">chemical activation</li>
+            <li class="chip">RRKM and master equations</li>
+            <li class="chip">fluorinated compounds and TFA</li>
+            <li class="chip">ice surfaces</li>
+            <li class="chip">interstellar ices</li>
           </ul>
         </article>
 
