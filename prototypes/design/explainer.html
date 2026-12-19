@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Explainer page · How much of a car refrigerant turns into TFA?</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+/* Explainer article, in direction A tokens. The point of this page is the
+   figure: a reaction scheme built from rendered molecules, and a data panel
+   drawn as a clean chart rather than a row of dots. */
+:root {
+  --bg: #fbfbfc; --surface: #ffffff; --tint: #f2f5f8; --tint-2: #e9eef3;
+  --ink: #12151b; --ink-2: #39404d; --muted: #687083; --rule: #e5e8ed; --rule-strong: #cfd5de;
+  --accent: #004070; --accent-soft: #e4eef7; --warm: #d9711f; --warm-soft: #fbe9d8;
+  --wrap: 1200px; --gutter: clamp(1.25rem, 4.5vw, 3.5rem); --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1015; --surface: #131720; --tint: #151a23; --tint-2: #1b212c; --ink: #eceef2; --ink-2: #c3c9d3; --muted: #8e97a8;
+    --rule: #232935; --rule-strong: #333b49; --accent: #5ec3ef; --accent-soft: #10283a; --warm: #f29a4f; --warm-soft: #3a2513; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17.5px/1.68 'Archivo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, figure { margin: 0; }
+sub, sup { font-size: .72em; line-height: 0; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+
+.nav { border-bottom: 1px solid var(--rule); }
+.nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+.brand { font-weight: 650; letter-spacing: -0.02em; }
+.nav ul { display: flex; gap: 1.8rem; margin: 0; padding: 0; list-style: none; font-size: 14.5px; color: var(--muted); }
+.nav ul a[aria-current] { color: var(--ink); }
+
+.head { padding-block: clamp(3rem, 6vw, 5rem) 2.5rem; }
+.crumbs { display: flex; gap: .5rem; align-items: center; font-size: 14px; color: var(--muted); margin-bottom: 1.4rem; }
+.crumbs a { color: var(--accent); font-weight: 550; }
+.head h1 { font-size: clamp(2.2rem, 1.4rem + 2.8vw, 3.6rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1.05; max-width: 22ch; }
+.lede { margin-top: 1.5rem; font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); line-height: 1.55; color: var(--ink-2); max-width: 60ch; }
+
+.body { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: clamp(2.5rem, 6vw, 6rem); padding-bottom: 5rem; }
+.note { display: flex; gap: .8rem; padding: .9rem 1.1rem; border-radius: 8px; background: var(--accent-soft); color: var(--ink-2); font-size: 15px; line-height: 1.5; margin-bottom: 2.5rem; }
+.note::before { content: ''; flex: none; width: 3px; border-radius: 3px; background: var(--accent); }
+.prose { max-width: 66ch; }
+.prose h2 { margin: 2.6rem 0 .8rem; font-size: 1.4rem; font-weight: 620; letter-spacing: -0.02em; }
+.prose p + p { margin-top: 1.1rem; }
+.prose p { color: var(--ink-2); }
+
+aside dl { margin: 0; border-top: 2px solid var(--ink); padding-top: 1.2rem; }
+aside dt { font-size: 13px; color: var(--muted); margin-top: 1.2rem; }
+aside dt:first-child { margin-top: 0; }
+aside dd { margin: .2rem 0 0; font-size: 14.5px; font-weight: 500; line-height: 1.45; }
+aside dd a { color: var(--accent); }
+
+/* ---- Figure ---------------------------------------------------------- */
+.fig { margin: 2.8rem 0 2.6rem; width: min(100vw - 2 * var(--gutter), 920px); }
+.plate { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.scheme { position: relative; padding: 1.6rem 1.6rem 1.2rem; background: radial-gradient(90% 80% at 30% 100%, var(--tint-2), transparent 70%), var(--tint); }
+.panel-t { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .01em; }
+.scheme svg { display: block; width: 100%; height: auto; overflow: visible; }
+.scheme .lbl { font: 600 15px 'Archivo', sans-serif; fill: var(--ink); }
+.scheme .sub { font: 400 13px 'Archivo', sans-serif; fill: var(--muted); }
+.scheme .rx { font: 500 13px 'Archivo', sans-serif; fill: var(--ink-2); }
+.scheme .hot { fill: var(--warm); }
+.scheme .good { fill: var(--accent); }
+.scheme .arr { fill: none; stroke: var(--ink-2); stroke-width: 1.6; stroke-linecap: round; }
+.scheme .arr--accent { stroke: var(--accent); stroke-width: 2.2; }
+.scheme .arr--dim { stroke: var(--rule-strong); stroke-width: 1.6; }
+.scheme .head-ink { fill: var(--ink-2); }
+.scheme .head-accent { fill: var(--accent); }
+.scheme .head-dim { fill: var(--rule-strong); }
+.scheme .drop { fill: color-mix(in srgb, var(--accent) 10%, transparent); stroke: color-mix(in srgb, var(--accent) 45%, transparent); stroke-width: 1.4; }
+.scheme .halo { fill: url(#hotglow); }
+
+.data { padding: 1.4rem 1.6rem 1.6rem; border-top: 1px solid var(--rule); display: grid; gap: 1rem; }
+.bars { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 7rem; gap: .9rem 1.2rem; align-items: center; }
+.bars .where b { display: block; font-weight: 600; font-size: 15px; }
+.bars .where span { font-size: 13px; color: var(--muted); }
+.track { height: 14px; border-radius: 7px; background: var(--tint-2); position: relative; overflow: hidden; }
+.track i { position: absolute; inset: 0 auto 0 0; border-radius: 7px; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 75%, var(--surface)), var(--accent)); }
+.track i.lo { width: 10%; }
+.track i.hi { width: 52%; }
+.bars .val { font-variant-numeric: tabular-nums; font-size: 14.5px; color: var(--ink-2); }
+.bars .val b { color: var(--accent); font-size: 18px; font-weight: 650; }
+.foot { font-size: 13.5px; color: var(--muted); }
+.foot b { color: var(--ink); font-weight: 600; }
+figcaption { margin-top: .9rem; font-size: 14px; color: var(--muted); line-height: 1.55; max-width: 72ch; }
+figcaption b { color: var(--ink); font-weight: 600; }
+
+.cta { margin-top: 2.8rem; display: flex; gap: 1.4rem; align-items: center; }
+.btn { display: inline-flex; align-items: center; height: 46px; padding: 0 1.3rem; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 600; font-size: 15px; }
+@media (prefers-color-scheme: dark) { .btn { color: #00233d; } }
+.tlink { font-weight: 600; font-size: 15px; color: var(--ink); }
+
+@media (max-width: 960px) { .body { grid-template-columns: 1fr; } aside dl { position: static; } .fig { width: 100%; } }
+@media (max-width: 640px) {
+  .nav ul { display: none; }
+  .bars { grid-template-columns: 1fr; gap: .4rem; }
+  .bars .track { margin-bottom: .2rem; }
+  .scheme { padding: 1rem; }
+  .scheme .fig-d { display: none; }
+  .scheme .fig-m { display: block !important; }
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="#">Joshua M. Sims</a>
+  <ul><li><a href="#">Home</a></li><li><a href="#">Research</a></li><li><a href="#">Publications</a></li><li><a href="#" aria-current="page">Plain language</a></li><li><a href="#">Software</a></li><li><a href="#">CV</a></li></ul>
+</div></header>
+
+<main class="wrap">
+  <div class="head">
+    <p class="crumbs"><a href="#">In plain language</a><span>&middot;</span><span>Atmospheric chemistry</span><span>&middot;</span><span>Kinetics</span></p>
+    <h1>How much of a car refrigerant turns into TFA?</h1>
+    <p class="lede">HFC-134a, the refrigerant in most car air conditioners, breaks down in the air and part of it becomes trifluoroacetic acid (TFA), which collects in water and does not go away. Models use a fixed share. I calculated it, and it depends on temperature: about one in ten near the ground, and a third to a half in the cold air 10&nbsp;km up.</p>
+  </div>
+
+  <div class="body">
+    <article class="prose">
+      <p class="note">This is a preprint: it has been posted for comment but has not yet been peer-reviewed. It has been submitted to Physical Chemistry Chemical Physics.</p>
+      <h2 style="margin-top:0">The background</h2>
+      <p>TFA is the smallest of the PFAS &ldquo;forever chemicals&rdquo;. It builds up in rain, rivers and groundwater, and nothing in the environment is known to break it down. Part of it comes from the air, where fluorinated refrigerants slowly degrade. HFC-134a is the most abundant of these.</p>
+      <p>The breakdown starts when a hydroxyl radical, the main cleaning agent of the atmosphere, pulls a hydrogen atom off HFC-134a. Oxygen adds, and then nitric oxide takes one oxygen atom away. What is left is a radical that is born hot, with spare energy from the reaction that made it. It can go two ways. It can fall apart, which gives no TFA. Or an oxygen molecule can take a hydrogen atom from it, which gives a compound that dissolves in cloud droplets and turns into TFA.</p>
+
+      <figure class="fig" id="fig1">
+        <div class="plate">
+          <div class="scheme">
+            <p class="panel-t">From refrigerant to TFA</p>
+            <!-- Desktop scheme: molecules are rendered PNGs placed in the SVG; arrows and labels are vector and follow the theme. -->
+            <svg class="fig-d" viewBox="0 0 880 364" role="img" aria-label="HFC-134a reacts with OH, O2 and NO to give a hot radical, which either falls apart or reacts with O2 on the way to TFA in cloud water">
+              <defs>
+                <radialGradient id="hotglow"><stop offset="0" stop-color="#f29a4f" stop-opacity=".38"/><stop offset="1" stop-color="#f29a4f" stop-opacity="0"/></radialGradient>
+                <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2.5 5Z" class="head-ink"/></marker>
+                <marker id="aha" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2.5 5Z" class="head-accent"/></marker>
+                <marker id="ahd" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2.5 5Z" class="head-dim"/></marker>
+              </defs>
+
+              <!-- HFC-134a -->
+              <image href="../assets/renders/mol-hfc134a.png" x="0" y="118" width="140" height="100" preserveAspectRatio="xMidYMid meet"/>
+              <text class="lbl" x="70" y="246" text-anchor="middle">HFC-134a</text>
+              <text class="sub" x="70" y="264" text-anchor="middle">car refrigerant</text>
+
+              <path class="arr" d="M150 168 H232" marker-end="url(#ah)"/>
+              <text class="rx" x="191" y="156" text-anchor="middle">OH, O&#8322;</text>
+              <text class="rx" x="191" y="190" text-anchor="middle">then NO</text>
+
+              <!-- hot radical -->
+              <circle class="halo" cx="306" cy="168" r="78"/>
+              <image href="../assets/renders/mol-radical.png" x="240" y="118" width="132" height="100" preserveAspectRatio="xMidYMid meet"/>
+              <text class="lbl hot" x="306" y="246" text-anchor="middle">Hot radical</text>
+              <text class="sub" x="306" y="264" text-anchor="middle">born with spare energy</text>
+
+              <!-- falls apart -->
+              <path class="arr arr--dim" d="M378 140 C 420 90, 450 70, 500 66" marker-end="url(#ahd)"/>
+              <image href="../assets/renders/mol-cf3.png" x="508" y="22" width="84" height="74" preserveAspectRatio="xMidYMid meet"/>
+              <text class="sub" x="606" y="64" text-anchor="middle" style="font-size:16px">+</text>
+              <image href="../assets/renders/mol-hcof.png" x="618" y="26" width="76" height="66" preserveAspectRatio="xMidYMid meet"/>
+              <text class="lbl" x="712" y="56">Falls apart</text>
+              <text class="sub" x="712" y="74">no TFA</text>
+
+              <!-- O2 route -->
+              <path class="arr arr--accent" d="M378 196 C 420 246, 450 262, 500 264" marker-end="url(#aha)"/>
+              <text class="rx good" x="420" y="276">+ O&#8322;</text>
+              <image href="../assets/renders/mol-cf3cof.png" x="506" y="214" width="110" height="96" preserveAspectRatio="xMidYMid meet"/>
+              <path class="arr arr--accent" d="M626 262 H 690" marker-end="url(#aha)"/>
+              <path class="drop" d="M778 168 C 760 205, 716 228, 716 266 A 62 62 0 0 0 840 266 C 840 228, 796 205, 778 168 Z"/>
+              <image href="../assets/renders/mol-tfa.png" x="726" y="226" width="104" height="80" preserveAspectRatio="xMidYMid meet"/>
+              <text class="lbl good" x="778" y="356" text-anchor="middle">TFA, in cloud water</text>
+            </svg>
+          </div>
+          <div class="data">
+            <p class="panel-t">Out of every 100 hot radicals, how many become TFA</p>
+            <div class="bars">
+              <div class="where"><b>Near the ground</b><span>23 &deg;C</span></div>
+              <div class="track"><i class="lo"></i></div>
+              <div class="val"><b>10</b> in 100</div>
+              <div class="where"><b>10 km up</b><span>&minus;53 &deg;C</span></div>
+              <div class="track"><i class="hi"></i></div>
+              <div class="val"><b>52</b> in 100</div>
+            </div>
+            <p class="foot">Over the whole troposphere: <b>12&ndash;26&nbsp;%</b> of HFC-134a becomes TFA. Models now use 7&ndash;20&nbsp;%.</p>
+          </div>
+        </div>
+        <figcaption><b>Fig. 1</b> How HFC-134a turns into TFA. The hot radical either falls apart or reacts with oxygen; the second route ends as TFA in cloud water. Bars: the share of radicals that go on to TFA near the ground and 10&nbsp;km up, from the calculation. With measured inputs in place of calculated ones, the 10&nbsp;km figure is nearer 40 in 100.</figcaption>
+      </figure>
+
+      <h2>What I found</h2>
+      <p>Near the ground most radicals fall apart. About 60 in 100 do so at once, because they are born with too much energy, and most of the rest cool down and then fall apart anyway. Only 10 in 100 end up as TFA. In the cold, thin air 10&nbsp;km up the radicals are born with less energy and oxygen wins more often, so about half go on to TFA.</p>
+      <p>So there is no single yield. Averaged over the troposphere, and weighted by where HFC-134a is actually destroyed, 12&ndash;18&nbsp;% of it becomes TFA when measured inputs are used where they exist, and 16&ndash;26&nbsp;% when everything is calculated.</p>
+      <div class="cta"><a class="btn" href="#">Read the paper</a><a class="tlink" href="#">Pre-print PDF</a></div>
+    </article>
+    <aside>
+      <dl>
+        <dt>Paper</dt><dd>Fate of chemically activated CF<sub>3</sub>CFHO and the trifluoroacetic acid yield from HFC-134a</dd>
+        <dt>Authors</dt><dd>Sims, J. M.</dd>
+        <dt>Published in</dt><dd>ChemRxiv (preprint), submitted to Physical Chemistry Chemical Physics</dd>
+        <dt>DOI</dt><dd><a href="#">10.26434/chemrxiv.15014219/v1</a></dd>
+      </dl>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

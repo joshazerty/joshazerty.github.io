@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A · Refined Swiss | Joshua M. Sims</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+/* Direction A: Refined Swiss.
+   The closest evolution of the current site: same grotesque (Archivo), same
+   KU Leuven blue, but fewer rules and boxes, a calmer type scale, figures as
+   rendered plates on a tinted ground rather than outlined drawings. */
+
+:root {
+  --bg: #fbfbfc;
+  --surface: #ffffff;
+  --tint: #f2f5f8;
+  --tint-2: #e9eef3;
+  --ink: #12151b;
+  --ink-2: #39404d;
+  --muted: #687083;
+  --rule: #e5e8ed;
+  --rule-strong: #cfd5de;
+  --accent: #004070;
+  --accent-hover: #00335a;
+  --accent-soft: #e4eef7;
+  --band: #004070;
+  --band-ink: #cfe3f1;
+  --shadow: 0 1px 2px rgb(0 40 80 / 0.05), 0 8px 24px -12px rgb(0 40 80 / 0.18);
+
+  --wrap: 1200px;
+  --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1015;
+    --surface: #131720;
+    --tint: #151a23;
+    --tint-2: #1b212c;
+    --ink: #eceef2;
+    --ink-2: #c3c9d3;
+    --muted: #8e97a8;
+    --rule: #232935;
+    --rule-strong: #333b49;
+    --accent: #5ec3ef;
+    --accent-hover: #8fd5f4;
+    --accent-soft: #10283a;
+    --band: #00233d;
+    --band-ink: #a8d4ec;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 30px -12px rgb(0 0 0 / 0.6);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 17px/1.62 'Archivo', system-ui, sans-serif;
+  font-feature-settings: 'kern' 1; -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+sub, sup { font-size: 0.72em; line-height: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* Affiliation band: kept, but quieter and set in the text face. */
+.band { background: var(--band); color: var(--band-ink); font-size: 12.5px; letter-spacing: 0.01em; }
+.band .wrap { display: flex; gap: 1.4rem; min-height: 32px; align-items: center; }
+.band b { color: #fff; font-weight: 600; }
+.band a:hover { color: #fff; }
+
+/* Navigation */
+.nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: saturate(170%) blur(14px); -webkit-backdrop-filter: saturate(170%) blur(14px);
+  border-bottom: 1px solid var(--rule); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 2rem; }
+.brand { font-weight: 650; letter-spacing: -0.02em; font-size: 16.5px; }
+.nav ul { display: flex; gap: clamp(1rem, 2.2vw, 2rem); font-size: 14.5px; }
+.nav ul a { color: var(--muted); padding-block: 6px; transition: color .2s var(--ease); position: relative; }
+.nav ul a:hover { color: var(--ink); }
+.nav ul a[aria-current] { color: var(--ink); font-weight: 550; }
+.nav ul a[aria-current]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); border-radius: 2px; }
+
+/* Hero */
+.hero { padding-block: clamp(3.5rem, 7vw, 6.5rem) clamp(3.5rem, 6vw, 5.5rem); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+.eyebrow { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: .6rem; margin-bottom: 1.6rem; }
+.eyebrow::before { content: ''; width: 22px; height: 2px; background: var(--accent); border-radius: 2px; }
+.hero h1 { font-size: clamp(2.8rem, 1.6rem + 4vw, 4.6rem); font-weight: 650; letter-spacing: -0.04em; line-height: 1.02; }
+.hero .field { margin-top: .9rem; font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2.05rem); font-weight: 400; letter-spacing: -0.02em; color: var(--ink-2); line-height: 1.2; }
+.hero .lede { margin-top: 1.8rem; max-width: 46ch; font-size: 18.5px; line-height: 1.6; color: var(--ink-2); }
+.hero .lede a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.actions { margin-top: 2.3rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem; }
+.btn { display: inline-flex; align-items: center; gap: .55rem; height: 46px; padding: 0 1.3rem; border-radius: 6px;
+  background: var(--accent); color: #fff; font-weight: 600; font-size: 15px; transition: background .2s var(--ease), transform .15s var(--ease); }
+@media (prefers-color-scheme: dark) { .btn { color: #00233d; } }
+.btn:hover { background: var(--accent-hover); }
+.btn:active { transform: translateY(1px); }
+.tlink { font-weight: 600; font-size: 15px; color: var(--ink); display: inline-flex; gap: .45rem; align-items: center; }
+.tlink span { transition: transform .2s var(--ease); color: var(--accent); }
+.tlink:hover span { transform: translateY(2px); }
+.profiles { margin-top: 2.6rem; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: 14px; color: var(--muted); }
+.profiles a { border-bottom: 1px solid var(--rule-strong); transition: color .2s, border-color .2s; }
+.profiles a:hover { color: var(--ink); border-color: var(--ink); }
+
+.portrait { position: relative; }
+.portrait::before { content: ''; position: absolute; inset: 1.6rem -1.6rem -1.6rem 1.6rem; background: var(--accent-soft); border-radius: 4px; z-index: 0; }
+.portrait img { position: relative; z-index: 1; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 22%; border-radius: 4px; box-shadow: var(--shadow); }
+
+/* Sections */
+section.block { padding-block: clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--rule); }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.head h2 { font-size: clamp(1.8rem, 1.2rem + 1.8vw, 2.6rem); font-weight: 620; letter-spacing: -0.03em; line-height: 1.1; }
+.head p { margin-top: .7rem; color: var(--muted); max-width: 54ch; }
+.more { font-size: 14.5px; font-weight: 600; color: var(--accent); white-space: nowrap; display: inline-flex; gap: .4rem; }
+.more span { transition: transform .2s var(--ease); }
+.more:hover span { transform: translateX(3px); }
+
+/* Research directions: plates with real renders, two per row. */
+.dirs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 2.4vw, 2rem); }
+.dir { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden;
+  transition: border-color .25s var(--ease), box-shadow .25s var(--ease), transform .25s var(--ease); }
+.dir:hover { border-color: var(--rule-strong); box-shadow: var(--shadow); transform: translateY(-2px); }
+.dir__media { aspect-ratio: 16/9; background: radial-gradient(120% 90% at 50% 100%, var(--tint-2), var(--tint) 60%); display: grid; place-items: center; overflow: hidden; }
+.dir__media img { width: 100%; height: 100%; object-fit: contain; padding: 4%; }
+.dir__media img.full { object-fit: cover; padding: 0; }
+.dir__body { padding: 1.4rem 1.5rem 1.55rem; display: grid; gap: .5rem; }
+.dir__n { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dir h3 { font-size: 1.22rem; font-weight: 620; letter-spacing: -0.02em; line-height: 1.25; }
+.dir p { font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+.dir--wide { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.dir--wide .dir__media { aspect-ratio: auto; min-height: 340px; }
+.dir--wide .dir__body { align-content: center; padding: clamp(1.6rem, 3vw, 2.6rem); }
+.dir--wide h3 { font-size: 1.6rem; }
+.dir--wide p { font-size: 15.5px; max-width: 42ch; }
+
+/* Compact list for the remaining directions */
+.dirlist { margin-top: 2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; border-top: 1px solid var(--rule); }
+.dirlist a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid var(--rule); font-weight: 550; letter-spacing: -0.01em; transition: color .2s var(--ease); }
+.dirlist a small { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+.dirlist a:hover { color: var(--accent); }
+
+/* News */
+.news { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+.item { padding: 1.6rem 1.8rem 1.8rem 0; display: grid; gap: .65rem; align-content: start; }
+.item + .item { padding-left: 1.8rem; border-left: 1px solid var(--rule); }
+.meta { display: flex; gap: .6rem; align-items: center; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pill { font-size: 11.5px; font-weight: 600; letter-spacing: .02em; padding: .14rem .5rem; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
+.pill--pub { background: color-mix(in srgb, #23865a 14%, transparent); color: #1d7a50; }
+@media (prefers-color-scheme: dark) { .pill--pub { color: #5fd09a; } }
+.item h3 { font-size: 1.06rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.35; }
+.item p { font-size: 14.5px; color: var(--muted); line-height: 1.6; }
+.doi { font-size: 13px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.doi:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Plain-language feature */
+.feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.feature__media { background: radial-gradient(110% 90% at 50% 100%, var(--tint-2), var(--tint) 65%); border-radius: 8px; aspect-ratio: 5/4; display: grid; place-items: center; }
+.feature__media img { width: 62%; }
+.kicker { font-size: 13.5px; color: var(--accent); font-weight: 600; margin-bottom: .9rem; }
+.feature h3 { font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.25rem); font-weight: 620; letter-spacing: -0.03em; line-height: 1.12; }
+.feature p { margin-top: 1.1rem; color: var(--ink-2); max-width: 52ch; }
+.feature .actions { margin-top: 1.8rem; }
+
+/* Selected papers */
+.papers { border-top: 1px solid var(--rule); }
+.paper { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: 1.5rem; padding: 1.4rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.paper .yr { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.paper h3 { font-size: 1.04rem; font-weight: 600; letter-spacing: -0.012em; line-height: 1.4; max-width: 68ch; }
+.paper .src { margin-top: .35rem; font-size: 14px; color: var(--muted); }
+.paper .src i { color: var(--ink-2); }
+.paper .links { display: flex; gap: .5rem; }
+.chipl { font-size: 12.5px; font-weight: 600; color: var(--accent); padding: .3rem .65rem; border-radius: 5px; border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); transition: background .2s var(--ease), color .2s; white-space: nowrap; }
+.chipl:hover { background: var(--accent); color: var(--bg); }
+
+/* Footer */
+footer { background: var(--tint); border-top: 1px solid var(--rule); padding-block: clamp(3.5rem, 6vw, 5rem) 2rem; }
+.fgrid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 3rem; }
+footer h2 { font-size: 1.5rem; font-weight: 620; letter-spacing: -0.025em; }
+footer p { margin-top: .8rem; color: var(--muted); max-width: 44ch; font-size: 15px; }
+footer .mail { display: inline-block; margin-top: 1.2rem; font-weight: 600; color: var(--accent); font-size: 16px; }
+.flabel { font-size: 13px; color: var(--muted); margin-bottom: .9rem; }
+footer li + li { margin-top: .5rem; }
+footer li a { font-size: 15px; color: var(--ink-2); }
+footer li a:hover { color: var(--ink); }
+.fbase { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 1rem; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise .7s var(--ease) both; animation-delay: calc(var(--i, 0) * 80ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}
+
+@media (max-width: 960px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .portrait { max-width: 300px; order: -1; }
+}
+@media (max-width: 560px) {
+  .portrait { max-width: 210px; }
+  .portrait::before { inset: 1rem -1rem -1rem 1rem; }
+  .news { grid-template-columns: 1fr; }
+  .item, .item + .item { padding: 1.5rem 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+  .feature { grid-template-columns: 1fr; }
+  .dir--wide { grid-template-columns: 1fr; }
+  .dir--wide .dir__media { min-height: 0; aspect-ratio: 16/10; }
+}
+@media (max-width: 720px) {
+  .nav .wrap { height: auto; flex-direction: column; align-items: flex-start; padding-block: .8rem; gap: .5rem; }
+  .nav ul { flex-wrap: wrap; gap: .3rem 1.1rem; }
+  .dirs, .dirlist { grid-template-columns: 1fr; }
+  .paper { grid-template-columns: 1fr; gap: .4rem; }
+  .fgrid { grid-template-columns: 1fr; }
+  .head { flex-direction: column; align-items: start; }
+  .band .wrap { gap: .9rem; flex-wrap: wrap; padding-block: .4rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="band"><div class="wrap">
+  <b>KU Leuven</b><a href="#">Department of Chemistry</a><a href="#">Theoretical and Computational Chemistry</a>
+</div></div>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#">Joshua M. Sims</a>
+  <nav aria-label="Primary"><ul>
+    <li><a href="#" aria-current="page">Home</a></li>
+    <li><a href="#">Research</a></li>
+    <li><a href="#">Publications</a></li>
+    <li><a href="#">Plain language</a></li>
+    <li><a href="#">Software</a></li>
+    <li><a href="#">Teaching</a></li>
+    <li><a href="#">CV</a></li>
+  </ul></nav>
+</div></header>
+
+<main>
+  <section class="hero"><div class="wrap">
+    <div>
+      <p class="eyebrow rise" style="--i:0">Postdoctoral researcher, KU Leuven</p>
+      <h1 class="rise" style="--i:1">Joshua M. Sims</h1>
+      <p class="field rise" style="--i:2">Theoretical physical chemistry</p>
+      <p class="lede rise" style="--i:3">I&rsquo;m a postdoc in <a href="#">Jeremy Harvey&rsquo;s group</a>. I do theoretical and computational work across a range of topics in physical chemistry: catalysis, kinetics, surfaces, spin, excited states and atmospheric chemistry.</p>
+      <div class="actions rise" style="--i:4">
+        <a class="btn" href="#research">Research</a>
+        <a class="tlink" href="#">Download CV <span>&darr;</span></a>
+      </div>
+      <p class="profiles rise" style="--i:5"><a href="#">Google Scholar</a><a href="#">ORCID</a><a href="#">GitHub</a><a href="#">joshua.sims@kuleuven.be</a></p>
+    </div>
+    <div class="portrait rise" style="--i:2">
+      <img src="../assets/joshua-sims.jpg" width="1001" height="1500" alt="Joshua M. Sims">
+    </div>
+  </div></section>
+
+  <section class="block" id="research"><div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Research</h2>
+        <p>Eight directions, from supported clusters at working temperature to spin, light and the atmosphere.</p>
+      </div>
+      <a class="more" href="#">All research directions <span>&rarr;</span></a>
+    </div>
+
+    <div class="dirs">
+      <a class="dir dir--wide" href="#">
+        <div class="dir__media"><img class="full" src="../assets/renders/scene-ru10-tio2.png" alt="A ten-atom ruthenium cluster on anatase titania with water and hydroxyl groups"></div>
+        <div class="dir__body">
+          <span class="dir__n">01</span>
+          <h3>Catalysis under operating conditions</h3>
+          <p>Ab initio thermodynamics, global optimisation, metadynamics and QM/MM free energies for catalysts as they are at reaction temperature.</p>
+        </div>
+      </a>
+      <a class="dir" href="#">
+        <div class="dir__media"><img src="../assets/diagrams/cycle.svg" alt="Catalytic cycle"></div>
+        <div class="dir__body">
+          <span class="dir__n">02</span>
+          <h3>Homogeneous catalysis, mechanisms and kinetics</h3>
+          <p>Catalytic cycles, microkinetic modelling, degree of rate control, energetic span.</p>
+        </div>
+      </a>
+      <a class="dir" href="#">
+        <div class="dir__media"><img class="full" src="../assets/renders/scene-stm-au111.png" alt="STM tip above carbene molecules on gold"></div>
+        <div class="dir__body">
+          <span class="dir__n">05</span>
+          <h3>Surface science</h3>
+          <p>STM modelling, self-assembled monolayers, NHC and CDC ligands on gold, ice surfaces.</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="dirlist">
+      <a href="#">Automated reaction mechanism discovery <small>03</small></a>
+      <a href="#">Photochemistry and excited states <small>06</small></a>
+      <a href="#">Agentic AI for computational chemistry <small>04</small></a>
+      <a href="#">Chirality-induced spin selectivity <small>07</small></a>
+      <a href="#">Atmospheric and interstellar chemistry <small>08</small></a>
+      <a href="#">Software and tools <small>&rarr;</small></a>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="head">
+      <h2>News</h2>
+      <a class="more" href="#">All news <span>&rarr;</span></a>
+    </div>
+    <div class="news">
+      <article class="item">
+        <div class="meta"><span>Dec 2026</span><span class="pill">Preprint</span></div>
+        <h3>How much TFA comes from HFC&#8209;134a</h3>
+        <p>The share of HFC-134a that ends up as trifluoroacetic acid depends on temperature. Over the whole troposphere I get 12&ndash;26&nbsp;%.</p>
+        <a class="doi" href="#">10.26434/chemrxiv.15014219</a>
+      </article>
+      <article class="item">
+        <div class="meta"><span>Dec 2026</span><span class="pill">Preprint</span></div>
+        <h3>An AI agent works out a catalytic deactivation mechanism</h3>
+        <p>With Jeremy Harvey. A language-model agent established a previously unstudied catalytic deactivation mechanism.</p>
+        <a class="doi" href="#">10.26434/chemrxiv.15013885</a>
+      </article>
+      <article class="item">
+        <div class="meta"><span>Dec 2026</span><span class="pill pill--pub">Published</span></div>
+        <h3>Spin-aware reaction-network exploration, in J. Comput. Chem.</h3>
+        <p>Automatic minimum-energy crossing points, nonadiabatic hop rates and an &lang;S<sup>2</sup>&rang; check, tested on three iron systems.</p>
+        <a class="doi" href="#">10.1002/jcc.70594</a>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap feature">
+    <div class="feature__media"><img src="../assets/renders/feature-hfc134a.png" alt="HFC-134a molecule"></div>
+    <div>
+      <p class="kicker">In plain language</p>
+      <h3>How much of a car refrigerant turns into TFA?</h3>
+      <p>HFC-134a, the refrigerant in most car air conditioners, breaks down in the air and part of it becomes trifluoroacetic acid, which collects in water and does not go away. Models use a fixed share. I calculated it, and it depends on temperature.</p>
+      <div class="actions">
+        <a class="btn" href="#">Read the summary</a>
+        <a class="tlink" href="#">All 18 summaries <span>&rarr;</span></a>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="head">
+      <h2>Selected papers</h2>
+      <a class="more" href="#">Full publication list <span>&rarr;</span></a>
+    </div>
+    <div class="papers">
+      <article class="paper">
+        <span class="yr">2026</span>
+        <div>
+          <h3>Acid-assisted water loss in perrhenate-catalysed deoxydehydration: an agent-assisted reaction-network search with microkinetic modelling</h3>
+          <p class="src"><b>Sims, J. M.</b>; Harvey, J. N. <i>Chemical Science</i> 17, 22963&ndash;22971</p>
+        </div>
+        <div class="links"><a class="chipl" href="#">Summary</a><a class="chipl" href="#">PDF</a></div>
+      </article>
+      <article class="paper">
+        <span class="yr">2026</span>
+        <div>
+          <h3>Adsorption free energy of a mobile physisorbed molecular catalyst from well-tempered metadynamics and from the harmonic approximation</h3>
+          <p class="src"><b>Sims, J. M.</b> <i>J. Chem. Theory Comput.</i>, in press</p>
+        </div>
+        <div class="links"><a class="chipl" href="#">Summary</a><a class="chipl" href="#">PDF</a></div>
+      </article>
+      <article class="paper">
+        <span class="yr">2026</span>
+        <div>
+          <h3>Spin-resolved reaction-network exploration in AutoMeKin with minimum-energy-crossing-point localization and an &lang;S<sup>2</sup>&rang; single-reference check</h3>
+          <p class="src"><b>Sims, J. M.</b> <i>J. Comput. Chem.</i> 47 (31), e70594</p>
+        </div>
+        <div class="links"><a class="chipl" href="#">Summary</a><a class="chipl" href="#">PDF</a></div>
+      </article>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <h2>Get in touch</h2>
+      <p>Write to me about collaboration: an experimental result in need of a mechanism, a system that resists the usual methods, a project for a student, or simply a question.</p>
+      <a class="mail" href="#">joshua.sims@kuleuven.be</a>
+    </div>
+    <div><p class="flabel">Site</p><ul><li><a href="#">Research</a></li><li><a href="#">Publications</a></li><li><a href="#">Plain language</a></li><li><a href="#">Software</a></li><li><a href="#">Teaching</a></li><li><a href="#">CV</a></li></ul></div>
+    <div><p class="flabel">Elsewhere</p><ul><li><a href="#">Google Scholar</a></li><li><a href="#">ORCID</a></li><li><a href="#">GitHub</a></li><li><a href="#">Harvey group</a></li><li><a href="#">KU Leuven profile</a></li></ul></div>
+  </div>
+  <div class="fbase"><span>Joshua M. Sims, Department of Chemistry, KU Leuven</span><span>Static site, no tracking</span></div>
+</div></footer>
+</body>
+</html>

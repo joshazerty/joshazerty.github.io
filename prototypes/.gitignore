@@ -1,0 +1,4 @@
+# Render intermediates: regenerate with the scripts in each figures/ folder
+figures/scenes/raw/
+figures/scenes/pov/
+figures/*/screens/

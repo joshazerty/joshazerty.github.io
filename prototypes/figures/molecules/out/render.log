@@ -1,0 +1,43 @@
+licorice      fe-porphine    199.5 kB   73.7 s (1073, 939)
+matte         fe-porphine    210.0 kB   81.1 s (1083, 949)
+vdw           fe-porphine    428.3 kB  103.7 s (1284, 1149)
+vdw           quinoxaline    319.8 kB   37.2 s (1345, 745)
+vdw           re-bpy         316.3 kB   42.6 s (1048, 908)
+glossy        fe-porphine    247.7 kB  129.5 s (1083, 949)
+matte         quinoxaline    139.3 kB   17.3 s (1145, 545)
+licorice      quinoxaline    125.1 kB   13.5 s (1135, 535)
+glossy        quinoxaline    158.1 kB   35.4 s (1145, 545)
+vdw           hfa-diol       177.4 kB   20.0 s (754, 605)
+licorice      re-bpy         136.2 kB   25.0 s (806, 698)
+matte         re-bpy         152.5 kB   36.1 s (827, 708)
+vdw           perrhenate     100.7 kB    6.5 s (584, 574)
+vdw           tfa            140.8 kB   10.7 s (667, 567)
+vdw           hfc134a        108.6 kB   11.0 s (592, 527)
+licorice      hfa-diol        54.6 kB    7.6 s (490, 367)
+matte         hfa-diol        66.1 kB   14.0 s (518, 387)
+matte         tfa             41.9 kB    5.5 s (449, 328)
+glossy        tfa             47.5 kB    8.9 s (449, 328)
+licorice      tfa             31.7 kB    3.1 s (430, 298)
+glossy        hfa-diol        75.4 kB   26.2 s (518, 387)
+glossy        perrhenate      35.8 kB    4.1 s (342, 332)
+matte         perrhenate      31.3 kB    3.3 s (342, 332)
+licorice      hfc134a         31.9 kB    4.8 s (342, 290)
+matte         hfc134a         38.1 kB    6.6 s (361, 309)
+svg           hfc134a          9.6 kB    0.0 s 
+illustrative  hfc134a          1.5 kB    0.0 s 
+svg           tfa             10.1 kB    0.0 s 
+illustrative  tfa              1.5 kB    0.0 s 
+svg           hfa-diol        15.7 kB    0.0 s 
+illustrative  hfa-diol         2.3 kB    0.0 s 
+svg           quinoxaline     31.9 kB    0.0 s 
+illustrative  quinoxaline      4.5 kB    0.0 s 
+svg           re-bpy          35.3 kB    0.0 s 
+illustrative  re-bpy           4.8 kB    0.0 s 
+svg           perrhenate       5.9 kB    0.0 s 
+illustrative  perrhenate       1.0 kB    0.0 s 
+svg           fe-porphine     48.6 kB    0.0 s 
+illustrative  fe-porphine      6.3 kB    0.0 s 
+glossy        re-bpy         186.7 kB   76.2 s (827, 708)
+licorice      perrhenate      24.3 kB    2.2 s (310, 300)
+glossy        hfc134a         43.1 kB   11.7 s (361, 309)
+done in 209 s

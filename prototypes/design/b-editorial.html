@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>B · Editorial | Joshua M. Sims</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+/* Direction B: Editorial.
+   A journal / well-made-book register: Newsreader for display and reading,
+   Instrument Sans for navigation and small labels, warm paper, ink, one
+   KU Leuven blue. Figures carry numbered captions like plates in a paper. */
+
+:root {
+  --paper: #f8f6f1;
+  --paper-2: #f1eee6;
+  --card: #fdfcf9;
+  --ink: #1c1b19;
+  --ink-2: #44423d;
+  --muted: #7a766c;
+  --rule: #ddd8cc;
+  --rule-strong: #c4bdae;
+  --accent: #004070;
+  --accent-soft: #e1e9ef;
+  --serif: 'Newsreader', 'Source Serif 4', Georgia, serif;
+  --sans: 'Instrument Sans', system-ui, sans-serif;
+  --wrap: 1220px;
+  --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141311;
+    --paper-2: #1b1a17;
+    --card: #1a1916;
+    --ink: #ece8df;
+    --ink-2: #c9c3b6;
+    --muted: #9a9487;
+    --rule: #2e2c27;
+    --rule-strong: #45413a;
+    --accent: #7cc6ea;
+    --accent-soft: #16262f;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 19px/1.6 var(--serif); font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, figure { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+sub, sup { font-size: 0.7em; line-height: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.sans { font-family: var(--sans); }
+.label { font-family: var(--sans); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+
+/* Masthead */
+.mast { border-bottom: 1px solid var(--ink); }
+.mast__top { display: flex; justify-content: space-between; gap: 1rem; padding-block: .75rem; border-bottom: 1px solid var(--rule); font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.mast__top a:hover { color: var(--ink); }
+.mast__main { display: flex; justify-content: space-between; align-items: center; height: 70px; gap: 2rem; }
+.brand { font-family: var(--serif); font-size: 24px; font-weight: 500; letter-spacing: -0.01em; }
+.brand i { font-weight: 400; color: var(--muted); }
+.mast nav ul { display: flex; gap: clamp(1rem, 2vw, 1.8rem); font-family: var(--sans); font-size: 14.5px; }
+.mast nav a { color: var(--ink-2); padding-block: 4px; border-bottom: 1px solid transparent; transition: border-color .2s; }
+.mast nav a:hover { border-bottom-color: var(--rule-strong); }
+.mast nav a[aria-current] { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* Hero */
+.hero { padding-block: clamp(3.5rem, 7vw, 6rem) clamp(3rem, 6vw, 5rem); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: end; }
+.hero h1 { font-size: clamp(3.4rem, 2rem + 5vw, 6.2rem); font-weight: 380; letter-spacing: -0.035em; line-height: 0.95; }
+.hero .field { margin-top: 1rem; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); font-style: italic; font-weight: 350; color: var(--ink-2); letter-spacing: -0.015em; }
+.hero .lede { margin-top: 2rem; max-width: 40ch; font-size: 21px; line-height: 1.55; color: var(--ink-2); }
+.hero .lede a { border-bottom: 1px solid var(--accent); color: var(--accent); }
+.hero .row { margin-top: 2.4rem; display: flex; flex-wrap: wrap; gap: .8rem 2rem; font-family: var(--sans); font-size: 14.5px; align-items: center; }
+.hero .row a { display: inline-flex; gap: .4rem; align-items: center; }
+.btn { font-family: var(--sans); font-weight: 600; font-size: 14.5px; padding: .8rem 1.35rem; background: var(--ink); color: var(--paper); border-radius: 999px; transition: background .2s var(--ease), transform .15s; }
+.btn:hover { background: var(--accent); }
+.btn:active { transform: translateY(1px); }
+.ul { border-bottom: 1px solid var(--rule-strong); padding-bottom: 1px; transition: border-color .2s; }
+.ul:hover { border-color: var(--ink); }
+.plate img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 22%; filter: saturate(0.92); }
+.plate figcaption { margin-top: .8rem; font-family: var(--sans); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--rule); padding-top: .6rem; }
+
+/* Section headings: a ruled line with a small label, then the serif title */
+section.sec { padding-block: clamp(3.5rem, 7vw, 6rem); }
+.sec__head { display: grid; grid-template-columns: 12rem minmax(0, 1fr) auto; gap: 2rem; align-items: baseline; border-top: 1px solid var(--ink); padding-top: 1rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.sec__head h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); font-weight: 400; letter-spacing: -0.025em; line-height: 1.05; }
+.sec__head a { font-family: var(--sans); font-size: 14px; color: var(--accent); white-space: nowrap; }
+.sec__head a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Research: a lead story with a plate, then a numbered contents list */
+.lead { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: center; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.lead figure { background: var(--card); border: 1px solid var(--rule); }
+.lead figure img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.lead figcaption { font-family: var(--sans); font-size: 13px; color: var(--muted); padding: .8rem 1rem; border-top: 1px solid var(--rule); line-height: 1.5; }
+.lead figcaption b { color: var(--ink); font-weight: 600; }
+.lead h3 { font-size: clamp(1.8rem, 1.3rem + 1.5vw, 2.6rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
+.lead p { margin-top: 1rem; color: var(--ink-2); max-width: 40ch; }
+.lead .keys { margin-top: 1.2rem; font-style: italic; color: var(--muted); font-size: 17px; }
+
+.toc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 5vw, 4.5rem); counter-reset: d 1; }
+.toc li { counter-increment: d; border-top: 1px solid var(--rule); }
+.toc a { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 72px; gap: 1rem; align-items: center; padding: 1.1rem 0; transition: color .2s; }
+.toc .sw a::before { content: '\2192'; font-style: normal; }
+.toc a::before { content: counter(d, upper-roman); font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 17px; }
+.toc a:hover h3 { color: var(--accent); }
+.toc h3 { font-size: 22px; font-weight: 450; letter-spacing: -0.012em; line-height: 1.2; transition: color .2s; }
+.toc span { display: block; margin-top: .25rem; font-style: italic; color: var(--muted); font-size: 15.5px; }
+.toc img { width: 72px; height: 54px; object-fit: contain; background: var(--paper-2); border-radius: 2px; }
+
+/* Recent: newspaper columns */
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cols article { padding: 0 1.8rem; border-left: 1px solid var(--rule); }
+.cols article:first-child { padding-left: 0; border-left: 0; }
+.cols article:last-child { padding-right: 0; }
+.cols time { display: block; }
+.cols h3 { margin-top: .7rem; font-size: 23px; font-weight: 450; letter-spacing: -0.015em; line-height: 1.2; }
+.cols p { margin-top: .7rem; font-size: 17px; color: var(--ink-2); line-height: 1.55; }
+.cols a.doi { display: inline-block; margin-top: .8rem; font-family: var(--sans); font-size: 13px; color: var(--accent); }
+
+/* Plain language feature, set like a magazine standfirst */
+.pl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; background: var(--card); border: 1px solid var(--rule); padding: clamp(1.6rem, 4vw, 3.5rem); }
+.pl h3 { font-size: clamp(2rem, 1.4rem + 2vw, 3.1rem); font-weight: 380; letter-spacing: -0.03em; line-height: 1.04; }
+.pl p { margin-top: 1.2rem; font-size: 20px; color: var(--ink-2); line-height: 1.5; max-width: 38ch; }
+.pl .stand::first-letter { font-size: 3.2em; float: left; line-height: .82; padding: .06em .08em 0 0; font-weight: 400; }
+.pl .row { margin-top: 1.8rem; display: flex; gap: 1.6rem; align-items: center; font-family: var(--sans); font-size: 14.5px; }
+.pl figure img { width: 80%; margin-inline: auto; }
+.pl figcaption { text-align: center; margin-top: .6rem; font-family: var(--sans); font-size: 13px; color: var(--muted); }
+
+/* References, hanging indent */
+.refs li { padding: 1.1rem 0 1.1rem 3.2rem; text-indent: -3.2rem; border-top: 1px solid var(--rule); font-size: 18px; line-height: 1.5; color: var(--ink-2); }
+.refs li b { color: var(--ink); font-weight: 600; }
+.refs li .t { color: var(--ink); }
+.refs li .n { display: inline-block; width: 3.2rem; text-indent: 0; font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.refs li a { font-family: var(--sans); font-size: 13px; color: var(--accent); margin-left: .5rem; }
+
+footer { border-top: 1px solid var(--ink); margin-top: clamp(2rem, 4vw, 3rem); padding-block: clamp(3rem, 6vw, 4.5rem) 2rem; }
+.fgrid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; }
+footer h2 { font-size: 2rem; font-weight: 400; letter-spacing: -0.02em; }
+footer p { margin-top: .8rem; color: var(--ink-2); max-width: 42ch; font-size: 18px; }
+footer .mail { display: inline-block; margin-top: 1rem; font-size: 20px; font-style: italic; color: var(--accent); border-bottom: 1px solid var(--accent); }
+footer ul { font-family: var(--sans); font-size: 14.5px; }
+footer li { margin-top: .5rem; }
+footer li a:hover { color: var(--accent); }
+.fbase { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; font-family: var(--sans); font-size: 13px; color: var(--muted); flex-wrap: wrap; gap: 1rem; }
+
+@media (max-width: 960px) {
+  .hero .wrap, .lead, .pl { grid-template-columns: 1fr; }
+  .plate { max-width: 320px; }
+  .plate img { aspect-ratio: 1; }
+  .cols { grid-template-columns: 1fr; }
+  .cols article { padding: 1.4rem 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .sec__head { grid-template-columns: 1fr; gap: .4rem; }
+}
+@media (max-width: 720px) {
+  .mast__main { height: auto; flex-direction: column; align-items: flex-start; padding-block: .9rem; gap: .5rem; }
+  .mast nav ul { flex-wrap: wrap; gap: .3rem 1rem; }
+  .mast__top span:last-child { display: none; }
+  .toc { grid-template-columns: 1fr; }
+  .fgrid { grid-template-columns: 1fr; }
+  body { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<header class="mast"><div class="wrap">
+  <div class="mast__top"><span>KU Leuven &middot; Department of Chemistry &middot; Theoretical and Computational Chemistry</span><span>Harvey group</span></div>
+  <div class="mast__main">
+    <a class="brand" href="#">Joshua M. Sims</a>
+    <nav aria-label="Primary"><ul>
+      <li><a href="#" aria-current="page">Home</a></li>
+      <li><a href="#">Research</a></li>
+      <li><a href="#">Publications</a></li>
+      <li><a href="#">Plain language</a></li>
+      <li><a href="#">Software</a></li>
+      <li><a href="#">Teaching</a></li>
+      <li><a href="#">CV</a></li>
+    </ul></nav>
+  </div>
+</div></header>
+
+<main>
+  <section class="hero"><div class="wrap">
+    <div>
+      <p class="label">Postdoctoral researcher</p>
+      <h1 style="margin-top:1.2rem">Joshua M. Sims</h1>
+      <p class="field">Theoretical physical chemistry</p>
+      <p class="lede">I&rsquo;m a postdoc in <a href="#">Jeremy Harvey&rsquo;s group</a> at KU Leuven. I do theoretical and computational work across a range of topics in physical chemistry.</p>
+      <div class="row">
+        <a class="btn" href="#research">Research</a>
+        <a class="ul" href="#">Download CV</a>
+        <a class="ul" href="#">Google Scholar</a>
+        <a class="ul" href="#">ORCID</a>
+      </div>
+    </div>
+    <figure class="plate">
+      <img src="../assets/joshua-sims.jpg" width="1001" height="1500" alt="Joshua M. Sims">
+      <figcaption><span>Harvey group, KU Leuven</span><span>joshua.sims@kuleuven.be</span></figcaption>
+    </figure>
+  </div></section>
+
+  <section class="sec" id="research"><div class="wrap">
+    <div class="sec__head"><span class="label">Research</span><h2>Directions</h2><a href="#">The full account &rarr;</a></div>
+
+    <div class="lead">
+      <figure>
+        <img src="../assets/renders/scene-ru10-tio2.png" alt="Ten-atom ruthenium cluster on anatase titania with water">
+        <figcaption><b>Fig. 1</b> A ten-atom ruthenium cluster on anatase TiO<sub>2</sub>(101), with the water and hydroxyl groups it carries at working temperature.</figcaption>
+      </figure>
+      <div>
+        <p class="label">I</p>
+        <h3 style="margin-top:.6rem">Catalysis under operating conditions</h3>
+        <p>A catalyst at reaction temperature is a population, not one idealised structure. Which one dominates moves with temperature, pressure and solvent.</p>
+        <p class="keys">ab initio thermodynamics, global optimisation, metadynamics, QM/MM free energies</p>
+      </div>
+    </div>
+
+    <ol class="toc">
+      <li><a href="#"><div><h3>Homogeneous catalysis, mechanisms and kinetics</h3><span>catalytic cycles, microkinetics, energetic span</span></div><img src="../assets/diagrams/cycle.svg" alt=""></a></li>
+      <li><a href="#"><div><h3>Automated reaction mechanism discovery</h3><span>reaction networks, automated TS search</span></div><img src="../assets/diagrams/network.svg" alt=""></a></li>
+      <li><a href="#"><div><h3>Agentic AI for computational chemistry</h3><span>agentic workflows, automated verification</span></div><img src="../assets/diagrams/agent-loop.svg" alt=""></a></li>
+      <li><a href="#"><div><h3>Surface science</h3><span>STM, monolayers on gold, ice surfaces</span></div><img src="../assets/renders/scene-stm-au111.png" alt=""></a></li>
+      <li><a href="#"><div><h3>Photochemistry and excited states</h3><span>TD-DFT, conical intersections</span></div><img src="../assets/diagrams/photochem.svg" alt=""></a></li>
+      <li><a href="#"><div><h3>Chirality-induced spin selectivity</h3><span>spin&ndash;orbit coupling, chiral monolayers</span></div><img src="../assets/diagrams/ciss.svg" alt=""></a></li>
+      <li><a href="#"><div><h3>Atmospheric and interstellar chemistry</h3><span>chemical activation, RRKM, master equations</span></div><img src="../assets/renders/scene-hfa-ice.png" alt=""></a></li>
+      <li class="sw"><a href="#"><div><h3>Software</h3><span>chem-skills, spin-aware AutoMeKin, tonkit</span></div><img src="../assets/diagrams/pes.png" alt=""></a></li>
+    </ol>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec__head"><span class="label">News</span><h2>Recently</h2><a href="#">All news &rarr;</a></div>
+    <div class="cols">
+      <article>
+        <time class="label">December 2026 &middot; Preprint</time>
+        <h3>How much TFA comes from HFC&#8209;134a</h3>
+        <p>The share of HFC-134a that ends up as trifluoroacetic acid depends on temperature. Over the whole troposphere, 12&ndash;26&nbsp;%.</p>
+        <a class="doi" href="#">10.26434/chemrxiv.15014219</a>
+      </article>
+      <article>
+        <time class="label">December 2026 &middot; Preprint</time>
+        <h3>An AI agent works out a catalytic deactivation mechanism</h3>
+        <p>With Jeremy Harvey. A language-model agent established a previously unstudied deactivation mechanism.</p>
+        <a class="doi" href="#">10.26434/chemrxiv.15013885</a>
+      </article>
+      <article>
+        <time class="label">December 2026 &middot; Published</time>
+        <h3>Spin-aware reaction networks, in <i>J. Comput. Chem.</i></h3>
+        <p>Automatic minimum-energy crossing points and nonadiabatic hop rates, tested on three iron systems.</p>
+        <a class="doi" href="#">10.1002/jcc.70594</a>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="pl">
+      <div>
+        <p class="label">In plain language</p>
+        <h3 style="margin-top:.8rem">How much of a car refrigerant turns into TFA?</h3>
+        <p class="stand">HFC-134a, the refrigerant in most car air conditioners, breaks down in the air and part of it becomes trifluoroacetic acid, which collects in water and does not go away.</p>
+        <div class="row"><a class="btn" href="#">Read the summary</a><a class="ul" href="#">All summaries</a></div>
+      </div>
+      <figure>
+        <img src="../assets/renders/feature-hfc134a.png" alt="HFC-134a">
+        <figcaption>HFC-134a, CH<sub>2</sub>F&ndash;CF<sub>3</sub></figcaption>
+      </figure>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec__head"><span class="label">Publications</span><h2>Selected papers</h2><a href="#">Full list &rarr;</a></div>
+    <ol class="refs">
+      <li><span class="n">2026</span><b>Sims, J. M.</b>; Harvey, J. N. <span class="t">Acid-assisted water loss in perrhenate-catalysed deoxydehydration: an agent-assisted reaction-network search with microkinetic modelling.</span> <i>Chem. Sci.</i> <b>2026</b>, 17, 22963&ndash;22971. <a href="#">DOI</a><a href="#">PDF</a></li>
+      <li><span class="n">2026</span><b>Sims, J. M.</b> <span class="t">Adsorption free energy of a mobile physisorbed molecular catalyst from well-tempered metadynamics and from the harmonic approximation.</span> <i>J. Chem. Theory Comput.</i>, in press. <a href="#">DOI</a><a href="#">PDF</a></li>
+      <li><span class="n">2026</span><b>Sims, J. M.</b> <span class="t">Spin-resolved reaction-network exploration in AutoMeKin with minimum-energy-crossing-point localization and an &lang;S<sup>2</sup>&rang; single-reference check.</span> <i>J. Comput. Chem.</i> <b>2026</b>, 47, e70594. <a href="#">DOI</a><a href="#">PDF</a></li>
+    </ol>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <h2>Get in touch</h2>
+      <p>Write to me about collaboration: an experimental result in need of a mechanism, a system that resists the usual methods, a project for a student, or simply a question.</p>
+      <a class="mail" href="#">joshua.sims@kuleuven.be</a>
+    </div>
+    <div><p class="label">Site</p><ul><li><a href="#">Research</a></li><li><a href="#">Publications</a></li><li><a href="#">Plain language</a></li><li><a href="#">Software</a></li><li><a href="#">Teaching</a></li><li><a href="#">CV</a></li></ul></div>
+    <div><p class="label">Elsewhere</p><ul><li><a href="#">Google Scholar</a></li><li><a href="#">ORCID</a></li><li><a href="#">GitHub</a></li><li><a href="#">Harvey group</a></li><li><a href="#">KU Leuven profile</a></li></ul></div>
+  </div>
+  <div class="fbase"><span>Joshua M. Sims, Department of Chemistry, KU Leuven</span><span>Static site, no tracking</span></div>
+</div></footer>
+</body>
+</html>
