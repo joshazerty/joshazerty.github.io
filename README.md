@@ -8,15 +8,18 @@ tracking. Edit a file, commit, push, and the site updates.
 
 ## Layout
 
-    index.html            Home: intro, research strands, selected papers, recent news
-    research.html         Project write-ups
+    index.html            Home: intro, then the latest six news items
+    research.html         Research directions in full, with key papers and links
+    news.html             Full news list, newest first
     publications.html     Full publication and conference list
     software.html         Public code
     teaching.html         Courses, supervision, outreach
     cv.html               Web CV
     assets/css/site.css   All styling, including design tokens at the top
     assets/fonts/         Self-hosted Archivo and JetBrains Mono (latin subsets)
-    assets/img/         Portrait, illustrations and favicon
+    assets/img/           Portrait, favicon and the explainer images
+    assets/img/renders/   Rendered 3D figures (.webp with a .png fallback)
+    assets/img/diagrams/  Diagram SVGs, each with a -narrow version for phones
     assets/files/         CV PDF
 
 ## Editing
@@ -26,8 +29,17 @@ Colours, spacing and type scale live in the `:root` block at the top of
 token there and it applies everywhere.
 
 To add a publication, copy an `<article class="pub">` block in
-`publications.html` and edit it. To add a news item, copy a `<li class="row">`
-block in `index.html`.
+`publications.html` and edit it.
+
+To add a news item, copy a `<li class="row">` block at the top of the list in
+`news.html`. Give it the exact date in both forms, for example
+`<time datetime="2026-12-18">18 Dec 2026</time>`. The home page shows the
+latest six as cards: copy an `<article class="news__item">` block in
+`index.html` to the front of the `.news` grid, and remove the last one so
+six remain.
+
+Each research direction on `research.html` lists at most three key papers
+(`<li>` items under `.refs`).
 
 ## Local preview
 
@@ -48,28 +60,36 @@ Update `cv.html` to match when you change one of them.
 
 ## Going live
 
-The repo is not yet on GitHub. To publish:
-
-    gh repo create joshazerty.github.io --public --source=. --push
-    gh api -X POST repos/joshazerty/joshazerty.github.io/pages \
-      -f 'source[branch]=main' -f 'source[path]=/'
-
-The site then serves at https://joshazerty.github.io within a minute or two.
+GitHub Pages serves the `main` branch. Merge or push to `main` and the site
+updates within a minute or two.
 
 ## The portrait
 
-`assets/img/joshua-sims.jpg` is currently a grey placeholder. Drop the real
-photo in at that exact path and filename and the home page picks it up. It is
-displayed at a 4:5 crop anchored near the top of the frame, so a portrait
-around 1000 x 1250 or larger works well.
+`assets/img/joshua-sims.jpg` is the home-page portrait. To replace it, drop a
+new photo in at that exact path and filename. It is displayed at a 4:5 crop
+anchored near the top of the frame, so a portrait around 1000 x 1250 or larger
+works well.
 
 ## Illustrations
 
-The research-direction drawings and every diagram on the site are hand-authored
-inline SVG in the HTML, styled by the `g-*` classes at the bottom of
-`assets/css/site.css`. They read their colours from the theme tokens, so they
-follow light and dark mode without a second set of values. There are no image
-files behind them.
+The research figures are image files, in two kinds:
+
+- **Renders** (`assets/img/renders/`): ray-traced 3D scenes of real structures
+  (the Ru10 cluster on titania, the STM junction on Au(111), and OH taking a
+  hydrogen atom from HFC-134a in air). They are built by
+  `prototypes/figures/scenes/build.py`, rendered with POV-Ray by `render.py`
+  and finished by `post.py` in the same folder. Each ships as `.webp` with a
+  `.png` fallback. The gas-phase scene has a separate `-dark` version, lit for
+  a dark page, that `<picture>` swaps in for dark mode.
+- **Diagrams** (`assets/img/diagrams/`): flat SVGs for the catalytic cycle,
+  reaction network, agent loop, photochemistry, CISS and spin-crossing
+  figures, and the chem-skills figure on `software.html`. Each carries its own dark-mode colours in an embedded
+  `prefers-color-scheme` style block, so one file serves both themes. Each also
+  has a `-narrow.svg` version that `<picture>` uses below 560px. They are
+  generated from `prototypes/figures/diagrams/src/`.
+
+The tonkit figure on `software.html` is still inline SVG and takes its colours
+from the theme tokens.
 
 The figures on the plain-language pages in `explained/` are drawn by
 `build/explainer_figures.py`, which writes each SVG straight into its page
@@ -89,9 +109,9 @@ the old file. Nothing depends on the value.
 ## KU Leuven house style
 
 The palette follows KU Leuven's own web stylesheet: `#004070` as the primary
-blue with the `#d4e7f3` tint, set as `--accent` and `--accent-soft` in
-`assets/css/site.css`. The dark theme swaps in `#52bdec`, the lighter blue from
-the Associatie KU Leuven house style, so contrast holds on a dark ground.
+blue, set as `--accent` in `assets/css/site.css`, with a pale tint of it as
+`--accent-soft`. The dark theme swaps in `#5ec3ef`, close to the lighter blue
+of the Associatie KU Leuven house style, so contrast holds on a dark ground.
 
 The slim dark-blue strip above the navigation mirrors the global header band on
 KU Leuven's own sites. It carries the affiliation and links to the department

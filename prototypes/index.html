@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Redesign prototypes | Joshua M. Sims</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root { --bg: #fbfbfc; --ink: #12151b; --muted: #687083; --rule: #e5e8ed; --accent: #004070; --tint: #f2f5f8; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0d1015; --ink: #eceef2; --muted: #8e97a8; --rule: #232935; --accent: #5ec3ef; --tint: #151a23; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 'Archivo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 4vw, 3rem); }
+h1 { margin: 0; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); font-weight: 650; letter-spacing: -0.035em; }
+h2 { margin: 3.5rem 0 1rem; font-size: 1.35rem; font-weight: 620; letter-spacing: -0.02em; }
+p.lede { margin: .8rem 0 0; color: var(--muted); max-width: 64ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 1rem; }
+.tile { border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--tint); transition: transform .2s, box-shadow .2s; display: flex; flex-direction: column; }
+.tile:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -14px rgb(0 40 80 / .3); }
+.tile img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--rule); background: #fff; }
+.tile div { padding: .9rem 1rem 1.1rem; }
+.tile b { display: block; font-weight: 600; letter-spacing: -0.01em; }
+.tile span { font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Redesign prototypes</h1>
+  <p class="lede">Whole-page design directions first, then the figure studies: rendered molecules, surface scenes and restyled diagrams. Every page follows your system light/dark setting except D, which is dark by design.</p>
+
+  <h2>General design</h2>
+  <div class="grid">
+    <a class="tile" href="design/a-refined.html"><img src="design/thumbs/a-refined.png" alt=""><div><b>A &middot; Refined Swiss</b><span>The current site, tightened: Archivo, KU blue, fewer rules, rendered plates.</span></div></a>
+    <a class="tile" href="design/b-editorial.html"><img src="design/thumbs/b-editorial.png" alt=""><div><b>B &middot; Editorial</b><span>Journal register: Newsreader serif, warm paper, numbered plates and captions.</span></div></a>
+    <a class="tile" href="design/c-studio.html"><img src="design/thumbs/c-studio.png" alt=""><div><b>C &middot; Studio</b><span>Science-first: a rendered molecule leads, research as a bento of plates.</span></div></a>
+    <a class="tile" href="design/d-nocturne.html"><img src="design/thumbs/d-nocturne.png" alt=""><div><b>D &middot; Nocturne</b><span>Dark-first, specimens lit on a blue-black ground, one light-blue accent.</span></div></a>
+  </div>
+
+  <h2>Article page</h2>
+  <div class="grid">
+    <a class="tile" href="design/explainer.html"><img src="design/thumbs/explainer.png" alt=""><div><b>Plain-language explainer</b><span>The refrigerant-to-TFA summary in style A, with a rendered reaction scheme and one chart.</span></div></a>
+  </div>
+
+  <h2>Figures</h2>
+  <div class="grid">
+    <a class="tile" href="figures/molecules/index.html"><img src="figures/thumbs/molecules.png" alt=""><div><b>Molecules</b><span>Six rendering styles side by side, on light and dark. Matte studio is the pick.</span></div></a>
+    <a class="tile" href="figures/scenes/index.html"><img src="figures/thumbs/scenes.png" alt=""><div><b>Surfaces and scenes</b><span>Ru<sub>10</sub>/TiO<sub>2</sub>, STM over Au(111), Re complex on graphene, ice; three treatments each. The fade-out slab is the pick.</span></div></a>
+    <a class="tile" href="figures/diagrams/index.html"><img src="figures/thumbs/diagrams.png" alt=""><div><b>Diagrams</b><span>Cycles, networks, energy profiles and surfaces in three styles. Journal clean is the pick.</span></div></a>
+  </div>
+</div>
+</body>
+</html>

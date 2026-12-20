@@ -1,0 +1,518 @@
+{
+ "vdw": {
+  "fe-porphine": {
+   "file": "vdw/fe-porphine.png",
+   "bytes": 438630,
+   "seconds": 103.7,
+   "px": [
+    1284,
+    1149
+   ],
+   "ppa": 100.0,
+   "label": "Iron porphine",
+   "formula": "Fe(C<sub>20</sub>H<sub>12</sub>N<sub>4</sub>)",
+   "atoms": 37
+  },
+  "quinoxaline": {
+   "file": "vdw/quinoxaline.png",
+   "bytes": 327518,
+   "seconds": 37.2,
+   "px": [
+    1345,
+    745
+   ],
+   "ppa": 100.0,
+   "label": "2-Phenylquinoxaline",
+   "formula": "C<sub>14</sub>H<sub>10</sub>N<sub>2</sub>",
+   "atoms": 26
+  },
+  "re-bpy": {
+   "file": "vdw/re-bpy.png",
+   "bytes": 323853,
+   "seconds": 42.6,
+   "px": [
+    1048,
+    908
+   ],
+   "ppa": 100.0,
+   "label": "<i>fac</i>-Re(bpy)(CO)<sub>3</sub>Cl",
+   "formula": "C<sub>13</sub>H<sub>8</sub>ClN<sub>2</sub>O<sub>3</sub>Re",
+   "atoms": 28
+  },
+  "hfa-diol": {
+   "file": "vdw/hfa-diol.png",
+   "bytes": 181653,
+   "seconds": 20.0,
+   "px": [
+    754,
+    605
+   ],
+   "ppa": 100.0,
+   "label": "Hexafluoroacetone gem-diol",
+   "formula": "(CF<sub>3</sub>)<sub>2</sub>C(OH)<sub>2</sub>",
+   "atoms": 13
+  },
+  "tfa": {
+   "file": "vdw/tfa.png",
+   "bytes": 144230,
+   "seconds": 10.7,
+   "px": [
+    667,
+    567
+   ],
+   "ppa": 100.0,
+   "label": "Trifluoroacetic acid",
+   "formula": "CF<sub>3</sub>COOH",
+   "atoms": 8
+  },
+  "perrhenate": {
+   "file": "vdw/perrhenate.png",
+   "bytes": 103115,
+   "seconds": 6.5,
+   "px": [
+    584,
+    574
+   ],
+   "ppa": 100.0,
+   "label": "Perrhenate",
+   "formula": "ReO<sub>4</sub><sup>&minus;</sup>",
+   "atoms": 5
+  },
+  "hfc134a": {
+   "file": "vdw/hfc134a.png",
+   "bytes": 111228,
+   "seconds": 11.0,
+   "px": [
+    592,
+    527
+   ],
+   "ppa": 100.0,
+   "label": "HFC-134a",
+   "formula": "CH<sub>2</sub>F&ndash;CF<sub>3</sub>",
+   "atoms": 8
+  }
+ },
+ "glossy": {
+  "fe-porphine": {
+   "file": "glossy/fe-porphine.png",
+   "bytes": 253623,
+   "seconds": 129.5,
+   "px": [
+    1083,
+    949
+   ],
+   "ppa": 100.0,
+   "label": "Iron porphine",
+   "formula": "Fe(C<sub>20</sub>H<sub>12</sub>N<sub>4</sub>)",
+   "atoms": 37
+  },
+  "quinoxaline": {
+   "file": "glossy/quinoxaline.png",
+   "bytes": 161928,
+   "seconds": 35.4,
+   "px": [
+    1145,
+    545
+   ],
+   "ppa": 100.0,
+   "label": "2-Phenylquinoxaline",
+   "formula": "C<sub>14</sub>H<sub>10</sub>N<sub>2</sub>",
+   "atoms": 26
+  },
+  "re-bpy": {
+   "file": "glossy/re-bpy.png",
+   "bytes": 191199,
+   "seconds": 76.2,
+   "px": [
+    827,
+    708
+   ],
+   "ppa": 100.0,
+   "label": "<i>fac</i>-Re(bpy)(CO)<sub>3</sub>Cl",
+   "formula": "C<sub>13</sub>H<sub>8</sub>ClN<sub>2</sub>O<sub>3</sub>Re",
+   "atoms": 28
+  },
+  "hfa-diol": {
+   "file": "glossy/hfa-diol.png",
+   "bytes": 77170,
+   "seconds": 26.2,
+   "px": [
+    518,
+    387
+   ],
+   "ppa": 100.0,
+   "label": "Hexafluoroacetone gem-diol",
+   "formula": "(CF<sub>3</sub>)<sub>2</sub>C(OH)<sub>2</sub>",
+   "atoms": 13
+  },
+  "tfa": {
+   "file": "glossy/tfa.png",
+   "bytes": 48621,
+   "seconds": 8.9,
+   "px": [
+    449,
+    328
+   ],
+   "ppa": 100.0,
+   "label": "Trifluoroacetic acid",
+   "formula": "CF<sub>3</sub>COOH",
+   "atoms": 8
+  },
+  "perrhenate": {
+   "file": "glossy/perrhenate.png",
+   "bytes": 36692,
+   "seconds": 4.1,
+   "px": [
+    342,
+    332
+   ],
+   "ppa": 100.0,
+   "label": "Perrhenate",
+   "formula": "ReO<sub>4</sub><sup>&minus;</sup>",
+   "atoms": 5
+  },
+  "hfc134a": {
+   "file": "glossy/hfc134a.png",
+   "bytes": 44097,
+   "seconds": 11.7,
+   "px": [
+    361,
+    309
+   ],
+   "ppa": 100.0,
+   "label": "HFC-134a",
+   "formula": "CH<sub>2</sub>F&ndash;CF<sub>3</sub>",
+   "atoms": 8
+  }
+ },
+ "matte": {
+  "fe-porphine": {
+   "file": "matte/fe-porphine.png",
+   "bytes": 215000,
+   "seconds": 81.1,
+   "px": [
+    1083,
+    949
+   ],
+   "ppa": 100.0,
+   "label": "Iron porphine",
+   "formula": "Fe(C<sub>20</sub>H<sub>12</sub>N<sub>4</sub>)",
+   "atoms": 37
+  },
+  "quinoxaline": {
+   "file": "matte/quinoxaline.png",
+   "bytes": 142683,
+   "seconds": 17.3,
+   "px": [
+    1145,
+    545
+   ],
+   "ppa": 100.0,
+   "label": "2-Phenylquinoxaline",
+   "formula": "C<sub>14</sub>H<sub>10</sub>N<sub>2</sub>",
+   "atoms": 26
+  },
+  "re-bpy": {
+   "file": "matte/re-bpy.png",
+   "bytes": 156185,
+   "seconds": 36.1,
+   "px": [
+    827,
+    708
+   ],
+   "ppa": 100.0,
+   "label": "<i>fac</i>-Re(bpy)(CO)<sub>3</sub>Cl",
+   "formula": "C<sub>13</sub>H<sub>8</sub>ClN<sub>2</sub>O<sub>3</sub>Re",
+   "atoms": 28
+  },
+  "hfa-diol": {
+   "file": "matte/hfa-diol.png",
+   "bytes": 67659,
+   "seconds": 14.0,
+   "px": [
+    518,
+    387
+   ],
+   "ppa": 100.0,
+   "label": "Hexafluoroacetone gem-diol",
+   "formula": "(CF<sub>3</sub>)<sub>2</sub>C(OH)<sub>2</sub>",
+   "atoms": 13
+  },
+  "tfa": {
+   "file": "matte/tfa.png",
+   "bytes": 42867,
+   "seconds": 5.5,
+   "px": [
+    449,
+    328
+   ],
+   "ppa": 100.0,
+   "label": "Trifluoroacetic acid",
+   "formula": "CF<sub>3</sub>COOH",
+   "atoms": 8
+  },
+  "perrhenate": {
+   "file": "matte/perrhenate.png",
+   "bytes": 32034,
+   "seconds": 3.3,
+   "px": [
+    342,
+    332
+   ],
+   "ppa": 100.0,
+   "label": "Perrhenate",
+   "formula": "ReO<sub>4</sub><sup>&minus;</sup>",
+   "atoms": 5
+  },
+  "hfc134a": {
+   "file": "matte/hfc134a.png",
+   "bytes": 39046,
+   "seconds": 6.6,
+   "px": [
+    361,
+    309
+   ],
+   "ppa": 100.0,
+   "label": "HFC-134a",
+   "formula": "CH<sub>2</sub>F&ndash;CF<sub>3</sub>",
+   "atoms": 8
+  }
+ },
+ "licorice": {
+  "fe-porphine": {
+   "file": "licorice/fe-porphine.png",
+   "bytes": 204307,
+   "seconds": 73.7,
+   "px": [
+    1073,
+    939
+   ],
+   "ppa": 100.0,
+   "label": "Iron porphine",
+   "formula": "Fe(C<sub>20</sub>H<sub>12</sub>N<sub>4</sub>)",
+   "atoms": 37
+  },
+  "quinoxaline": {
+   "file": "licorice/quinoxaline.png",
+   "bytes": 128095,
+   "seconds": 13.5,
+   "px": [
+    1135,
+    535
+   ],
+   "ppa": 100.0,
+   "label": "2-Phenylquinoxaline",
+   "formula": "C<sub>14</sub>H<sub>10</sub>N<sub>2</sub>",
+   "atoms": 26
+  },
+  "re-bpy": {
+   "file": "licorice/re-bpy.png",
+   "bytes": 139481,
+   "seconds": 25.0,
+   "px": [
+    806,
+    698
+   ],
+   "ppa": 100.0,
+   "label": "<i>fac</i>-Re(bpy)(CO)<sub>3</sub>Cl",
+   "formula": "C<sub>13</sub>H<sub>8</sub>ClN<sub>2</sub>O<sub>3</sub>Re",
+   "atoms": 28
+  },
+  "hfa-diol": {
+   "file": "licorice/hfa-diol.png",
+   "bytes": 55936,
+   "seconds": 7.6,
+   "px": [
+    490,
+    367
+   ],
+   "ppa": 100.0,
+   "label": "Hexafluoroacetone gem-diol",
+   "formula": "(CF<sub>3</sub>)<sub>2</sub>C(OH)<sub>2</sub>",
+   "atoms": 13
+  },
+  "tfa": {
+   "file": "licorice/tfa.png",
+   "bytes": 32472,
+   "seconds": 3.1,
+   "px": [
+    430,
+    298
+   ],
+   "ppa": 100.0,
+   "label": "Trifluoroacetic acid",
+   "formula": "CF<sub>3</sub>COOH",
+   "atoms": 8
+  },
+  "hfc134a": {
+   "file": "licorice/hfc134a.png",
+   "bytes": 32676,
+   "seconds": 4.8,
+   "px": [
+    342,
+    290
+   ],
+   "ppa": 100.0,
+   "label": "HFC-134a",
+   "formula": "CH<sub>2</sub>F&ndash;CF<sub>3</sub>",
+   "atoms": 8
+  },
+  "perrhenate": {
+   "file": "licorice/perrhenate.png",
+   "bytes": 24840,
+   "seconds": 2.2,
+   "px": [
+    310,
+    300
+   ],
+   "ppa": 100.0,
+   "label": "Perrhenate",
+   "formula": "ReO<sub>4</sub><sup>&minus;</sup>",
+   "atoms": 5
+  }
+ },
+ "svg": {
+  "hfc134a": {
+   "file": "svg/hfc134a.svg",
+   "bytes": 9791,
+   "seconds": 0.0,
+   "px": null,
+   "ppa": 100.0,
+   "label": "HFC-134a",
+   "formula": "CH<sub>2</sub>F&ndash;CF<sub>3</sub>",
+   "atoms": 8
+  },
+  "tfa": {
+   "file": "svg/tfa.svg",
+   "bytes": 10385,
+   "seconds": 0.0,
+   "px": null,
+   "ppa": 100.0,
+   "label": "Trifluoroacetic acid",
+   "formula": "CF<sub>3</sub>COOH",
+   "atoms": 8
+  },
+  "hfa-diol": {
+   "file": "svg/hfa-diol.svg",
+   "bytes": 16075,
+   "seconds": 0.0,
+   "px": null,
+   "ppa": 100.0,
+   "label": "Hexafluoroacetone gem-diol",
+   "formula": "(CF<sub>3</sub>)<sub>2</sub>C(OH)<sub>2</sub>",
+   "atoms": 13
+  },
+  "quinoxaline": {
+   "file": "svg/quinoxaline.svg",
+   "bytes": 32652,
+   "seconds": 0.0,
+   "px": null,
+   "ppa": 100.0,
+   "label": "2-Phenylquinoxaline",
+   "formula": "C<sub>14</sub>H<sub>10</sub>N<sub>2</sub>",
+   "atoms": 26
+  },
+  "re-bpy": {
+   "file": "svg/re-bpy.svg",
+   "bytes": 36179,
+   "seconds": 0.0,
+   "px": null,
+   "ppa": 100.0,
+   "label": "<i>fac</i>-Re(bpy)(CO)<sub>3</sub>Cl",
+   "formula": "C<sub>13</sub>H<sub>8</sub>ClN<sub>2</sub>O<sub>3</sub>Re",
+   "atoms": 28
+  },
+  "perrhenate": {
+   "file": "svg/perrhenate.svg",
+   "bytes": 6018,
+   "seconds": 0.0,
+   "px": null,
+   "ppa": 100.0,
+   "label": "Perrhenate",
+   "formula": "ReO<sub>4</sub><sup>&minus;</sup>",
+   "atoms": 5
+  },
+  "fe-porphine": {
+   "file": "svg/fe-porphine.svg",
+   "bytes": 49744,
+   "seconds": 0.0,
+   "px": null,
+   "ppa": 100.0,
+   "label": "Iron porphine",
+   "formula": "Fe(C<sub>20</sub>H<sub>12</sub>N<sub>4</sub>)",
+   "atoms": 37
+  }
+ },
+ "illustrative": {
+  "hfc134a": {
+   "file": "illustrative/hfc134a.svg",
+   "bytes": 1525,
+   "seconds": 0.0,
+   "px": null,
+   "ppa": 100.0,
+   "label": "HFC-134a",
+   "formula": "CH<sub>2</sub>F&ndash;CF<sub>3</sub>",
+   "atoms": 8
+  },
+  "tfa": {
+   "file": "illustrative/tfa.svg",
+   "bytes": 1535,
+   "seconds": 0.0,
+   "px": null,
+   "ppa": 100.0,
+   "label": "Trifluoroacetic acid",
+   "formula": "CF<sub>3</sub>COOH",
+   "atoms": 8
+  },
+  "hfa-diol": {
+   "file": "illustrative/hfa-diol.svg",
+   "bytes": 2386,
+   "seconds": 0.0,
+   "px": null,
+   "ppa": 100.0,
+   "label": "Hexafluoroacetone gem-diol",
+   "formula": "(CF<sub>3</sub>)<sub>2</sub>C(OH)<sub>2</sub>",
+   "atoms": 13
+  },
+  "quinoxaline": {
+   "file": "illustrative/quinoxaline.svg",
+   "bytes": 4593,
+   "seconds": 0.0,
+   "px": null,
+   "ppa": 100.0,
+   "label": "2-Phenylquinoxaline",
+   "formula": "C<sub>14</sub>H<sub>10</sub>N<sub>2</sub>",
+   "atoms": 26
+  },
+  "re-bpy": {
+   "file": "illustrative/re-bpy.svg",
+   "bytes": 4932,
+   "seconds": 0.0,
+   "px": null,
+   "ppa": 100.0,
+   "label": "<i>fac</i>-Re(bpy)(CO)<sub>3</sub>Cl",
+   "formula": "C<sub>13</sub>H<sub>8</sub>ClN<sub>2</sub>O<sub>3</sub>Re",
+   "atoms": 28
+  },
+  "perrhenate": {
+   "file": "illustrative/perrhenate.svg",
+   "bytes": 1034,
+   "seconds": 0.0,
+   "px": null,
+   "ppa": 100.0,
+   "label": "Perrhenate",
+   "formula": "ReO<sub>4</sub><sup>&minus;</sup>",
+   "atoms": 5
+  },
+  "fe-porphine": {
+   "file": "illustrative/fe-porphine.svg",
+   "bytes": 6447,
+   "seconds": 0.0,
+   "px": null,
+   "ppa": 100.0,
+   "label": "Iron porphine",
+   "formula": "Fe(C<sub>20</sub>H<sub>12</sub>N<sub>4</sub>)",
+   "atoms": 37
+  }
+ }
+}
