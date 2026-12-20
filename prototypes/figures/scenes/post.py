@@ -11,6 +11,7 @@ Final picks are copied to ../../assets/renders/scene-<name>.{png,webp}.
 
     python3 post.py            # all scenes
     python3 post.py --picks    # also copy the chosen treatment per scene
+    python3 post.py --gas      # gas-phase scenes (T4 and its dark twin T4d)
 """
 import argparse
 import json
@@ -79,8 +80,14 @@ def fade(scene, dim=1.0):
 
 def save_png(im, path, quantize=True):
     if quantize:
-        q = imagequant.quantize_pil_image(im, dithering_level=1.0, max_colors=256,
-                                          min_quality=80, max_quality=98)
+        try:
+            q = imagequant.quantize_pil_image(im, dithering_level=1.0, max_colors=256,
+                                              min_quality=80, max_quality=98)
+        except RuntimeError:
+            # soft focal blur has more colours than a palette holds at that quality;
+            # take the best palette it can make (the WebP is the main format anyway)
+            q = imagequant.quantize_pil_image(im, dithering_level=1.0, max_colors=256,
+                                              min_quality=0, max_quality=98)
         q.save(path, optimize=True)
     else:
         im.save(path, optimize=True)
@@ -93,12 +100,35 @@ def save_webp(im, path, q=86):
     return os.path.getsize(path)
 
 
+# gas-phase scenes: no substrate to fade; the depth-of-field render (T4) is the
+# pick, with its rim-lit twin (T4d) for dark pages
+GAS = ["atmos-oh"]
+
+
+def gas_scenes():
+    os.makedirs(FINAL, exist_ok=True)
+    for s in GAS:
+        for t, suffix in (("T4", ""), ("T4d", "-dark")):
+            im = Image.open(os.path.join(RAW, f"{s}-{t}.png")).convert("RGBA")
+            base = os.path.join(OUT, f"{s}-{t}")
+            save_png(im, base + ".png")
+            save_webp(im, base + ".webp")
+            save_webp(im.resize((800, 500), Image.LANCZOS), base + "-800.webp", q=84)
+            for ext, fn in (("png", save_png), ("webp", save_webp)):
+                dst = os.path.join(FINAL, f"scene-{s}{suffix}.{ext}")
+                print("pick", os.path.relpath(dst, HERE), fn(im, dst) // 1000, "kB", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--picks", action="store_true")
     ap.add_argument("-s", "--scenes", default=",".join(SCENES))
     ap.add_argument("--dark", action="store_true", help="only write the dark-ground variants")
+    ap.add_argument("--gas", action="store_true", help="only the gas-phase scenes")
     a = ap.parse_args()
+    if a.gas:
+        gas_scenes()
+        return
     if a.dark:
         for s, dim in DARK.items():
             im = fade(s, dim)

@@ -75,11 +75,12 @@ works well.
 The research figures are image files, in two kinds:
 
 - **Renders** (`assets/img/renders/`): ray-traced 3D scenes of real structures
-  (the Ru10 cluster on titania, the STM junction on Au(111), hexafluoroacetone
-  on ice). They are rendered with POV-Ray by
-  `prototypes/figures/scenes/render.py` and finished by `post.py` in the same
-  folder. Each ships as `.webp` with a `.png` fallback. The ice scene has a
-  separate `-dark` version that `<picture>` swaps in for dark mode.
+  (the Ru10 cluster on titania, the STM junction on Au(111), and OH taking a
+  hydrogen atom from HFC-134a in air). They are built by
+  `prototypes/figures/scenes/build.py`, rendered with POV-Ray by `render.py`
+  and finished by `post.py` in the same folder. Each ships as `.webp` with a
+  `.png` fallback. The gas-phase scene has a separate `-dark` version, lit for
+  a dark page, that `<picture>` swaps in for dark mode.
 - **Diagrams** (`assets/img/diagrams/`): flat SVGs for the catalytic cycle,
   reaction network, agent loop, photochemistry, CISS and spin-crossing
   figures, and the chem-skills figure on `software.html`. Each carries its own dark-mode colours in an embedded

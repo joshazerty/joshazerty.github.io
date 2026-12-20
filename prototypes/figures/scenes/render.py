@@ -106,7 +106,15 @@ SCENES = {
         under_body=True, body_top=-1.62, body_color="#DCE9F1", hbonds=True,
         depth_tint=("#DCE9F1", -0.4, -1.0, 0.30), ads_scale=1.15, slab_no_shadow=True,
     ),
+    # gas phase, no surface: OH taking an H atom from HFC-134a, in air
+    "atmos-oh": dict(
+        el=0, fov=34, az=0, width=13, shift=(0.0, 0.0), ads_scale=1.0,
+        slab_style="ballstick", slab_colors={}, bond_pairs=set(),
+        aperture=1.0,
+    ),
 }
+
+WARM = "#d9711f"
 
 # ---------------------------------------------------------------- treatments
 TREAT = {
@@ -132,12 +140,14 @@ TREAT = {
     ),
 }
 TREAT["T4"] = dict(TREAT["T2"], dof=True)  # matte + focal blur
+# the same for a dark page: a cool rim light from behind lifts dark atoms off the ground
+TREAT["T4d"] = dict(TREAT["T4"], back=0.85, key=0.78, cpk={"C": "#5B6370", "N": "#4C82E6"})
 
 METALS = {"Au", "Ru", "W", "Re", "Pt"}
 
 
 def color_for(sym, role, scene, tr):
-    base = CPK[sym]
+    base = tr.get("cpk", {}).get(sym, CPK[sym])
     if role == "slab" and sym in scene["slab_colors"]:
         h, h2, t = scene["slab_colors"][sym]
         c = hex2srgb(h) if h2 is None else mix(h, h2, t)
@@ -258,6 +268,37 @@ def hbond_objects(atoms, scene, tr, mask):
     return "\n".join(out)
 
 
+def partial_bonds(atoms, rad, pairs, tr):
+    """Bonds being made or broken: short warm dashes between the two spheres."""
+    col = rgb(hex2srgb(WARM))
+    tex = "texture { pigment { %s } finish { %s } }" % (col, tr["finish"])
+    out = []
+    for i, j in pairs:
+        a, b = atoms.positions[i], atoms.positions[j]
+        d = np.linalg.norm(b - a)
+        u = (b - a) / d
+        start, end = rad[i] * 0.85, d - rad[j] * 0.85
+        n = 3
+        seg = (end - start) / n
+        dashes = [f"cylinder {{ {P(a + u * (start + k * seg + seg * 0.18))}, "
+                  f"{P(a + u * (start + k * seg + seg * 0.82))}, 0.105 }}" for k in range(n)]
+        out.append("union { " + " ".join(dashes) + f" {tex} }}")
+    return "\n".join(out)
+
+
+def glow(p, r=1.05):
+    """Soft warm glow around the atom in transit."""
+    c = srgb2lin(hex2srgb(WARM))
+    return f"""// glow on the transferring atom
+sphere {{ <0,0,0>, 1 hollow no_shadow
+  texture {{ pigment {{ rgbt 1 }} }}
+  interior {{ media {{ emission rgb <{c[0]*0.9:.3f},{c[1]*0.9:.3f},{c[2]*0.9:.3f}>
+      density {{ spherical poly_wave 2.0 color_map {{ [0 rgb 0] [1 rgb 1] }} }}
+      samples 12 method 3 }} }}
+  scale {r:.3f} translate {P(p)} }}
+"""
+
+
 def P(v):
     """model (x, y, z) -> POV <x, z, y>"""
     return "<%.4f,%.4f,%.4f>" % (v[0], v[2], v[1])
@@ -355,9 +396,13 @@ def write_pov(name, tname, W, H, preview=False, mask=False):
         keep &= pos[:, 2] > scene["body_top"] - 1.2
     atoms = atoms[keep]
 
+    # indices in meta refer to the uncut model: remap them after culling
+    old_idx = np.nonzero(keep)[0]
+    remap = {int(o): n for n, o in enumerate(old_idx)}
+    partial = [(remap[a], remap[b]) for a, b in meta.get("partial", []) if a in remap and b in remap]
     rad = radii(atoms, scene)
     names, tex_block = textures(atoms, scene, tr, mask)
-    bl = bonds(atoms, scene)
+    bl = [bp for bp in bonds(atoms, scene) if tuple(sorted(bp)) not in {tuple(sorted(q)) for q in partial}]
     L = []
     L.append('#version 3.7;\n#include "colors.inc"')
     if mask:
@@ -424,6 +469,10 @@ def write_pov(name, tname, W, H, preview=False, mask=False):
             L.append(f"cylinder {{ {P(m)}, {P(b)}, {br:.3f} texture {{ {names[j]} }}{ns} }}")
     if scene.get("hbonds"):
         L.append(hbond_objects(atoms, scene, tr, mask))
+    if partial and not mask:
+        L.append(partial_bonds(atoms, rad, partial, tr))
+    if "glow" in meta and not mask and meta["glow"] in remap:
+        L.append(glow(atoms.positions[remap[meta["glow"]]]))
     if scene.get("under_body"):
         # opaque body under the top bilayer so the background never shows through
         sl = atoms.positions[role == "slab"]

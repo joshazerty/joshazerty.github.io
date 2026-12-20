@@ -569,8 +569,93 @@ def scene_hfa_ice():
     save("hfa-ice", atoms, {"focus": focus.tolist()})
 
 
+# ------------------------------------------------------------------ scene 5
+def small_mol(kind, centre, rng):
+    """A small gas-phase molecule at `centre`, randomly oriented."""
+    t = np.radians
+    geo = {
+        "N2": ("NN", [[0, 0, 0], [1.10, 0, 0]]),
+        "O2": ("OO", [[0, 0, 0], [1.21, 0, 0]]),
+        "NO": ("NO", [[0, 0, 0], [1.15, 0, 0]]),
+        "CO2": ("OCO", [[-1.16, 0, 0], [0, 0, 0], [1.16, 0, 0]]),
+        "H2O": ("OHH", [[0, 0, 0], [0.96 * np.sin(t(52.25)), 0, 0.96 * np.cos(t(52.25))],
+                        [-0.96 * np.sin(t(52.25)), 0, 0.96 * np.cos(t(52.25))]]),
+        "O3": ("OOO", [[0, 0, 0], [1.28 * np.sin(t(58.9)), 0, -1.28 * np.cos(t(58.9))],
+                       [-1.28 * np.sin(t(58.9)), 0, -1.28 * np.cos(t(58.9))]]),
+    }[kind]
+    m = Atoms(geo[0], np.array(geo[1], float))
+    m.positions -= m.positions.mean(0)
+    m.positions = R.random(random_state=rng.integers(1e6)).apply(m.positions) + centre
+    return m
+
+
+def scene_atmos():
+    """OH abstracting an H atom from HFC-134a (CF3CH2F), caught near the
+    transition state, in air: N2, O2, H2O, NO, O3 and CO2 around it at a range
+    of depths. Model axes: x right, y away from the camera, z up."""
+    rng = np.random.default_rng(7)
+    mol, _, _ = rdkit_mol("FC(F)(F)CF", seed=5)
+    sym = mol.get_chemical_symbols()
+    pos = mol.positions
+    # the CH2F carbon is the carbon carrying H atoms
+    cs = [i for i, x in enumerate(sym) if x == "C"]
+    c2 = next(i for i in cs if any(sym[j] == "H" and np.linalg.norm(pos[j] - pos[i]) < 1.2 for j in range(len(sym))))
+    hs = [j for j in range(len(sym)) if sym[j] == "H" and np.linalg.norm(pos[j] - pos[c2]) < 1.2]
+    ht = hs[0]                                   # the H being abstracted
+    u = (pos[ht] - pos[c2]) / np.linalg.norm(pos[ht] - pos[c2])
+    pos[ht] = pos[c2] + 1.24 * u                 # C...H stretched
+    o = pos[ht] + 1.30 * u                       # H...O forming, near-linear C-H-O
+    # the hydroxyl H points away, bent ~100 degrees from the forming H...O
+    side = np.cross(u, [0.3, 0.2, 0.93]); side /= np.linalg.norm(side)
+    h_oh = o + 0.97 * (np.cos(np.radians(80)) * u + np.sin(np.radians(80)) * side)
+    oh = Atoms("OH", [o, h_oh])
+    pair = combine(mol, oh)
+    # orient the pair for the camera: the C...H...O axis lies across the frame
+    rot, _ = R.align_vectors([[0.96, 0.0, 0.28]], [u])
+    c = pair.positions[ht].copy()
+    pair.positions = rot.apply(pair.positions - c)
+    # spin about that axis so the CF3 group sits up and back, clear of the H
+    axis = rot.apply(u)
+    best = None
+    for ang in np.radians(np.arange(0, 360, 10)):
+        q = R.from_rotvec(axis * ang).apply(pair.positions)
+        cf3 = q[[i for i in range(len(mol)) if sym[i] == "C" and i != c2][0]]
+        score = cf3[2] + 0.5 * cf3[1]          # up, and a little away from the camera
+        if best is None or score > best[0]:
+            best = (score, q)
+    pair.positions = best[1] + [0.8, 0, 0]     # centre the pair on its middle, not on the H
+    pair = set_roles(pair, "ads")
+    i_c, i_h, i_o = c2, ht, len(mol)
+    # the surrounding air, placed in screen terms: (fx, fy) in [-1, 1] across the
+    # frame at that depth, depth in A behind (+) or in front of (-) the focus plane.
+    # Must match render.py SCENES["atmos-oh"]: width 13 A at focus, fov 34 deg, el 0.
+    half_w = 13 / 2
+    tan_h = np.tan(np.radians(17))
+    dist = half_w / tan_h
+    aspect = 1000 / 1600
+    def at(fx, fy, depth):
+        hw = (dist + depth) * tan_h
+        return np.array([fx * hw, depth, fy * hw * aspect])
+    air = [
+        ("N2", (-0.70, 0.58, 12)), ("O2", (0.66, 0.66, 16)), ("H2O", (0.80, -0.38, 7)),
+        ("N2", (-0.58, -0.64, 9)), ("NO", (0.30, -0.78, 20)), ("O3", (-0.86, 0.02, 18)),
+        ("N2", (0.12, 0.86, 24)), ("CO2", (0.94, 0.16, 28)), ("O2", (-0.34, 0.90, 30)),
+        ("N2", (-0.10, -0.94, 34)),
+        ("O2", (-0.90, -0.78, -8)), ("N2", (0.92, 0.84, -10)),
+    ]
+    parts = [pair]
+    for kind, (fx, fy, dep) in air:
+        parts.append(set_roles(small_mol(kind, at(fx, fy, dep), rng), "gas"))
+    atoms = combine(*parts)
+    check_clashes(atoms, "atmos")
+    meta = {"focus": [0.0, 0.0, 0.0], "partial": [[int(i_c), int(i_h)], [int(i_h), int(i_o)]],
+            "glow": int(i_h)}
+    save("atmos-oh", atoms, meta)
+
+
 if __name__ == "__main__":
-    scene_ru10()
-    scene_stm()
-    scene_re_graphene()
-    scene_hfa_ice()
+    import sys
+    ALL = {"ru10-tio2": scene_ru10, "stm-au111": scene_stm, "re-graphene": scene_re_graphene,
+           "hfa-ice": scene_hfa_ice, "atmos-oh": scene_atmos}
+    for name in (sys.argv[1:] or ALL):    # python3 build.py atmos-oh  builds one scene
+        ALL[name]()
