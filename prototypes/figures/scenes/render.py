@@ -280,29 +280,41 @@ def camera_setup(scene, meta, W, H):
     return loc, look, fov, dist, d, right, upv
 
 
+def tip_atoms(apex, layers=16, half=34.0, r0=0.2, d=2.74, half2=23.0, k2=3):
+    """Atomistic STM tip: close-packed layers stacked ABC along the tip axis,
+    each cut to a disc whose radius grows with the cone half-angle, so the tip
+    narrows layer by layer to a single apex atom (1, 3, 6, 7 atoms); above the
+    first few layers the shank widens more slowly."""
+    dz = d * np.sqrt(2.0 / 3.0)
+    a1 = np.array([d, 0.0])
+    a2 = np.array([d / 2, d * np.sqrt(3) / 2])
+    shift = [np.zeros(2), (a1 + a2) / 3, 2 * (a1 + a2) / 3]
+    t = np.tan(np.radians(half))
+    t2 = np.tan(np.radians(half2))
+    out = []
+    n = int(layers * 1.2 * t * dz / d) + 4
+    for k in range(layers):
+        # sharp atomic end (1, 3, 6, 7 atoms), then a more slender shank
+        R = r0 + min(k, k2) * dz * t + max(k - k2, 0) * dz * t2
+        for i in range(-n, n + 1):
+            for j in range(-n, n + 1):
+                p = i * a1 + j * a2 + shift[k % 3]
+                if np.hypot(*p) <= R + 1e-6:
+                    out.append(apex + [p[0], p[1], k * dz])
+    return np.array(out)
+
+
 def tip_objects(meta, tr, mask):
-    """Smooth tungsten cone with a rounded end and a small atomic apex."""
+    """Tungsten tip built from atoms, ending in one apex atom over the target."""
     apex = np.array(meta["tip_apex"])
-    w = 1.15
-    atoms = [apex]
-    for k in range(3):
-        a = np.radians(90 + 120 * k)
-        atoms.append(apex + [1.05 * np.cos(a), 1.05 * np.sin(a), 2.55])
-    rt, half = 2.5, np.radians(20)
-    c = apex + [0, 0, 2.1 + rt]          # centre of the rounded end
-    base = c + [0, 0, rt * np.sin(half)]
-    rb = rt * np.cos(half)
-    top = apex + [0, 0, 160]
-    r1 = rb + (top[2] - base[2]) * np.tan(half)
+    pts = tip_atoms(apex)
     if mask:
         tex = "texture { pigment { rgb <0,1,0> } finish { ambient 0 emission 1 diffuse 0 } }"
     else:
         tex = "texture { pigment { %s } finish { %s } }" % (rgb(hex2srgb(CPK["W"])), tr["finish_tip"])
-    s = ["// STM tip", "#declare TipTex = " + tex, "union {"]
-    s.append("  cone { %s, %.3f, %s, %.3f }" % (P(base), rb, P(top), r1))
-    s.append("  sphere { %s, %.3f }" % (P(c), rt))
-    for p in atoms:
-        s.append("  sphere { %s, %.3f }" % (P(p), w))
+    s = ["// STM tip (%d atoms)" % len(pts), "#declare TipTex = " + tex, "union {"]
+    for p in pts:
+        s.append("  sphere { %s, %.3f }" % (P(p), SF_RADIUS["W"] * 0.97))
     s.append("  texture { TipTex } no_shadow }")
     return "\n".join(s)
 
