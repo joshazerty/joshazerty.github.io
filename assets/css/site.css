@@ -506,7 +506,7 @@ a.repo__name:hover { color: var(--ink); }
   .pub-year { grid-template-columns: 1fr; gap: 1rem; }
   .pub-year > h3 { position: static; }
   .cv-block { grid-template-columns: 1fr; gap: 0.4rem; }
-  .row { grid-template-columns: 1fr; gap: 0.35rem; }
+  .row, .rows--news .row { grid-template-columns: 1fr; gap: 0.35rem; }
   .row__body { grid-column: auto; margin-top: 0.2rem; }
   .kul-band__inner { gap: 0.1rem 0.9rem; padding-block: 0.4rem; }
 }
