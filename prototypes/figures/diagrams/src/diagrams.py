@@ -243,7 +243,7 @@ def network(pen):
 # ==========================================================================
 
 AGENT_STEPS = [
-    ("spark", "Agent", "proposes the\nnext move"),
+    ("bubble", "Agent", "proposes the\nnext move"),
     ("hex", "Tools", "DFT, TS search,\nkinetics"),
     ("check", "Verification", "normal modes,\nIRC"),
 ]
@@ -743,6 +743,98 @@ def stability(pen):
     pen.label(plot.r, plot.b + 19, "humid", "note", anchor="end")
 
 
+
+# ==========================================================================
+# 11  chem-skills: an agent at the centre of a ring of reusable skills
+# ==========================================================================
+
+def _glyph(pen, kind, x, y, k=1.0):
+    """Small stroked glyphs for the skill nodes, drawn on a ~20 px grid."""
+    def P(px, py):
+        return (x + px * k, y + py * k)
+    def stroke(path, role="main", w=1.9):
+        pen.curve(path, role, layer="top", extra=f' style="stroke-width:{w * k:.2f}"')
+    def dot(px, py, role="ink", r=2.9):
+        pen.dot(*P(px, py), role, r * k, layer="top")
+    if kind == "structures":        # ball-and-stick fragment
+        a, b, c, d = (-8, 5), (-1, -3), (7, 1), (-2, -10)
+        for u, v in ((a, b), (b, c), (b, d)):
+            stroke(Path.line(P(*u), P(*v)))
+        for q, r in ((a, 3.2), (b, 3.6), (c, 3.2), (d, 2.4)):
+            dot(*q, r=r)
+    elif kind == "ts":              # a barrier with its saddle point
+        stroke(Path([P(-10, 7), P(-5, 5), P(0, -5), P(5, 5), P(10, 7)], smooth=True))
+        dot(0, -5.4, "warm", 3.0)
+    elif kind == "network":         # nodes and edges
+        pts = [(-8, 6), (-6, -6), (3, -8), (9, 2), (1, 7)]
+        for u, v in ((0, 1), (1, 2), (2, 3), (3, 4), (4, 0), (1, 4), (2, 4)):
+            stroke(Path.line(P(*pts[u]), P(*pts[v])), "main", 1.1)
+        for q in pts:
+            dot(*q, r=2.5)
+    elif kind == "kinetics":        # one species decays, another grows
+        stroke(Path.line(P(-9, -9), P(-9, 8), P(10, 8)), "main", 1.2)
+        stroke(Path([P(-8, -7), P(-4, 0), P(1, 4), P(9, 6)], smooth=True))
+        stroke(Path([P(-8, 6), P(-4, -1), P(1, -5), P(9, -6.5)], smooth=True), "alt")
+    elif kind == "schemes":         # A -> B
+        pen.card(*P(-10, -3.5), 6.5 * k, 7 * k, "pill", r=1.6 * k, layer="top")
+        pen.card(*P(3.5, -3.5), 6.5 * k, 7 * k, "pill", r=1.6 * k, layer="top")
+        pen.arrow(Path.line(P(-2.6, 0), P(2.4, 0)), "ink", layer="top",
+                  head=HeadShape(length=3.6 * k, half_width=2.4 * k, notch=0.8 * k, inset=0.3))
+    elif kind == "checks":
+        pen.icon("check", x, y, 8.5 * k, "icon-ink")
+
+
+SKILLS = [   # clockwise from the top
+    ("structures", "structures"),
+    ("ts", "TS search"),
+    ("network", "networks"),
+    ("kinetics", "kinetics"),
+    ("schemes", "schemes"),
+    ("checks", "checks"),
+]
+
+
+def chem_skills(pen):
+    W, H = pen.W, pen.H
+    # pointed-top ring on the narrow canvas, flat-top (wider) on the wide one
+    if pen.narrow:
+        cx, cy, R, rn, rc, a0 = W / 2, 170, 95, 23, 32, -90
+    else:
+        cx, cy, R, rn, rc, a0 = W / 2, 150, 116, 24, 34, -120
+    angs = [a0 + 60 * i for i in range(6)]
+    V = [(cx + R * math.cos(math.radians(a)), cy + R * math.sin(math.radians(a))) for a in angs]
+    # ring: hexagon edges between the nodes, alternate edges doubled like benzene
+    for i in range(6):
+        a, b = V[i], V[(i + 1) % 6]
+        u = norm(sub(b, a))
+        p0, p1 = add(a, mul(u, rn + 5)), sub(b, mul(u, rn + 5))
+        pen.curve(Path.line(p0, p1), "main", extra=' style="stroke-width:2.2"')
+        if i % 2 == 0:
+            mid = mul(add(a, b), 0.5)
+            inward = norm(sub((cx, cy), mid))
+            q0, q1 = add(add(a, mul(u, rn + 13)), mul(inward, 8.5)), add(sub(b, mul(u, rn + 13)), mul(inward, 8.5))
+            pen.curve(Path.line(q0, q1), "main", extra=' style="stroke-width:2.2"')
+    # spokes: the agent reaches every skill
+    for v in V:
+        u = norm(sub(v, (cx, cy)))
+        pen.curve(Path.line(add((cx, cy), mul(u, rc + 7)), sub(v, mul(u, rn + 6))), "guide",
+                  extra=' style="stroke:var(--dg-accent);opacity:.55"')
+    # skill nodes and labels
+    for (kind, name), v, ang in zip(SKILLS, V, angs):
+        pen.node(v[0], v[1], rn, "badge-ink")
+        _glyph(pen, kind, v[0], v[1], 1.08 if not pen.narrow else 1.02)
+        if ang == -90:
+            pen.label(v[0], v[1] - rn - 10, name, "body")
+        elif ang == 90:
+            pen.label(v[0], v[1] + rn + 18, name, "body")
+        elif math.cos(math.radians(ang)) > 0:
+            pen.label(v[0] + rn + 9, v[1] + 4.5, name, "body", anchor="start")
+        else:
+            pen.label(v[0] - rn - 9, v[1] + 4.5, name, "body", anchor="end")
+    # the agent
+    pen.node(cx, cy, rc + 6, "ring")
+    pen.badge(cx, cy, rc, "bubble", "accent")
+
 DIAGRAMS = [
     ("cycle", "Catalytic cycle", cycle,
      "A five-step catalytic cycle: substrate enters after the resting state, product leaves before "
@@ -771,4 +863,7 @@ DIAGRAMS = [
     ("stability", "Operating conditions", stability,
      "Ab initio thermodynamics: surface free energy against water chemical potential; the lowest line defines "
      "bare, hydroxylated and wetted regions."),
+    ("chem-skills", "chem-skills", chem_skills,
+     "A language-model agent at the centre of a benzene-like ring of six reusable skills: structures, "
+     "transition-state search, reaction networks, kinetics, reaction schemes and checks."),
 ]

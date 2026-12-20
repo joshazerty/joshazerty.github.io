@@ -8,8 +8,7 @@ tracking. Edit a file, commit, push, and the site updates.
 
 ## Layout
 
-    index.html            Home: intro, the eight research directions with key papers,
-                          the latest three news items, one plain-language summary
+    index.html            Home: intro, then the latest six news items
     research.html         Research directions in full, with key papers and links
     news.html             Full news list, newest first
     publications.html     Full publication and conference list
@@ -33,13 +32,14 @@ To add a publication, copy an `<article class="pub">` block in
 `publications.html` and edit it.
 
 To add a news item, copy a `<li class="row">` block at the top of the list in
-`news.html`. The home page shows the latest three as cards: copy an
-`<article class="news__item">` block in `index.html` to the front of the
-`.news` grid and remove the last one.
+`news.html`. Give it the exact date in both forms, for example
+`<time datetime="2026-12-18">18 Dec 2026</time>`. The home page shows the
+latest six as cards: copy an `<article class="news__item">` block in
+`index.html` to the front of the `.news` grid, and remove the last one so
+six remain.
 
-Each research direction lists at most three key papers. They appear twice:
-as short entries in the home-page card (`<li>` items under `.kp`) and in full
-on `research.html` (`<li>` items under `.refs`). Change both when one changes.
+Each research direction on `research.html` lists at most three key papers
+(`<li>` items under `.refs`).
 
 ## Local preview
 
@@ -76,13 +76,13 @@ The research figures are image files, in two kinds:
 
 - **Renders** (`assets/img/renders/`): ray-traced 3D scenes of real structures
   (the Ru10 cluster on titania, the STM junction on Au(111), hexafluoroacetone
-  on ice, HFC-134a). They are rendered with POV-Ray by
+  on ice). They are rendered with POV-Ray by
   `prototypes/figures/scenes/render.py` and finished by `post.py` in the same
   folder. Each ships as `.webp` with a `.png` fallback. The ice scene has a
   separate `-dark` version that `<picture>` swaps in for dark mode.
 - **Diagrams** (`assets/img/diagrams/`): flat SVGs for the catalytic cycle,
   reaction network, agent loop, photochemistry, CISS and spin-crossing
-  figures. Each carries its own dark-mode colours in an embedded
+  figures, and the chem-skills figure on `software.html`. Each carries its own dark-mode colours in an embedded
   `prefers-color-scheme` style block, so one file serves both themes. Each also
   has a `-narrow.svg` version that `<picture>` uses below 560px. They are
   generated from `prototypes/figures/diagrams/src/`.

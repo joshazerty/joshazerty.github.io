@@ -339,7 +339,23 @@ def _check(x, y, s):
     return poly_d(p)
 
 
-ICONS = {"spark": _spark, "hex": _hexagon, "check": _check}
+def _bubble(x, y, s):
+    # speech bubble with three dots cut out: a neutral "language model" mark
+    w, h, r = 2.04 * s, 1.52 * s, 0.44 * s
+    l, t = x - w / 2, y - h / 2 - 0.12 * s
+    rr, b = l + w, t + h
+    tx = l + 0.34 * s                     # tail sits under the left of the bubble
+    d = (f"M{f(l + r)} {f(t)}H{f(rr - r)}A{f(r)} {f(r)} 0 0 1 {f(rr)} {f(t + r)}"
+         f"V{f(b - r)}A{f(r)} {f(r)} 0 0 1 {f(rr - r)} {f(b)}"
+         f"H{f(tx + 0.5 * s)}L{f(tx - 0.08 * s)} {f(b + 0.46 * s)}L{f(tx + 0.02 * s)} {f(b)}"
+         f"H{f(l + r)}A{f(r)} {f(r)} 0 0 1 {f(l)} {f(b - r)}V{f(t + r)}A{f(r)} {f(r)} 0 0 1 {f(l + r)} {f(t)}Z")
+    cy, dr = (t + b) / 2, 0.16 * s
+    for cx in (x - 0.52 * s, x, x + 0.52 * s):   # counter-clockwise, so they punch holes
+        d += f"M{f(cx + dr)} {f(cy)}A{f(dr)} {f(dr)} 0 1 0 {f(cx - dr)} {f(cy)}A{f(dr)} {f(dr)} 0 1 0 {f(cx + dr)} {f(cy)}Z"
+    return d
+
+
+ICONS = {"spark": _spark, "bubble": _bubble, "hex": _hexagon, "check": _check}
 
 
 # --------------------------------------------------------------------------
