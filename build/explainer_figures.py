@@ -2504,11 +2504,247 @@ def _(F):
     F.lines(M / 2, 642, ["Whole troposphere: 12–26 % becomes TFA.", "Models now use 7–20 %."], "fm2", "middle", 14)
 
 
+# ---- What decides whether marine sulfur ends as SO2 or MSA? ---------------
+
+SU = "plankton-sulfur-to-particles"
+
+# Tropical MSA relative to the current mechanism (Jacob et al. 2026) for a
+# given prompt fraction f, box-model runs with central parameters (paper
+# section 3.6): f = 0 gives 9.0, 0.5 gives 4.6, 0.75 gives 2.3, 1 gives 0.07.
+SU_ROWS = [
+    ("none", "", 9.0, "9×"),
+    ("half", "best guess", 4.6, "4.6×"),
+    ("3 in 4", "upper limit", 2.3, "2.3×"),
+    ("all", "ruled out", 0.07, "0.07×"),
+]
+
+
+def su_mol(F, kind, x, y, s=1.0):
+    """Ball-and-stick pieces of the DMS chain, centred near (x, y).
+    kind: dms, rad (CH3SO2), ch3, so2, adduct (CH3S(O)2OO), msa."""
+    R = {"c": 8 * s, "o": 8.4 * s, "h": 5 * s, "s": 10.5 * s}
+    atoms, bonds = [], []
+
+    def at(el, dx, dy, z=2):
+        atoms.append((el, x + dx * s, y + dy * s, R[el], z))
+        return len(atoms) - 1
+
+    def methyl(cx, cy, side=-1):
+        c = at("c", cx, cy)
+        for dx, dy, z in ((12 * side, -9, 3), (12 * side, 9, 3), (2 * side, -15, 1)):
+            bonds.append((c, at("h", cx + dx, cy + dy, z)))
+        return c
+
+    dot = None
+    if kind == "dms":
+        sx = at("s", 0, -5)
+        bonds.append((methyl(-19, 7), sx))
+        bonds.append((methyl(19, 7, 1), sx))
+    elif kind == "ch3":
+        c = at("c", 0, 0)
+        for dx, dy in ((0, -14), (12, 7), (-12, 7)):
+            bonds.append((c, at("h", dx, dy, 3)))
+        dot = (13, -11)
+    elif kind == "so2":
+        sx = at("s", 0, -4)
+        bonds.append((sx, at("o", -15, 9, 3), 2))
+        bonds.append((sx, at("o", 15, 9, 3), 2))
+    else:
+        c = methyl(-17, 0)
+        sx = at("s", 6, 0)
+        bonds.append((c, sx))
+        bonds.append((sx, at("o", 0, -19, 3), 2))
+        bonds.append((sx, at("o", 0, 19, 3), 2))
+        if kind == "rad":
+            dot = (20, -9)
+        else:
+            o1 = at("o", 26, 0, 3)
+            bonds.append((sx, o1))
+            if kind == "adduct":
+                bonds.append((o1, at("o", 40, -11, 3)))
+                dot = (52, -19)
+            else:  # msa
+                bonds.append((o1, at("h", 37, -7, 3)))
+    F.molecule(atoms, bonds, w=3.2 * s)
+    if dot:  # the unpaired electron
+        F.add(f'<circle cx="{f2(x+dot[0]*s)}" cy="{f2(y+dot[1]*s)}" r="{f2(2.8*s)}" class="fmB"/>')
+
+
+def _su_sea(F, x0, x1, y, h=26):
+    n = 4
+    w = (x1 - x0) / n
+    d = f"M{f2(x0)} {f2(y)}" + "".join(f"q{f2(w/4)} -7 {f2(w/2)} 0t{f2(w/2)} 0" for _ in range(n))
+    F.add(f'<path d="{d}V{f2(y+h)}H{f2(x0)}Z" class="fice"/>')
+    for k in range(9):
+        F.add(f'<circle cx="{f2(x0+10+k*(x1-x0-20)/8)}" cy="{f2(y+12+(k%3)*4)}" r="2" style="fill: var(--el-f)"/>')
+
+
+def _su_legend(F, x, y, step=74):
+    for k, (el, name) in enumerate((("c", "carbon"), ("h", "hydrogen"), ("o", "oxygen"), ("s", "sulfur"))):
+        F.ball(x + k * step, y, 5.5, el)
+        F.text(x + k * step + 10, y + 4, name, "fm", "start")
+
+
+def _su_eq(F, x, y, vertical=False, L=26):
+    if vertical:
+        F.arrow(x - 5, y, x - 5, y + L, "fark", 7)
+        F.arrow(x + 5, y + L, x + 5, y, "fark", 7)
+    else:
+        F.arrow(x, y - 5, x + L, y - 5, "fark", 7)
+        F.arrow(x + L, y + 5, x, y + 5, "fark", 7)
+
+
+def _su_scale(F, x0, x1, lo=0.04, hi=15):
+    a, b = math.log10(lo), math.log10(hi)
+    return lambda v: x0 + (math.log10(v) - a) / (b - a) * (x1 - x0)
+
+
+SU_LABEL = ("Drawing of what happens to the sulfur that plankton give off. Dimethyl sulfide rises from the sea and "
+            "the air turns it, in several steps, into a hot CH3SO2 radical with three times the energy it needs to "
+            "break. A hot radical can fall apart at once into a methyl radical and sulfur dioxide gas. Or it cools "
+            "down, holds on to an oxygen molecule, and goes on to methanesulfonic acid, MSA, which forms particles; "
+            "a cooled radical also falls apart slowly, in about a minute in warm air and hours in cold air. Below, "
+            "tropical MSA in a model compared with today's models, depending on the share of hot radicals that "
+            "fall apart at once: none, 9 times; half, the best guess, 4.6 times; three in four, the upper limit "
+            "from experiments, 2.3 times; all, ruled out by experiments, 0.07 times.")
+
+
+@fig(SU, 1)
+def _(F):
+    F.label = SU_LABEL
+    panel(F, 16, 16, 608, 326, "FROM PLANKTON TO PARTICLES")
+    # sea and DMS
+    _su_sea(F, 30, 176, 294)
+    F.text(103, 334, "sea, plankton", "fm2")
+    F.arrow(103, 290, 103, 236, "far", 8)
+    su_mol(F, "dms", 103, 150)
+    F.text(103, 190, "DMS", "ftb")
+    F.text(103, 206, "from plankton", "fm2")
+    F.arrow(140, 150, 194, 150, "far", 9)
+    F.text(167, 138, "OH, O" + sub("", "2"), "fm2")
+    F.text(167, 168, "steps", "fm2")
+    # hot radical
+    F.glow(246, 150, 46, warm=True)
+    su_mol(F, "rad", 244, 150)
+    F.text(246, 214, "hot CH" + sub("", "3", "SO") + sub("", "2"), "ftw")
+    F.lines(246, 230, ["3× the energy", "it needs to break"], "fm2", "middle", 14)
+    # falls apart at once
+    F.arrow(282, 120, 354, 82, "farw", 9, ctrl=(300, 84))
+    F.text(296, 64, "falls apart at once", "ftw", "end")
+    su_mol(F, "ch3", 390, 82)
+    F.text(420, 88, "+", "fplus")
+    su_mol(F, "so2", 454, 84)
+    F.text(492, 80, "SO" + sub("", "2") + " gas", "ftb", "start")
+    F.text(492, 96, "no MSA", "fm2", "start")
+    # cools down
+    F.arrow(282, 182, 330, 236, "fark", 9, ctrl=(294, 230))
+    F.text(300, 200, "cools", "ftk", "start")
+    F.text(300, 216, "down", "ftk", "start")
+    su_mol(F, "rad", 362, 244)
+    F.text(364, 288, "cooled", "ft")
+    # slow leak back to SO2
+    F.arrow(372, 214, 442, 114, "farwd", 8, ctrl=(392, 150))
+    F.text(414, 162, "slowly: about 1 min", "fm2", "start")
+    F.text(414, 176, "in warm air, hours in cold", "fm2", "start")
+    # O2 adduct and MSA
+    _su_eq(F, 394, 244)
+    F.text(407, 228, "+ O" + sub("", "2"), "ftk")
+    su_mol(F, "adduct", 448, 244, 0.86)
+    F.text(462, 288, "held by O" + sub("", "2"), "ft")
+    F.arrow(500, 244, 522, 244, "fark", 8)
+    _tf_drop(F, 568, 246, 78, 64)
+    su_mol(F, "msa", 558, 252, 0.6)
+    F.text(568, 306, "MSA", "ftk")
+    F.text(568, 322, "particles", "fm2")
+    _su_legend(F, 214, 322)
+    # what it does to MSA
+    panel(F, 16, 356, 608, 196, "TROPICAL MSA, COMPARED WITH TODAY'S MODELS")
+    X = _su_scale(F, 268, 556)
+    F.text(36, 402, "SHARE OF HOT RADICALS THAT FALL APART AT ONCE", "fm", "start")
+    for v in (0.1, 1, 10):
+        F.add(f'<line x1="{f2(X(v))}" y1="414" x2="{f2(X(v))}" y2="506" class="{"fref" if v == 1 else "fgrid"}"/>')
+    for k, (share, note, v, txt) in enumerate(SU_ROWS):
+        y = 428 + k * 24
+        cls = "farw" if v < 1 else "fark"
+        F.text(36, y + 4, share, "ftb", "start")
+        if note:
+            F.text(96, y + 4, note, "fm2", "start")
+        F.add(f'<line x1="{f2(X(1))}" y1="{y}" x2="{f2(X(v))}" y2="{y}" class="{cls}"/>')
+        F.add(f'<circle cx="{f2(X(v))}" cy="{y}" r="6" class="{"fmB" if v < 1 else "fbark"}"/>')
+        F.text(X(v) + (12 if v > 1 else -12), y + 4, txt, "ftw" if v < 1 else "ftk", "start" if v > 1 else "end")
+    F.add(f'<line x1="{f2(X(0.04))}" y1="506" x2="{f2(X(15))}" y2="506" class="faxis"/>')
+    for v, t in ((0.1, "0.1×"), (1, "1× = today"), (10, "10×")):
+        F.text(X(v), 522, t, "fm2")
+    F.text(320, 542, "From none to all, tropical MSA changes 120-fold.", "fm2")
+
+
+@mcustom(SU, 1, 832)
+def _(F):
+    panel(F, 6, 8, 348, 582, "FROM PLANKTON TO PARTICLES")
+    _su_sea(F, 20, 150, 110, 22)
+    su_mol(F, "dms", 85, 74)
+    F.text(172, 70, "DMS", "ftb", "start")
+    F.text(172, 86, "from plankton", "fm2", "start")
+    F.text(172, 124, "sea", "fm2", "start")
+    F.arrow(85, 140, 85, 168, "far", 8)
+    F.text(100, 158, "OH, O" + sub("", "2") + ", steps", "fm2", "start")
+    F.glow(85, 210, 42, warm=True)
+    su_mol(F, "rad", 83, 210)
+    F.text(150, 204, "hot CH" + sub("", "3", "SO") + sub("", "2"), "ftw", "start")
+    F.text(150, 220, "3× the energy it", "fm2", "start")
+    F.text(150, 234, "needs to break", "fm2", "start")
+    # falls apart at once (left)
+    F.arrow(66, 244, 56, 292, "farw", 9)
+    su_mol(F, "ch3", 40, 322, 0.9)
+    F.text(66, 327, "+", "fplus")
+    su_mol(F, "so2", 96, 324, 0.9)
+    F.text(70, 362, "falls apart at once", "ftw")
+    F.text(70, 378, "SO" + sub("", "2") + " gas, no MSA", "fm2")
+    # cools down (right)
+    F.arrow(110, 246, 250, 296, "fark", 9, ctrl=(230, 250))
+    F.text(214, 262, "cools down", "ftk", "start")
+    su_mol(F, "rad", 262, 324)
+    F.arrow(230, 330, 130, 330, "farwd", 8)
+    F.text(180, 320, "slowly", "fm2")
+    F.text(180, 348, "1 min warm,", "fm2")
+    F.text(180, 362, "hours cold", "fm2")
+    _su_eq(F, 262, 356, vertical=True)
+    F.text(276, 374, "+ O" + sub("", "2"), "ftk", "start")
+    su_mol(F, "adduct", 250, 418, 0.86)
+    F.text(262, 460, "held by O" + sub("", "2"), "ft")
+    F.arrow(262, 468, 262, 492, "fark", 8)
+    _tf_drop(F, 262, 532, 74, 60)
+    su_mol(F, "msa", 252, 538, 0.56)
+    F.text(214, 528, "MSA", "ftk", "end")
+    F.text(214, 544, "particles", "fm2", "end")
+    for k, (el, name) in enumerate((("c", "carbon"), ("h", "hydrogen"), ("o", "oxygen"), ("s", "sulfur"))):
+        F.ball(30, 460 + k * 18, 5.5, el)
+        F.text(40, 464 + k * 18, name, "fm", "start")
+    # what it does to MSA
+    panel(F, 6, 602, 348, 222, "TROPICAL MSA VS TODAY'S MODELS")
+    X = _su_scale(F, 112, 296)
+    F.text(22, 652, "SHARE FALLING APART AT ONCE", "fm", "start")
+    for v in (0.1, 1, 10):
+        F.add(f'<line x1="{f2(X(v))}" y1="664" x2="{f2(X(v))}" y2="770" class="{"fref" if v == 1 else "fgrid"}"/>')
+    for k, (share, note, v, txt) in enumerate(SU_ROWS):
+        y = 680 + k * 24
+        F.text(22, y + 4, share, "ftb", "start")
+        cls = "farw" if v < 1 else "fark"
+        F.add(f'<line x1="{f2(X(1))}" y1="{y}" x2="{f2(X(v))}" y2="{y}" class="{cls}"/>')
+        F.add(f'<circle cx="{f2(X(v))}" cy="{y}" r="5.5" class="{"fmB" if v < 1 else "fbark"}"/>')
+        F.text(X(v) + (10 if v > 1 else -10), y + 4, txt, "ftw" if v < 1 else "ftk", "start" if v > 1 else "end")
+    F.add(f'<line x1="{f2(X(0.04))}" y1="770" x2="{f2(X(15))}" y2="770" class="faxis"/>')
+    for v, t in ((0.1, "0.1×"), (1, "1×"), (10, "10×")):
+        F.text(X(v), 786, t, "fm2")
+    F.text(M / 2, 810, "Best guess: half. At most 3 in 4.", "fm2")
+
+
 # --------------------------------------------------------------------------
 # Writing the figures into the pages
 # --------------------------------------------------------------------------
 
 SIZES = {
+    ("plankton-sulfur-to-particles", 1): (640, 568),
     ("refrigerant-to-tfa", 1): (640, 476),
     ("ai-agent-runs-a-catalysis-study", 1): (640, 404),
     ("functional-or-density-error", 1): (640, 240),
@@ -2568,7 +2804,7 @@ def mobile_svg(key, pid, label):
 
 
 # pages with other than two figures
-NFIGS = {AG: 1, TF: 1}
+NFIGS = {AG: 1, TF: 1, SU: 1}
 
 
 def build():

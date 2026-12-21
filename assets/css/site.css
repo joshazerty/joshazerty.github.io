@@ -559,6 +559,7 @@ a.repo__name:hover { color: var(--ink); }
   --el-ni: #4ea56a;
   --el-fe: #d98236;
   --el-re: #5a7fae;
+  --el-s: #e2c021;
   --warm: #d9711f;
   --warm-soft: #fbe7d3;
   --stick: #a3abb8;
@@ -586,6 +587,7 @@ a.repo__name:hover { color: var(--ink); }
     --el-ni: #5cb878;
     --el-fe: #e5934b;
     --el-re: #7a9cc8;
+    --el-s: #ecd04e;
     --warm: #f29a4f;
     --warm-soft: #3a2513;
     --stick: #6f7888;
@@ -632,6 +634,10 @@ a.repo__name:hover { color: var(--ink); }
 .g1-ti { stop-color: var(--el-ti); }
 .g2-ti { stop-color: color-mix(in srgb, var(--el-ti) 58%, #000); }
 .b-ti { stroke: color-mix(in srgb, var(--el-ti) 55%, #000); }
+.g0-s { stop-color: color-mix(in srgb, var(--el-s) 22%, #fff); }
+.g1-s { stop-color: var(--el-s); }
+.g2-s { stop-color: color-mix(in srgb, var(--el-s) 58%, #000); }
+.b-s { stroke: color-mix(in srgb, var(--el-s) 55%, #000); }
 .g0-au { stop-color: color-mix(in srgb, var(--el-au) 22%, #fff); }
 .g1-au { stop-color: var(--el-au); }
 .g2-au { stop-color: color-mix(in srgb, var(--el-au) 58%, #000); }
@@ -758,6 +764,7 @@ a.repo__name:hover { color: var(--ink); }
 .far { stroke: var(--ink-2); stroke-width: 1.8; fill: none; stroke-linecap: round; } .far-h { fill: var(--ink-2); }
 .fark { stroke: var(--accent); stroke-width: 2; fill: none; stroke-linecap: round; } .fark-h { fill: var(--accent); }
 .farw { stroke: var(--warm); stroke-width: 2; fill: none; stroke-linecap: round; } .farw-h { fill: var(--warm); }
+.farwd { stroke: var(--warm); stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-dasharray: 4 4; } .farwd-h { fill: var(--warm); }
 
 /* curves and bars */
 .fcurve { fill: none; stroke: var(--accent); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
